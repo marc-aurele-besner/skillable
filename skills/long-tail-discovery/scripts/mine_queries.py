@@ -111,6 +111,8 @@ def mask_entities(q: str, entities) -> tuple[str, list[str]]:
 def classify(q: str, has_entity: bool) -> tuple[str, str]:
     for name, rx, skill in COMPILED:
         if rx.search(q):
+            if name == "definition" and has_entity:
+                return name, "entity-pages"  # "what is a CR2032" belongs to that entity's own page
             return name, skill
     if has_entity and q.strip() == "{entity}":
         return "entity", "entity-pages"

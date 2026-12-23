@@ -16,6 +16,7 @@ import argparse
 import json
 import re
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -26,8 +27,16 @@ MAX_BYTES = 500 * 1024
 def load(source):
     if source.startswith(("http://", "https://")):
         req = urllib.request.Request(source, headers={"User-Agent": "robots-check/1.0"})
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            return resp.read(MAX_BYTES).decode("utf-8", "replace")
+        try:
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                return resp.read(MAX_BYTES).decode("utf-8", "replace")
+        except urllib.error.HTTPError as err:
+            if 400 <= err.code < 500 and err.code != 429:
+                print(f"note: {source} returned {err.code}: crawlers treat it as no rules", file=sys.stderr)
+                return ""
+            sys.exit(f"error: {source} returned {err.code}: crawlers may treat the whole site as disallowed")
+        except OSError as err:
+            sys.exit(f"error: could not fetch {source}: {err}")
     with open(source, "rb") as fh:
         return fh.read(MAX_BYTES).decode("utf-8", "replace")
 

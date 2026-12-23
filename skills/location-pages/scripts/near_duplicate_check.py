@@ -37,7 +37,8 @@ from html.parser import HTMLParser
 from itertools import combinations
 from pathlib import Path
 
-SKIP_TAGS = {"script", "style", "noscript", "template", "svg", "head"}
+# Site chrome is the same on every page and would hide what is unique in the content.
+SKIP_TAGS = {"script", "style", "noscript", "template", "svg", "head", "nav", "footer"}
 MAX_BYTES = 5_000_000
 
 
@@ -76,12 +77,12 @@ def visible_text(html: str) -> str:
 
 def mask(text: str, terms: list[str]) -> str:
     for term in sorted((t for t in terms if t), key=len, reverse=True):
-        text = re.sub(re.escape(term), " PLACE ", text, flags=re.IGNORECASE)
+        text = re.sub(r"(?<!\w)" + re.escape(term) + r"(?!\w)", " PLACE ", text, flags=re.IGNORECASE)
     return text
 
 
 def shingles(text: str, size: int) -> set[tuple[str, ...]]:
-    words = re.findall(r"[a-z0-9]+", text.lower())
+    words = re.findall(r"[^\W_]+", text.lower())
     if len(words) < size:
         return {tuple(words)} if words else set()
     return {tuple(words[i : i + size]) for i in range(len(words) - size + 1)}

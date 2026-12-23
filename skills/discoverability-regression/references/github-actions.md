@@ -20,9 +20,8 @@ name: Discoverability
 
 on:
   pull_request:
-    paths-ignore:
-      - "**/*.md"
-      - ".github/ISSUE_TEMPLATE/**"
+    # Do not add a paths-ignore for Markdown on a site whose pages come from
+    # Markdown (Astro, Hugo, Docusaurus, Jekyll): content edits would go unchecked.
 
 permissions:
   contents: read
@@ -36,9 +35,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version-file: ".nvmrc"   # or node-version: 22
           cache: npm                    # pnpm / yarn: match the repo's lockfile
@@ -53,7 +52,7 @@ jobs:
           SITE_URL: https://example.com
           NODE_ENV: production
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -66,14 +65,14 @@ jobs:
 
       - name: Keep the fresh snapshot for review
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: discoverability-snapshot
           path: discoverability-current.json
           retention-days: 14
 ```
 
-Use the repo's package manager (`pnpm install --frozen-lockfile`, `yarn install --immutable`, `bun install --frozen-lockfile`) and its real build command and output folder. If the repo already has a build job, add the check as steps after it rather than building twice.
+Match the action versions and pinning style (tags or commit SHAs) of the repo's other workflows. Use the repo's package manager (`pnpm install --frozen-lockfile`, `yarn install --immutable`, `bun install --frozen-lockfile`) and its real build command and output folder. If the repo already has a build job, add the check as steps after it rather than building twice.
 
 ## GitHub Actions: server-rendered app
 
@@ -178,6 +177,6 @@ Vercel, Netlify, and Cloudflare Pages preview deployments can be checked with `-
 
 Findings by level:
 
-- **error** (fails the build): indexable page gone or status changed, `noindex` added, canonical changed, title or description lost, JSON-LD that does not parse, server HTML text below `--min-words` where it used to be above, new `Disallow` rule, `Sitemap` line removed, sitemap drop over the limit, sitemap errors, sitemap URL that is `noindex` or not 200, `llms.txt` gone or with broken local links, feed gone, broken, or emptied.
-- **warn**: URLs removed from the sitemap within the limit, JSON-LD types lost, H1 lost, text shrank by more than `--word-drop`, non-indexable baseline page changed.
+- **error** (fails the build): indexable page gone or status changed, `noindex` added, canonical changed or removed, title or description lost, JSON-LD that does not parse, baseline pages left out by `--max-pages`, server HTML text below `--min-words` where it used to be above, new `Disallow` rule, `Sitemap` line removed, sitemap drop over the limit, sitemap errors, sitemap URL that is `noindex` or not 200, `llms.txt` gone or with broken local links, feed gone, broken, or emptied.
+- **warn**: canonical added where there was none, URLs removed from the sitemap within the limit, JSON-LD types lost, H1 lost, text shrank by more than `--word-drop`, non-indexable baseline page changed.
 - **info** (`--show-info`): title or description text changed, new pages.

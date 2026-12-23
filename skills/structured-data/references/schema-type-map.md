@@ -29,7 +29,7 @@ Sources: https://schema.org (types and properties), Google's Search Gallery http
 | Breadcrumb trail | `BreadcrumbList` | `itemListElement` of `ListItem` with `position`, `name`, `item` | Breadcrumb in results |
 | Paywalled article | `Article` with `isAccessibleForFree: false` and `hasPart` (`WebPageElement`, `cssSelector`) | | Avoids being treated as cloaking |
 
-Retired or restricted (do not promise rich results): `HowTo` (2023), `FAQPage` for most sites (2023), sitelinks search box via `WebSite.potentialAction` (2024), and several types Google phased out in 2025 such as Course info, Claim review, Estimated salary, Learning video, Special announcement, and Vehicle listing. Check the gallery for the current list.
+Retired or restricted (do not promise rich results): `HowTo` (2023), `FAQPage` (limited in 2023, no longer shown since May 7, 2026), practice problems (January 2026), sitelinks search box via `WebSite.potentialAction` (2024), and several types Google phased out in 2025 such as Course info, Claim review, Estimated salary, Learning video, Special announcement, and Vehicle listing. Check the gallery for the current list.
 
 ## Rules
 

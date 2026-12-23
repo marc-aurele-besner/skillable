@@ -67,7 +67,7 @@ Optional short notes (install command, licensing, current version).
 
 JSON-LD helps engines resolve entities (who made this, what it is, when it changed). Priorities: `Organization`/`Person` + `WebSite` on home; page-type schema everywhere else; `sameAs` linking official profiles (GitHub, X, LinkedIn, package registry) found in the repo; `dateModified` kept true.
 
-Google limits some rich results (FAQ to authoritative government/health sites, HowTo removed), but the markup still describes the page. Add `FAQPage` only when the page shows those exact Q&As. Never add markup for content that is not visible.
+Google no longer shows FAQ (since May 2026) or HowTo (since 2023) rich results, but the markup still describes the page. Add `FAQPage` only when the page shows those exact Q&As. Never add markup for content that is not visible.
 
 ## Writing passages that get cited
 

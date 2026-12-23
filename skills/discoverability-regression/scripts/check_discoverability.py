@@ -41,7 +41,7 @@ import urllib.request
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urljoin, urlparse
+from urllib.parse import quote, unquote, urljoin, urlparse
 from xml.etree import ElementTree
 
 VERSION = 1
@@ -52,6 +52,37 @@ COMMON_FEEDS = ("/feed.xml", "/rss.xml", "/atom.xml", "/index.xml", "/feed.json"
 SITEMAP_GUESSES = ("/sitemap.xml", "/sitemap-index.xml", "/sitemap_index.xml", "/sitemap-0.xml")
 MAX_SITEMAP_FILES = 200
 USER_AGENT = "discoverability-regression-check/1.0"
+ROBOTS_META = ("robots", "googlebot", "bingbot")
+
+
+def fail(message: str) -> None:
+    """Stop with exit code 2, so CI can tell a broken setup from a regression."""
+    print(f"error: {message}", file=sys.stderr)
+    raise SystemExit(2)
+
+
+def norm_url_path(path: str) -> str:
+    """One spelling per URL: percent-encode non-ASCII the way a sitemap does."""
+    return quote(unquote(path), safe="/:@!$&'()*+,;=~-._")
+
+
+def header_directives(value: str) -> list[str]:
+    """Directives of X-Robots-Tag that apply to general search crawlers.
+
+    A value can be scoped to one crawler ("googlebot: noindex, nofollow"); the
+    scope holds until the next one or the end of that header line. Scopes for other bots are ignored.
+    """
+    out = []
+    for line in value.lower().splitlines():
+        applies = True
+        for part in line.split(","):
+            part = part.strip()
+            m = re.match(r"([a-z0-9_-]+)\s*:\s*(.*)", part)
+            if m and not m[1].startswith(("max-", "unavailable_after")):
+                applies, part = m[1] in ROBOTS_META, m[2].strip()
+            if part and applies:
+                out.append(part)
+    return out
 
 
 # --------------------------------------------------------------------------- HTML
@@ -85,7 +116,7 @@ class PageParser(HTMLParser):
             name = a.get("name", "").lower()
             if name == "description" and self.description is None:
                 self.description = a.get("content", "").strip()
-            elif name in ("robots", "googlebot", "bingbot"):
+            elif name in ROBOTS_META:
                 self.robots += [t.strip().lower() for t in a.get("content", "").split(",") if t.strip()]
         elif tag == "link":
             rels = a.get("rel", "").lower().split()
@@ -156,7 +187,7 @@ def page_record(status: int, body: bytes | None, headers: dict[str, str]) -> dic
         parser.close()
     except Exception as exc:  # malformed HTML should be reported, not crash the run
         rec["parseError"] = str(exc)[:200]
-    robots = parser.robots + [t.strip().lower() for t in xrt.split(",") if t.strip()]
+    robots = parser.robots + header_directives(xrt)
     types: set[str] = set()
     errors = []
     for i, raw in enumerate(parser.jsonld_raw):
@@ -183,16 +214,32 @@ def page_record(status: int, body: bytes | None, headers: dict[str, str]) -> dic
 # --------------------------------------------------------------------------- sources
 
 
+def gunzip(data: bytes) -> bytes:
+    try:
+        return gzip.decompress(data)
+    except (OSError, EOFError):
+        return data  # not really gzip: the caller reports the parse error
+
+
+def join_headers(headers) -> dict[str, str]:
+    """Lowercase names; keep repeated headers (X-Robots-Tag may repeat), one per line."""
+    out: dict[str, str] = {}
+    for key, value in (headers.items() if headers else []):
+        key = key.lower()
+        out[key] = f"{out[key]}\n{value}" if key in out else value
+    return out
+
+
 class DirSource:
     kind = "dir"
 
     def __init__(self, root: str) -> None:
         self.root = Path(root).resolve()
         if not self.root.is_dir():
-            raise SystemExit(f"error: {root} is not a directory")
+            fail(f"{root} is not a directory")
 
     def _file(self, path: str) -> Path | None:
-        rel = urlparse(path).path.lstrip("/")
+        rel = unquote(urlparse(path).path).lstrip("/")
         candidates = [rel, rel + "index.html"] if rel.endswith("/") or not rel else [
             rel, rel + ".html", rel + "/index.html"]
         for cand in candidates:
@@ -208,7 +255,7 @@ class DirSource:
             return 404, None, {}
         data = f.read_bytes()
         if f.suffix == ".gz":
-            data = gzip.decompress(data)
+            data = gunzip(data)
         return 200, data, {}
 
     def pages(self) -> list[str]:
@@ -222,9 +269,9 @@ class DirSource:
                 if rel == "index.html":
                     found.append("/")
                 elif rel.endswith("/index.html"):
-                    found.append("/" + rel[: -len("index.html")])
+                    found.append(norm_url_path("/" + rel[: -len("index.html")]))
                 else:
-                    found.append("/" + rel[: -len(".html")])
+                    found.append(norm_url_path("/" + rel[: -len(".html")]))
         return found
 
 
@@ -239,21 +286,21 @@ class ServerSource:
     def __init__(self, base: str, timeout: float) -> None:
         parsed = urlparse(base)
         if parsed.scheme not in ("http", "https") or not parsed.netloc:
-            raise SystemExit(f"error: --server must be an http(s) URL, got {base}")
+            fail(f"--server must be an http(s) URL, got {base}")
         self.base = f"{parsed.scheme}://{parsed.netloc}"
         self.timeout = timeout
         self.opener = urllib.request.build_opener(NoRedirect)
 
     def get(self, path: str) -> tuple[int, bytes | None, dict]:
-        url = self.base + urlparse(path).path
+        url = self.base + norm_url_path(urlparse(path).path)
         req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT}, method="GET")
         try:
             with self.opener.open(req, timeout=self.timeout) as resp:
-                headers = {k.lower(): v for k, v in resp.headers.items()}
+                headers = join_headers(resp.headers)
                 data = resp.read()
                 return resp.status, data, headers
         except urllib.error.HTTPError as exc:
-            headers = {k.lower(): v for k, v in (exc.headers or {}).items()}
+            headers = join_headers(exc.headers)
             return exc.code, None, headers
         except (urllib.error.URLError, TimeoutError, OSError) as exc:
             print(f"warning: GET {url} failed: {exc}", file=sys.stderr)
@@ -298,7 +345,7 @@ def local_path(url: str, base_hosts: set[str]) -> str | None:
     if not p.netloc:
         return url if url.startswith("/") else "/" + url
     if p.netloc.lower() in base_hosts:
-        return p.path or "/"
+        return norm_url_path(p.path or "/")
     return None
 
 
@@ -316,7 +363,7 @@ def read_sitemaps(source, start: list[str], hosts: set[str]) -> dict:
             errors.append(f"{path}: status {status}")
             continue
         if body[:2] == b"\x1f\x8b":
-            body = gzip.decompress(body)
+            body = gunzip(body)
         try:
             root = ElementTree.fromstring(body)
         except ElementTree.ParseError as exc:
@@ -400,10 +447,11 @@ def snapshot(source, base_url: str | None, baseline: dict | None, max_pages: int
     paths += [u for u in sitemap["urls"] if u.startswith("/")]
     if baseline:
         paths += list(baseline.get("pages", {}).keys())
-    paths = sorted(set(paths))
+    known = set((baseline or {}).get("pages", {}))
+    # Baseline pages first, so --max-pages never cuts a protected page for a new one.
+    paths = sorted(set(paths), key=lambda p: (p not in known, p))
     if include:
-        rx = re.compile(include)
-        paths = [p for p in paths if rx.search(p)]
+        paths = [p for p in paths if re.search(include, p)]
     truncated = len(paths) > max_pages
     paths = paths[:max_pages]
 
@@ -486,6 +534,12 @@ def compare(base: dict, cur: dict, opts) -> list[dict]:
 
     # pages
     bp, cp = base.get("pages", {}), cur.get("pages", {})
+    if opts.include:
+        bp = {p: rec for p, rec in bp.items() if re.search(opts.include, p)}
+    unchecked = sorted(set(bp) - set(cp)) if cur.get("truncated") else []
+    if unchecked:
+        add("error", "pages-unchecked", "--max-pages",
+            f"{len(unchecked)} baseline pages were not checked; raise --max-pages or narrow with --include")
     for path, b in sorted(bp.items()):
         c = cp.get(path)
         if c is None:
@@ -502,7 +556,8 @@ def compare(base: dict, cur: dict, opts) -> list[dict]:
         if indexable(b) and c.get("noindex"):
             add("error", "noindex-added", path, "page was indexable and now carries noindex")
         if b.get("canonical") != c.get("canonical"):
-            lvl = "error" if indexable(b) else "warn"
+            # Adding a canonical where there was none is a change to review, not a loss.
+            lvl = "warn" if not b.get("canonical") or not indexable(b) else "error"
             add(lvl, "canonical-changed", path, f"canonical {b.get('canonical')!r} -> {c.get('canonical')!r}")
         for field in ("title", "description"):
             if b.get(field) and not c.get(field):
@@ -568,7 +623,7 @@ def compare(base: dict, cur: dict, opts) -> list[dict]:
 
 def make_source(args):
     if bool(args.dir) == bool(args.server):
-        raise SystemExit("error: give exactly one of --dir or --server")
+        fail("give exactly one of --dir or --server")
     return DirSource(args.dir) if args.dir else ServerSource(args.server, args.timeout)
 
 
@@ -596,9 +651,21 @@ def main(argv=None) -> int:
     c.add_argument("--show-info", action="store_true", help="list info-level findings too")
     args = ap.parse_args(argv)
 
+    if args.include:
+        try:
+            re.compile(args.include)
+        except re.error as exc:
+            fail(f"--include is not a valid regex: {exc}")
     source = make_source(args)
+    if not (args.base_url or args.cmd == "check"):
+        print("warning: no --base-url; sitemap and llms.txt links on the production origin will not be followed",
+              file=sys.stderr)
     if args.cmd == "snapshot":
         snap = snapshot(source, args.base_url, None, args.max_pages, args.include)
+        if snap["truncated"]:
+            print(f"warning: stopped at --max-pages {args.max_pages}; the rest is not protected", file=sys.stderr)
+        if not snap["pages"]:
+            fail("no pages found: check the folder or server, and that the sitemap lists URLs on --base-url")
         text = json.dumps(snap, indent=2, sort_keys=True) + "\n"
         if args.out:
             Path(args.out).parent.mkdir(parents=True, exist_ok=True)

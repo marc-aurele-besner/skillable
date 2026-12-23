@@ -15,6 +15,10 @@ Every <a href> is classified by where it sits:
              nav, menu, footer, header, sidebar, breadcrumb
   body       everywhere else (the main content)
 
+A class such as "has-sidebar" on <html>, <body>, or a wrapper around <main> does
+not count: chrome is judged from the nearest <main> inward. Links with
+rel=nofollow are listed but do not count as inbound links or toward depth.
+
 Per page: inbound links from other pages (body and chrome, counted once per
 source page), outbound links, click depth from the home page (breadth-first
 over all followable links), noindex, canonical target, generic anchors.
@@ -30,12 +34,14 @@ Exit code is 0 even when issues are found; it reports, it does not judge.
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 import re
+import sys
 from collections import defaultdict, deque
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urljoin, urlparse
+from urllib.parse import unquote, urljoin, urlparse
 from xml.etree import ElementTree
 
 CHROME_TAGS = {"nav", "header", "footer", "aside"}
@@ -47,6 +53,7 @@ VOID_TAGS = {
 }
 SKIP_TEXT_TAGS = {"script", "style", "noscript", "template"}
 SKIP_DIRS = {"node_modules", ".git", "_next", "_astro", "assets", "static"}
+SKIP_FILES = {"404.html", "500.html", "200.html", "_offline.html"}  # error and fallback pages
 PAGE_EXT = {"", ".html", ".htm", ".php", ".asp", ".aspx"}
 GENERIC_ANCHORS = {
     "click here", "here", "read more", "more", "learn more", "this", "link",
@@ -68,7 +75,12 @@ class LinkParser(HTMLParser):
         self._skip = 0
 
     def _in_chrome(self) -> bool:
-        return any(flag for _, flag in self.stack)
+        for tag, flag in reversed(self.stack):
+            if flag:
+                return True
+            if tag == "main":
+                return False
+        return False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         a = {k.lower(): (v or "") for k, v in attrs}
@@ -88,7 +100,7 @@ class LinkParser(HTMLParser):
         is_chrome = (
             tag in CHROME_TAGS
             or a.get("role", "").lower() in CHROME_ROLES
-            or bool(CHROME_HINT.search(hint))
+            or (tag not in ("html", "body", "main") and bool(CHROME_HINT.search(hint)))
         )
         if tag == "a":
             href = a.get("href", "").strip()
@@ -131,7 +143,7 @@ class LinkParser(HTMLParser):
 
 def norm_path(path: str) -> str:
     """Normalize a URL path so /a, /a/, /a/index.html and /a.html match."""
-    path = re.sub(r"/{2,}", "/", path or "/")
+    path = re.sub(r"/{2,}", "/", unquote(path or "/"))
     for suffix in ("/index.html", "/index.htm"):
         if path.endswith(suffix):
             path = path[: -len(suffix) + 1]
@@ -176,12 +188,16 @@ def read_sitemap(source: str, root: Path, base: str, seen: set[str] | None = Non
             return []
         path = local
     try:
-        tree = ElementTree.parse(path)
-    except ElementTree.ParseError:
+        data = path.read_bytes()
+        if data[:2] == b"\x1f\x8b":
+            data = gzip.decompress(data)
+        tree = ElementTree.fromstring(data)
+    except (ElementTree.ParseError, OSError, EOFError) as exc:
+        print(f"warning: could not read sitemap {path}: {exc}", file=sys.stderr)
         return []
-    is_index = tree.getroot().tag.endswith("sitemapindex")
+    is_index = tree.tag.endswith("sitemapindex")
     urls: list[str] = []
-    for el in tree.getroot().iter():
+    for el in tree.iter():
         if not el.tag.endswith("loc") or not el.text:
             continue
         loc = el.text.strip()
@@ -200,12 +216,14 @@ def build(root: Path, base: str, sitemap: str | None, home: str, max_depth: int,
             continue
         if file.suffix.lower() not in (".html", ".htm"):
             continue
+        if file.name in SKIP_FILES:
+            continue
         path = file_to_path(root, file)
         parser = LinkParser()
         try:
             parser.feed(file.read_text(encoding="utf-8", errors="replace"))
         except Exception as exc:  # malformed HTML should not stop the run
-            print(f"warning: could not parse {file}: {exc}")
+            print(f"warning: could not parse {file}: {exc}", file=sys.stderr)
             continue
         rel = file.relative_to(root).as_posix()
         if file.name.lower() in ("index.html", "index.htm"):
@@ -255,7 +273,7 @@ def build(root: Path, base: str, sitemap: str | None, home: str, max_depth: int,
             if tgt not in pages:
                 broken.append({"from": src, "href": link["href"]})
                 continue
-            if tgt == src:
+            if tgt == src or link["nofollow"]:
                 continue
             graph[src].add(tgt)
             if link["region"] == "body":

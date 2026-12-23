@@ -44,6 +44,15 @@ def filled(value):
     return value is not None and str(value).strip() not in ("", "null", "None")
 
 
+def value_key(value):
+    """Compare 3, 3.0, and "3.0" as equal."""
+    text = str(value).strip().lower()
+    try:
+        return float(text)
+    except ValueError:
+        return text
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("entities")
@@ -95,7 +104,7 @@ def main():
             if len(both) < args.min_filled:
                 stats["too_sparse"] += 1
                 continue
-            same = [x for x in both if str(ra[x]).strip().lower() == str(rb[x]).strip().lower()]
+            same = [x for x in both if value_key(ra[x]) == value_key(rb[x])]
             diff = [x for x in both if x not in same]
             if len(diff) < args.min_diff:
                 stats["identical"] += 1
@@ -115,8 +124,8 @@ def main():
         items.sort(key=lambda s: (-s[0][0], -s[0][1], s[1]))
         for _, pair in items[: args.top_k]:
             keep.add(pair)
-    # Pairs with outside evidence but outside a group are reported, not dropped silently.
-    cross = sorted(p for p in evidence if p not in pair_info and p[0] in by_id and p[1] in by_id)
+    # Pairs with outside evidence that were not scored (other group, or too sparse) are reported, not dropped silently.
+    cross = sorted(p for p in evidence if p not in pair_info and p not in identical and p[0] in by_id and p[1] in by_id)
 
     selected = [pair_info[p] for p in sorted(keep)]
     stats["selected"] = len(selected)
@@ -134,7 +143,7 @@ def main():
     for a, b in identical:
         print(f"# identical on compared attributes (alias or equivalence, not a page): {a} = {b}")
     for a, b in cross:
-        print(f"# review (different groups, has evidence): {a} vs {b}")
+        print(f"# review (different groups or too few shared attributes, has evidence): {a} vs {b}")
 
 
 if __name__ == "__main__":
