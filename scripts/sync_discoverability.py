@@ -50,6 +50,7 @@ SCRIPT_COPIES = (
      "wireframe-logo-design/scripts/wireframe_check.py",
      "wireframe-og-design/scripts/wireframe_check.py",
      "wireframe-social-profile-design/scripts/wireframe_check.py",
+     "wireframe-email-design/scripts/wireframe_check.py",
      "save-wireframe/scripts/wireframe_check.py"),
     ("wireframe-feature/assets/harness.html",
      "wireframe-redesign/assets/harness.html"),

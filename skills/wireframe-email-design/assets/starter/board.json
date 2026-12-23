@@ -1,0 +1,15 @@
+{
+  "brand": "Fieldnote",
+  "sender": "Fieldnote <hello@fieldnote.example>",
+  "emails": [
+    {"id": "welcome", "name": "Welcome", "trigger": "Sent right after signup.", "kind": "transactional"},
+    {"id": "password-reset", "name": "Password reset", "trigger": "Sent when someone asks to reset their password.", "kind": "transactional"}
+  ],
+  "variants": [
+    {"id": "a", "name": "Letter", "thesis": "A short note from a person, with one thing to do, reads as mail and not as a campaign."},
+    {"id": "b", "name": "First step", "thesis": "Show the product and the one action that gets value, before any explanation."}
+  ],
+  "current": {
+    "welcome": ["Four links compete, and none of them starts a first note"]
+  }
+}

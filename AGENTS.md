@@ -50,7 +50,7 @@ The two checks are the whole of CI (`.github/workflows/validate-skills.yml`). Ru
 
 - A skill is installed on its own, so it cannot link to files outside its folder. Shared text and scripts are copied into each skill on purpose; do not replace the copies with links.
 - In discoverability skills, do not edit a shared section or a duplicated script in one skill only. Edit `templates/discoverability/SKILL.md`, or the first path listed for that script in `SCRIPT_COPIES` in `scripts/sync_discoverability.py`, then run `--fix` **before committing**: it finds the old text by reading the template at `HEAD`.
-- The wireframe skills share `scripts/wireframe_check.py` (all six) and `assets/harness.html` (`wireframe-feature`, `wireframe-redesign`). Edit the copy in `skills/wireframe-feature/`, then run `--fix`.
+- The wireframe skills share `scripts/wireframe_check.py` (all seven) and `assets/harness.html` (`wireframe-feature`, `wireframe-redesign`). Edit the copy in `skills/wireframe-feature/`, then run `--fix`.
 - For shared sections, the sync script covers only the discoverability family. After changing a shared section in `templates/persona/` or `templates/panel/`, update the skills built on it yourself.
 
 ## Pull requests
