@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<meta name="claude:search" content="Email design variants for one product, each shown on desktop and phone, in the inbox list, in dark mode, with images blocked, and without embedded styles.">
+<!-- Filled in by scripts/email_board.py. Edit the emails and board.json, not the built page. -->
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#e9eaec, #17181b); --ink: light-dark(#17181b, #ededee); --soft: light-dark(#4d535b, #aab0b8); --line: light-dark(#c5c8cd, #3b3e44); }
+:root[data-theme="light"] { color-scheme: light; } :root[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+#bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px 16px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+#bar button, #bar select { font: inherit; font-size: 15px; min-height: 40px; padding: 0 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+#bar button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+:focus-visible { outline: 3px solid #3d7bea; outline-offset: 2px; }
+#board { max-width: 1240px; margin: 0 auto; padding: 24px 16px 64px; display: grid; gap: 40px 24px; }
+#board.compare { max-width: none; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 375px)); justify-content: center; }
+#board.inbox { grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); }
+h1, h2, h3, p, ul { margin: 0; } h1 { font-size: 28px; line-height: 1.2; } h2 { font-size: 20px; line-height: 1.3; } h3 { font-size: 15px; font-weight: 600; }
+.intro { grid-column: 1 / -1; } .soft { color: var(--soft); max-width: 68ch; }
+.variant { display: grid; gap: 16px; min-width: 0; align-content: start; }
+.issues { padding-left: 20px; }
+.frames { display: flex; flex-wrap: wrap; gap: 32px; align-items: start; }
+.frame { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; max-width: 100%; }
+.scroll { overflow-x: auto; max-width: 100%; }
+/* Mail apps use neutral colors, not the product's. */
+.app { background: #fff; color: #16181c; border-radius: 10px; overflow: hidden; }
+.app.dark { background: #1f2125; color: #eceef0; }
+.app.desktop { width: 700px; } .app.phone { width: 375px; max-width: 100%; border-radius: 20px; }
+.app iframe { display: block; width: 100%; height: 640px; border: 0; }
+.app.forced iframe { filter: invert(.9) hue-rotate(180deg); }
+.head { padding: 14px 18px; border-bottom: 1px solid #d9dce0; overflow-wrap: anywhere; } .dark .head, .dark .row { border-color: #3a3d43; }
+.head strong { display: block; font-size: 18px; line-height: 1.35; }
+.row { display: grid; padding: 12px 18px; border-bottom: 1px solid #d9dce0; font-size: 14px; line-height: 1.4; }
+.row:last-child { border-bottom: 0; }
+.row > * { overflow: hidden; }
+.line, .row strong { white-space: nowrap; text-overflow: ellipsis; }
+.two { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+@media (max-width: 760px) { #bar { position: static; } .frames .frame:has(.phone) { order: -1; } }
+.mute { color: #59616c; } .dark .mute { color: #aeb4bd; }
+</style>
+</head>
+<body>
+<div id="bar" data-wf-chrome role="toolbar" aria-label="Board controls"></div>
+<main id="board"></main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+var DATA = JSON.parse(document.getElementById('data').textContent);
+var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
+var VARIANTS = [{id: 'current', name: 'Current', thesis: 'What the product sends today.'}].concat(DATA.variants);
+var MODES = {light: 'Light', dark: 'Dark, the email\'s own styles', forced: 'Dark, recolored by the app (approximate)'};
+var SENDER = DATA.sender.replace(/\s*<.*$/, '');
+var view = {show: 'compare', email: DATA.emails[0].id, mode: 'light', images: true, styles: true};
+
+function file(variant, email) { return DATA.files.find(function (f) { return f.variant === variant && f.email === email; }); }
+function title(v) { return (v.id === 'current' ? '' : v.id.toUpperCase() + ' · ') + v.name; }
+
+/* The email as one mail app would treat it. The file itself never changes. */
+function source(f) {
+  var html = f.source, on = '(min-width: 0px)', off = '(max-width: 0px)', dark = view.mode === 'dark';
+  html = html.replace(/\(\s*prefers-color-scheme\s*:\s*dark\s*\)/gi, dark ? on : off).replace(/\(\s*prefers-color-scheme\s*:\s*light\s*\)/gi, dark ? off : on);
+  if (!view.styles) html = html.replace(/<style\b[\s\S]*?<\/style\s*>/gi, '');
+  if (!view.images) html = html.replace(/url\(\s*data:[^)]*\)/gi, 'none').replace(/(\s(?:src|background)\s*=\s*)"data:[^"]*"/gi, '$1"data:,"');
+  /* Photos keep their colors when an app recolors the page around them. */
+  var scheme = dark && /name\s*=\s*["']?color-scheme/i.test(html) ? 'dark' : 'light';
+  /* The policy stops any remote file the build missed, such as a tracking pixel. */
+  var extra = '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; style-src \'unsafe-inline\' https://fonts.googleapis.com; font-src data: https://fonts.gstatic.com">' +
+    '<base target="_blank"><style>:root{color-scheme:only ' + scheme + '}</style>' + (view.mode === 'forced' ? '<style>img{filter:hue-rotate(180deg) invert(1)}</style>' : '');
+  return /<head\b[^>]*>/i.test(html) ? html.replace(/<head\b[^>]*>/i, function (m) { return m + extra; }) : extra + html;
+}
+function frame(f, device) {
+  var label = device === 'phone' ? 'Phone, 375 px' : 'Desktop, 700 px';
+  var app = '<div class="app ' + device + (view.mode === 'light' ? '' : ' dark') + (view.mode === 'forced' ? ' forced' : '') + '"><div class="head"><strong>' + esc(f.subject || '(no subject)') + '</strong><span class="mute">' + esc(SENDER) + '</span></div>' +
+    '<iframe sandbox="allow-same-origin" title="' + esc(f.subject + ', ' + label) + '" data-variant="' + f.variant + '"></iframe></div>';
+  return '<div class="frame"><h3>' + label + '</h3>' + (device === 'phone' ? app : '<div class="scroll" tabindex="0" role="region" aria-label="' + label + '">' + app + '</div>') + '</div>';
+}
+function head(v) { return '<div><h2>' + esc(title(v)) + '</h2><p class="soft">' + esc(v.thesis || '') + '</p></div>'; }
+function issues(v, f) {
+  var list = v.id === 'current' ? f.issues.concat((DATA.current || {})[f.email] || []) : [];
+  return list.length ? '<div><h3>Issues</h3><ul class="issues">' + list.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul></div>' : '';
+}
+function reading(v, devices) {
+  var f = file(v.id, view.email);
+  return '<section class="variant">' + head(v) + (f ? '<div class="frames">' + devices.map(function (d) { return frame(f, d); }).join('') + '</div>' + issues(v, f) : '<p>Not sent today, or no copy was found.</p>') + '</section>';
+}
+function inbox(v) {
+  var files = DATA.emails.map(function (e) { return file(v.id, e.id); }).filter(Boolean), dark = view.mode === 'light' ? '' : ' dark';
+  if (!files.length) return '';
+  return '<section class="variant">' + head(v) +
+    '<div class="frame"><h3>Desktop inbox</h3><div class="app' + dark + '">' + files.map(function (f) { return '<div class="row"><strong>' + esc(SENDER) + '</strong><div class="line">' + esc(f.subject) + ' <span class="mute">' + esc(f.preview) + '</span></div></div>'; }).join('') + '</div></div>' +
+    '<div class="frame"><h3>Phone inbox</h3><div class="app phone' + dark + '">' + files.map(function (f) { return '<div class="row"><strong>' + esc(SENDER) + '</strong><div class="line">' + esc(f.subject) + '</div><div class="two mute">' + esc(f.preview) + '</div></div>'; }).join('') + '</div></div></section>';
+}
+function size(frame) {
+  var doc = null;
+  try { doc = frame.contentDocument; } catch (e) { /* A locked-down host: keep the fixed height and let the frame scroll. */ }
+  if (!doc || !doc.body) return;
+  frame.style.height = '0';
+  frame.style.height = Math.max(doc.documentElement.scrollHeight, doc.body.scrollHeight) + 'px';
+}
+function render() {
+  var board = document.getElementById('board'), email = DATA.emails.find(function (e) { return e.id === view.email; });
+  var intro = view.show === 'inbox' ? '<h1>Inbox</h1><p class="soft">What people see before they open anything.</p>' : '<h1>' + esc(email.name) + '</h1><p class="soft">' + esc(email.trigger || '') + '</p>';
+  board.className = view.show;
+  board.innerHTML = '<div class="intro">' + intro + '</div>' + (view.show === 'inbox' ? VARIANTS.map(inbox) : view.show === 'compare' ? VARIANTS.map(function (v) { return reading(v, ['phone']); }) :
+    [reading(VARIANTS.find(function (v) { return v.id === view.show; }), ['desktop', 'phone'])]).join('');
+  board.querySelectorAll('iframe').forEach(function (f) { f.addEventListener('load', function () { size(f); }); f.srcdoc = source(file(f.dataset.variant, view.email)); });
+  document.querySelectorAll('#bar button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.show ? b.dataset.show === view.show : !view[b.dataset.off]); });
+  document.getElementById('email').value = view.email;
+  document.getElementById('mode').value = view.mode;
+}
+function go() {
+  var hash = view.show + '--' + view.email;
+  if (location.hash.slice(1) === hash) render(); else location.hash = hash;
+}
+document.getElementById('bar').innerHTML = '<select id="email" aria-label="Email">' + DATA.emails.map(function (e) { return '<option value="' + e.id + '">' + esc(e.name) + '</option>'; }).join('') + '</select>' +
+  '<button data-show="compare">Compare</button>' + VARIANTS.map(function (v) { return '<button data-show="' + v.id + '">' + (v.id === 'current' ? 'Current' : v.id.toUpperCase()) + '</button>'; }).join('') + '<button data-show="inbox">Inbox</button>' +
+  '<select id="mode" aria-label="Mail app colors">' + Object.keys(MODES).map(function (m) { return '<option value="' + m + '">' + MODES[m] + '</option>'; }).join('') + '</select>' +
+  '<button data-off="images">Images off</button><button data-off="styles">No style block</button>';
+document.getElementById('bar').addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.show) { view.show = b.dataset.show; go(); } else { view[b.dataset.off] = !view[b.dataset.off]; render(); }
+});
+document.getElementById('email').addEventListener('change', function (e) { view.email = e.target.value; if (view.show === 'inbox') view.show = 'compare'; go(); });
+document.getElementById('mode').addEventListener('change', function (e) { view.mode = e.target.value; render(); });
+/* #<view>--<email>, then any of --dark, --forced, --noimages, --nostyles. */
+function fromHash() {
+  var parts = location.hash.slice(1).split('--');
+  if (parts[0] === 'inbox' || parts[0] === 'compare' || VARIANTS.some(function (v) { return v.id === parts[0]; })) view.show = parts[0];
+  if (DATA.emails.some(function (e) { return e.id === parts[1]; })) view.email = parts[1];
+  parts.slice(2).forEach(function (p) { if (MODES[p]) view.mode = p; if (p === 'noimages') view.images = false; if (p === 'nostyles') view.styles = false; });
+  render();
+}
+addEventListener('hashchange', fromHash);
+addEventListener('resize', function () { document.querySelectorAll('iframe').forEach(size); });
+fromHash();
+</script>
+</body>
+</html>
