@@ -156,7 +156,7 @@ def check(url):
     status, headers, body, err = fetch(url)
     row = {"url": url, "status": status, "error": err,
            "location": headers.get("Location") if headers else None,
-           "x_robots_tag": headers.get("X-Robots-Tag") if headers else None}
+           "x_robots_tag": ", ".join(headers.get_all("X-Robots-Tag") or []) or None if headers else None}
     ctype = headers.get("Content-Type", "") if headers else ""
     if status == 200 and "html" in ctype.lower():
         p = PageParser(url)
@@ -232,11 +232,19 @@ def summarize(rows, from_sitemap, thin):
     return issues
 
 
+def sample(urls, limit):
+    """Spread the limit over the whole list: sitemaps group URLs by template, so
+    the first N would check one page type and miss the others."""
+    if limit <= 0 or len(urls) <= limit:
+        return urls
+    return [urls[i * len(urls) // limit] for i in range(limit)]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("source", help="sitemap URL, or a file with one URL per line")
     ap.add_argument("--host", help="site URL when SOURCE is a file (defaults to the first URL's host)")
-    ap.add_argument("--limit", type=int, default=200, help="max URLs to fetch (default 200)")
+    ap.add_argument("--limit", type=int, default=200, help="max URLs to fetch, spread evenly over the list (default 200; 0 for all)")
     ap.add_argument("--delay", type=float, default=1.0, help="seconds between requests (default 1.0)")
     ap.add_argument("--thin", type=int, default=150, help="word count under which raw HTML counts as thin")
     ap.add_argument("--json", action="store_true")
@@ -251,7 +259,7 @@ def main():
             urls = [l.strip() for l in fh if l.strip() and not l.startswith("#")]
         host = urllib.parse.urlsplit(args.host or (urls[0] if urls else "")).netloc.lower()
     total = len(urls)
-    urls = [u for u in urls if same_host(u, host)][: args.limit]
+    urls = sample([u for u in urls if same_host(u, host)], args.limit)
 
     rows = []
     for i, u in enumerate(urls):

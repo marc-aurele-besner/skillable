@@ -36,12 +36,15 @@ from collections import defaultdict
 from html.parser import HTMLParser
 from itertools import combinations
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 QUERY_KEYS = ("query", "top queries", "queries", "search query", "keyword")
 PAGE_KEYS = ("page", "top pages", "pages", "url", "landing page", "address")
 DATE_KEYS = ("date", "day")
 METRICS = ("clicks", "impressions", "ctr", "position")
+# Kept apart from STOPWORDS: these words carry the intent. "what is X", "how to use X",
+# and "why X" are different searches, so the intents command must not merge them.
+INTENT_WORDS = set("how what when where which who why vs can do does".split())
 STOPWORDS = set(
     "a an and are as at be by can do does for from how i in is it of on or "
     "the to vs what when where which who why with your you my our".split()
@@ -167,11 +170,11 @@ def url_variant_key(url: str) -> str:
 # ------------------------------------------------------------- text helpers
 
 
-def tokens(text: str) -> set[str]:
-    words = re.findall(r"[a-z0-9]+", text.lower())
+def tokens(text: str, keep: set[str] = frozenset()) -> set[str]:
+    words = re.findall(r"[^\W_]+", text.lower())
     out = set()
     for word in words:
-        if word in STOPWORDS:
+        if word in STOPWORDS and word not in keep:
             continue
         if len(word) > 4 and word.endswith("ies"):
             word = word[:-3] + "y"
@@ -187,13 +190,13 @@ def jaccard(a: set[str], b: set[str]) -> float:
     return len(a & b) / len(a | b)
 
 
-def near_duplicates(items: list[tuple[str, str]], threshold: float) -> list[dict]:
+def near_duplicates(items: list[tuple[str, str]], threshold: float, keep: set[str] = frozenset()) -> list[dict]:
     """items: (id, text). Returns pairs with token Jaccard >= threshold.
 
     Uses an inverted index so only items sharing a reasonably rare token are
     compared; very common tokens (in more than 200 items) are not used as keys.
     """
-    toks = [(ident, text, tokens(text)) for ident, text in items]
+    toks = [(ident, text, tokens(text, keep)) for ident, text in items]
     index: dict[str, list[int]] = defaultdict(list)
     for i, (_, _, t) in enumerate(toks):
         for word in t:
@@ -385,7 +388,7 @@ def cmd_intents(args) -> dict:
     active = [e for e in data if isinstance(e, dict) and e.get("status") != "merged"]
     exact: dict[str, list[str]] = defaultdict(list)
     for entry in active:
-        norm = " ".join(sorted(tokens(str(entry.get("intent", "")))))
+        norm = " ".join(sorted(tokens(str(entry.get("intent", "")), INTENT_WORDS)))
         if norm:
             exact[norm].append(entry.get("url", "?"))
     url_count: dict[str, int] = defaultdict(int)
@@ -395,7 +398,7 @@ def cmd_intents(args) -> dict:
         url_count[url] += 1
         variant[url_variant_key(url)].append(url)
     near = near_duplicates(
-        [(str(e.get("url", "?")), str(e.get("intent", ""))) for e in active], args.threshold
+        [(str(e.get("url", "?")), str(e.get("intent", ""))) for e in active], args.threshold, INTENT_WORDS
     )
     near = [p for p in near if p["a"] != p["b"] and p["score"] < 1.0]
     return {
@@ -460,6 +463,12 @@ def _strip_brand(titles: list[str]) -> list[str]:
     return out
 
 
+def _same_page_key(url: str) -> str:
+    """/about.html on disk is usually served, and canonicalized, as /about."""
+    path = unquote(urlsplit(url).path)
+    return re.sub(r"(/index)?\.html?$", "", path).rstrip("/")
+
+
 def cmd_titles(args) -> dict:
     root = Path(args.dir)
     pages = []
@@ -473,7 +482,7 @@ def cmd_titles(args) -> dict:
             continue
         rel = "/" + str(path.relative_to(root)).replace("\\", "/")
         rel = re.sub(r"(^|/)index\.html$", r"\1", rel) or "/"
-        if parser.canonical and urlsplit(parser.canonical).path.rstrip("/") != rel.rstrip("/"):
+        if parser.canonical and _same_page_key(parser.canonical) != _same_page_key(rel):
             continue  # canonicalized to another URL: not a competing page
         pages.append((rel, " ".join(parser.title.split()), [" ".join(h.split()) for h in parser.h1]))
 
