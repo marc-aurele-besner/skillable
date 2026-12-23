@@ -60,6 +60,8 @@ agent:  Listing every repo you own (and your orgs') …
 
 `sweep-all` fans out to `sweep`, which delegates red builds to `fix-renovate-pr` / `fix-dependabot-pr`. Composable playbooks, not one mega-prompt.
 
+The repetitive part is scripted: listing repos, classifying PRs, approving, and merging run as two commands (Python standard library and `gh`), so the agent only spends time on the PRs that need judgment.
+
 ## 🚀 Quick start
 
 Install with the [skills CLI](https://vercel.com/docs/agent-resources/skills). It detects which agents you have (Cursor, Claude Code, GitHub Copilot, Codex, Cline, and [many others](https://agentskills.io/clients)) and puts the skills where they look. You need Node.js for `npx`; skills that touch GitHub also expect an authenticated [GitHub CLI](https://cli.github.com/) (`gh auth login`).
