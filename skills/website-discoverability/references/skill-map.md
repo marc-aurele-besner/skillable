@@ -4,6 +4,27 @@ For each skill: what it does, the evidence that it applies, the evidence that it
 
 Legend for **Needs**: skills that should run (or already be satisfied) first.
 
+## Shortcuts
+
+One fact about the site settles many rows. Record the fact once as the evidence for all of them.
+
+| If the site has | Not applicable without further checks |
+|-----------------|----------------------------------------|
+| No structured set of objects (brochure site, blog, single app) | `entity-pages`, `category-pages`, `attribute-pages`, `combination-pages`, `comparison-tools`, `original-research`, `statistics-pages` |
+| Fewer than about 20 indexable pages | `keyword-cannibalization`, `content-consolidation`, `topic-clusters`, `pillar-pages`, `crawl-depth-optimization` |
+| One language and market | `international-seo` |
+| No video | `video-seo` |
+| No public API | `api-discoverability` |
+| No on-site search, filters, or 404 logs | `internal-search-mining`, `zero-result-analysis` |
+| Nothing tied to a place | `location-pages` |
+| A launch less than six months ago | `content-decay` |
+
+| If this is true | Do it first, before sizing content work |
+|-----------------|------------------------------------------|
+| Key routes are empty without JavaScript | `rendering-optimization` |
+| Production sends `noindex`, or robots.txt blocks valuable paths | `indexability`, `robots-optimization` |
+| No technical audit in `reports/` | `technical-seo`, which says which other technical skills are needed |
+
 ## 1. Technical SEO: can it be found at all?
 
 | Skill | Does | Applies when | Not when | Needs |
