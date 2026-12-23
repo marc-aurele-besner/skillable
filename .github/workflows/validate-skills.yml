@@ -8,6 +8,7 @@ on:
       - "README.md"
       - "CONTRIBUTING.md"
       - "scripts/validate_skills.py"
+      - "scripts/sync_discoverability.py"
       - ".github/workflows/validate-skills.yml"
   push:
     branches: [main]
@@ -17,6 +18,7 @@ on:
       - "README.md"
       - "CONTRIBUTING.md"
       - "scripts/validate_skills.py"
+      - "scripts/sync_discoverability.py"
       - ".github/workflows/validate-skills.yml"
   workflow_dispatch:
 
@@ -50,3 +52,6 @@ jobs:
         env:
           SKILLABLE_BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: python scripts/validate_skills.py
+
+      - name: Check the discoverability family is in sync
+        run: python scripts/sync_discoverability.py
