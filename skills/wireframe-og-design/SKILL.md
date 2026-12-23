@@ -40,16 +40,32 @@ Goal: show the user what their links could look like when shared. Read the curre
 
 Do not run a questionnaire. Fill gaps with sensible assumptions and list them in the report.
 
+## What ships with this skill
+
+Paths are relative to this skill's folder. Work in a scratch directory outside the project. The scripts are Python 3 with no install.
+
+- `scripts/og_audit.py`: reads a page's tags and images and lists what is wrong.
+- `assets/card-board.html`: a working board that draws the previews, feed size, square crop, and compare view from one template per variant.
+- `scripts/wireframe_check.py`: checks the board in headless Chrome and exports each card as an exact 1200 × 630 PNG.
+
 ## 1. Find the current social card
 
-Follow [references/og-discovery.md](references/og-discovery.md). Capture into a short working note:
+Run the audit on what platforms really receive, then use [references/og-discovery.md](references/og-discovery.md) to find where the tags are set:
 
-1. **Tags**, every `og:*` and `twitter:*` tag, where it is set (file and line), and whether it is static, per-page, or generated (`opengraph-image.tsx`, `next/og`, `@vercel/og`, Satori, a build script).
-2. **Images**, the file or route behind each `og:image` and `twitter:image`, its real size, format, and weight. Note mismatches: wrong ratio, under 1200 px wide, over 5 MB, missing `twitter:card`, relative URLs, no `og:image:alt`.
-3. **Content**, the title, description, and site name the tags carry. These are the card's real copy.
-4. **Gaps**, no card at all, the favicon reused as the image, a screenshot crop, the same card on every page.
+```bash
+python3 scripts/og_audit.py https://<site> https://<site>/<deep-page>       # the live site
+python3 scripts/og_audit.py <build>/index.html --public <project>/public    # or a local build
+python3 scripts/og_audit.py --image <project>/public/og.png                 # or one image file
+```
 
-If the project ships no card, say so plainly; the "Current" slot then shows the plain fallback a platform draws (title and domain, no image).
+Fetch only public pages of the user's own site. Capture into a short working note:
+
+1. **Tags**: every `og:*` and `twitter:*` tag, where it is set (file and line), and whether it is static, per-page, or generated (`opengraph-image.tsx`, `next/og`, Satori, a build script).
+2. **Images**: size, format, and weight, plus the issues the audit lists.
+3. **Content**: the title, description, and site name the tags carry. These are the card's real copy.
+4. **Gaps**: no card at all, the favicon reused as the image, a screenshot crop, the same card on every page.
+
+If the project ships no card, say so plainly. The "Current" slot then shows what a platform draws without an image.
 
 ## 2. Read the project's look and layout
 
@@ -68,40 +84,48 @@ If the project has no UI, derive a neutral system from its README and brand asse
 
 ## 3. Diverge: variants
 
-Pick N **variants** that differ in **layout and concept**, not just color. Good families, in order of preference:
+A card has about one second in a feed. Before drawing, write one line: **who sees this link, where, and what should make them click?** Then pick N variants that answer it in different ways:
 
-- Hero echo: the site's own hero, reframed at 1200 × 630
-- Big type: the title alone, set large in the display font
-- Product shot: a framed screenshot or UI fragment of the product
-- Split: copy on one side, visual or motif on the other
-- Mark-led: the logo large, with a short tagline
-- Pattern / motif: the site's background or illustration system as the stage
-- Code or data: a snippet, command, or number that sums up the product
+- **Hero echo**: the site's own hero, reframed at 1200 × 630
+- **Big type**: the promise alone, set large in the display font
+- **Product shot**: one framed piece of the product, close enough to read
+- **Split**: a short line on one side, a visual on the other
+- **Mark-led**: the logo large, with a tagline. Only for a brand people already know
+- **Motif**: the site's pattern or illustration system as the stage
+- **Proof**: a snippet, command, result, or real number that sums up the product
 
-Name each variant ("A · Hero echo"), write a one-sentence thesis, and number it `A`…`F` so the user can refer to "C". Keep the copy true to the project: reuse its real title and description, or a tightened version, never invented claims or metrics.
+Two variants with the same layout and different backgrounds are one variant. Name each ("A · Hero echo"), give it a one-sentence thesis, and letter them `A` to `F`.
+
+**The card should not repeat the title.** Most apps print the page title right under or over the image. Use the image for what the title cannot say. Keep copy true to the project: its real words or a tightened version, never invented claims or numbers.
 
 ## 4. Build each card
 
-Draw every card as HTML/CSS with inline SVG, using the rules in [references/card-craft.md](references/card-craft.md). For each variant produce:
+Copy `assets/card-board.html` to the scratch directory as `wireframe-og-<brand>.html`. Replace the parts marked `PRODUCT`: the tokens, `META` (the page's real tags), `CARDS`, the card styles, and one `<template id="card-x">` per variant. Follow [references/card-craft.md](references/card-craft.md). Put the current image in as a `data:` URI. The board then draws, for each card:
 
-- **Full card**: exactly 1200 × 630, shown scaled to fit with its real size labelled, plus a small safe-area overlay toggle.
-- **Share previews**: the same card inside mock unfurls for X (`summary_large_image`), LinkedIn, Slack, Discord, and iMessage, using the real title, description, and domain. These show the crop and what text the platform adds around the card.
-- **Small size**: the card at about 300 px wide, to check that the headline still reads in a feed.
-- **Square crop** (only if `twitter:card` is `summary` or the project targets it), the centered square the platform keeps.
+- the full card at 1200 × 630, with a safe-area overlay that also marks where X prints the title
+- previews for X, LinkedIn, Slack, Discord, and iMessage, in light and dark apps
+- the card at 300 px wide, and its square crop
+- a compare view of the current card and every variant
 
-Color and type come only from the project's tokens and fonts. Use the project's real logo; if none exists, use the brand name set in the display font, never an invented mark.
+Color and type come only from the project's tokens and fonts. Use the project's real logo; if none exists, set the brand name in the display font, never an invented mark.
+
+Check it, then look at the screenshots:
+
+```bash
+python3 scripts/wireframe_check.py check wireframe-og-<brand>.html --hash a,b,c,compare --widths 390,1280 --out shots/
+```
+
+For each card ask: does the headline read at 300 px? Is there one focal point? Does it still work under X's title strip? Would it be recognized as this product with the logo covered? Redraw the ones that fail.
+
+Test the winning layouts with the project's **longest** real title too. A card that only fits one headline cannot become a template.
 
 ## 5. Publish: every variant in one artifact
 
-Publish all variants of a pass together in **one** artifact so they sit side by side and collect comments in one place. Never publish one artifact per variant.
+Publish all variants of a pass in **one** artifact, never one each.
 
-- **Design canvas (preferred)**: call the artifact tool's `quickstart` with intent `design` and follow the Design type's instructions for its file format. Create one canvas titled `<Brand> social cards`. Then:
-  - a first artboard `Current` with the existing card (or the no-image fallback), its tags, and the issues found in step 1;
-  - one artboard per variant, titled `<letter> · <name>` (e.g. "B · Big type"), about 1440 px wide, fluid height;
-  - each artboard holds: the variant name and thesis, the palette and fonts used, the full card, the five share previews in a row, and the small-size check;
-  - a canvas note above the first artboard: `Social card: <Brand> · N variants · 1200 × 630`.
-- **Single page (fallback)**: when no canvas type is available, publish one HTML page with a variant switcher (`#current`, `#a`, `#b`, …) in the toolbar, a "Preview in" platform selector, and a compare view that shows the current card and every variant in the same platform preview. Title it `<Brand> social cards`.
-- **No artifact tool**: write the same single page to a scratch directory outside the project as `wireframe-og-<brand>.html` and open it locally (`open` / `xdg-open`).
+- **Design canvas (preferred when available)**: ask the artifact tool for its design type and follow that type's instructions for its file format. Create one canvas titled `<Brand> social cards` with one row per variant: the card as its own artboard at exactly 1200 × 630, so the user can export it as a PNG at 1×, then an artboard with the previews. Start with a row for the current card, and put a title note above the grid. Artboards have their own format: redraw the cards in it, do not paste the board in.
+- **Single page**: publish the board itself, titled `<Brand> social cards`.
+- **No artifact tool**: leave the board in the scratch directory and open it locally (`open` / `xdg-open`).
 - Never commit images, change meta tags, create branches, or open PRs unless the user asks.
 
 ## 6. Report the first pass
@@ -117,7 +141,7 @@ Publish all variants of a pass together in **one** artifact so they sit side by 
 | --- | --- | --- | --- |
 | A · Hero echo | … | … | … |
 
-**Strongest:** <letter> (one line why)
+**My pick:** <letter>, because <what it does in a feed that the others do not>
 **Assumptions:** <bullets: copy tightened, theme chosen, font fallback, focus page>
 **Pick a variant by letter (e.g. "C"), mix (e.g. "A's layout with D's background"), or ask for another round.**
 ```
@@ -130,14 +154,20 @@ Every change goes into the **same** artifact so its link stays stable.
 - **"Mix A and D"** → a new variant `M1` that names what it took from each.
 - **"More like B"** → N fresh variants in B's family that avoid layouts already shown.
 - **Feedback on a detail** (headline size, logo position, background) → apply it to that variant and list the change in one line.
-- When the user settles on a variant, offer a handoff that matches step 1's setup: the meta tags to set (`og:image`, `og:image:width`, `og:image:height`, `og:image:alt`, `twitter:card`, `twitter:image`), and either a static 1200 × 630 export or a generator template for the stack in use (for example `app/opengraph-image.tsx` with `next/og`). Write it to the repo only if asked.
+- When the user settles on a variant, offer a handoff that matches step 1's setup:
+  - PNG files: `python3 scripts/wireframe_check.py export wireframe-og-<brand>.html --all --only 'c-*' --out exports/`. Run `og_audit.py --image` on the result.
+  - The tags to set: `og:title`, `og:description`, `og:url`, `og:image` (absolute URL), `og:image:width`, `og:image:height`, `og:image:alt`, `twitter:card` as `summary_large_image`.
+  - For per-page cards, a template for the stack in use, such as `app/opengraph-image.tsx` with `next/og`.
+  - A reminder that platforms cache cards, so a new image needs a new file name or a re-scrape.
+
+  Write any of it to the repo only if asked.
 
 ## Quality bar before reporting
 
 - [ ] The current card (or its absence) is shown and its issues are named, with file references
-- [ ] Every variant is exactly 1200 × 630 and differs from the others in layout or concept
-- [ ] Headline reads at 300 px wide, and nothing important sits outside the safe area
-- [ ] Each variant appears in all five share previews with the real title, description, and domain
+- [ ] Every variant is exactly 1200 × 630 and differs from the others in layout and concept
+- [ ] Headline reads at 300 px, and nothing important sits outside the safe area or under X's title strip
+- [ ] The image adds something the page title does not already say
 - [ ] Colors, fonts, and logo come from the project; copy comes from its real tags and README
-- [ ] All variants sit in one artifact, each labelled and easy to compare
-- [ ] Nothing committed, and no network access beyond the project's own font and image links
+- [ ] `check` reports no errors, and the screenshots were looked at
+- [ ] One artifact, each variant labeled; nothing committed
