@@ -64,17 +64,21 @@ agent:  Listing every repo you own (and your orgs') …
 
 Install with the [skills CLI](https://vercel.com/docs/agent-resources/skills). It detects which agents you have (Cursor, Claude Code, GitHub Copilot, Codex, Cline, and [many others](https://agentskills.io/clients)) and puts the skills where they look. You need Node.js for `npx`; skills that touch GitHub also expect an authenticated [GitHub CLI](https://cli.github.com/) (`gh auth login`).
 
-**Every skill, on every project on this machine:**
+**Install or update every skill, on every project on this machine:**
 
 ```bash
-npx skills add -g marc-aurele-besner/skillable
+npx skills add -g marc-aurele-besner/skillable --skill "*" -y
 ```
+
+Run the same command again whenever you want to catch up: it refreshes the skills you have and adds the ones published since. It replaces installed files, so keep your own edits to a skill under a different name.
 
 **This project only** (committed with the repo, shared with your team):
 
 ```bash
-npx skills add marc-aurele-besner/skillable
+npx skills add marc-aurele-besner/skillable --skill "*" -y
 ```
+
+**Pick from a list:** leave off `--skill "*" -y` and the CLI asks which skills and agents you want.
 
 **One skill:**
 
@@ -86,7 +90,7 @@ npx skills add marc-aurele-besner/skillable --skill sweep-dependency-prs
 
 ```bash
 npx skills add marc-aurele-besner/skillable --list   # preview without installing
-npx skills update                                    # pull the latest versions
+npx skills update                                    # update what's installed, without adding new skills
 npx skills remove sweep-dependency-prs               # uninstall one skill
 npx skills find skillable                            # search the public directory
 ```
@@ -364,7 +368,7 @@ The wireframe, dashboard, and map skills publish an interactive page as an Artif
 
 ### How do I update or remove skills?
 
-Run `npx skills update` to pull the latest versions and `npx skills remove <skill-name>` to uninstall one. If you copied folders manually, `git pull` the clone and copy them again.
+To update everything and get newly published skills, run the install command again: `npx skills add -g marc-aurele-besner/skillable --skill "*" -y` (drop `-g` for a project install). To update only the skills you already have, run `npx skills update`. It covers skills from every source you installed, and doesn't add new ones. Use `npx skills remove <skill-name>` to uninstall one. If you copied folders manually, `git pull` the clone and copy them again.
 
 ### Can I write my own skill or suggest one?
 
