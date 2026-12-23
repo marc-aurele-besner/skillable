@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Keep the website-discoverability family in sync.
+"""Keep the website-discoverability family, and other copied files, in sync.
 
 A skill is installed on its own, so it cannot link to files in another skill:
 shared text and helper scripts are copied. This script makes the copies safe.
@@ -12,11 +12,11 @@ Checks:
     section in templates/discoverability/SKILL.md. Extra text may follow it.
   - references/skill-map.md lists exactly the skills built on that template,
     and every "N discoverability skills" count matches.
-  - Duplicated helper scripts are identical.
+  - Duplicated files are identical, including those of the wireframe family.
 
 --fix replaces the old shared text (read from the template at --old-ref,
 default HEAD) with the current one and keeps what each skill added after it.
-Run it before committing the template edit. Helper scripts are copied from the
+Run it before committing the template edit. Duplicated files are copied from the
 first path in SCRIPT_COPIES to the others.
 """
 
@@ -44,6 +44,15 @@ SCRIPT_COPIES = (
      "crawl-depth-optimization/scripts/link_graph.py"),
     ("keyword-cannibalization/scripts/search_data.py",
      "content-decay/scripts/search_data.py"),
+    # The wireframe family shares no template, only these two files.
+    ("wireframe-feature/scripts/wireframe_check.py",
+     "wireframe-redesign/scripts/wireframe_check.py",
+     "wireframe-logo-design/scripts/wireframe_check.py",
+     "wireframe-og-design/scripts/wireframe_check.py",
+     "wireframe-social-profile-design/scripts/wireframe_check.py",
+     "save-wireframe/scripts/wireframe_check.py"),
+    ("wireframe-feature/assets/harness.html",
+     "wireframe-redesign/assets/harness.html"),
 )
 
 
@@ -142,10 +151,12 @@ def main() -> int:
     for first, *copies in SCRIPT_COPIES:
         source = (SKILLS / first).read_bytes()
         for copy in copies:
-            if (SKILLS / copy).read_bytes() == source:
+            target = SKILLS / copy
+            if target.is_file() and target.read_bytes() == source:
                 continue
             if args.fix:
-                (SKILLS / copy).write_bytes(source)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(source)
                 changed += 1
             else:
                 problems.append(f"skills/{copy}: differs from skills/{first}")
