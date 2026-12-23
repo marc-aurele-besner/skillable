@@ -1,114 +1,52 @@
-# Prototype harness: one page, every variant, every route
+# Prototype harness: scaling it to a whole product
 
-A proven shape for the single-file redesign prototype. Adapt names to the product; keep the structure.
+`assets/harness.html` is a working page. Open it first and click through it. This file explains the parts and how to grow them from four routes to forty.
 
-## File layout
+## The parts
 
-```html
-<body data-v="a">
-  <div id="app"></div>          <!-- product: shell + page + overlays -->
-  <div id="proto" class="proto"></div>  <!-- prototype toolbar, outside the product -->
-  <div id="toasts" aria-live="polite"></div>
-  <script>window.APP_DATA = { /* real, trimmed content + true counts */ };</script>
-  <script>/* data helpers → state → router → shells → pages → toolbar → events */</script>
-</body>
-```
+| Object | You write | The harness uses it for |
+| --- | --- | --- |
+| Token blocks (`.wf-screen`, `.wf-screen[data-theme="dark"]`) | the project's token names and values | theme switching, per frame |
+| `DATA` | trimmed real content and true totals | shared by all variants, so a favorite added in A shows in B |
+| `PRODUCT` | storage key and start path | saved toolbar choices, first page |
+| `ROLES`, `STATES` | one entry per role and forced state | toolbar, coverage run |
+| `VARIANTS` | `name`, `thesis`, `shell`, optional `overlay` and `pages` | toolbar, compare |
+| `ROUTES` | `path`, `name`, `sample`, `render` | router, page list, coverage run |
+| `ACTIONS`, `FORMS` | one function per `data-act`, `data-input`, and `data-form` | clicks, typing, and submits |
+| `ASSUMPTIONS` | one line per invention | the "Assumed" list |
 
-CSS order: tokens on `:root` (project token names) → dark values under `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {…} }` and `:root[data-theme="dark"] {…}` → base and shared components → per-variant overrides with `body[data-v="b"] .card {…}` → responsive rules → toolbar and compare styles (fixed neutral colors, independent of the product theme).
+Each render function takes `ctx` and returns an HTML string:
 
-## Variants
+| On `ctx` | Use |
+| --- | --- |
+| `v`, `path`, `params`, `role`, `state`, `data` | what to draw |
+| `ui`, `set({…})` | state of this frame (open dialog, filter, form values); `set` redraws. Cleared when the page changes |
+| `link(path)`, `go(path)` | every link and redirect inside the product |
+| `gate(render, {loading, empty, error})` | wraps each section that loads data |
+| `request(ms)` | a promise with latency that honors "Next request fails" |
+| `toast(text)` | a message, also announced to screen readers |
+| `id(name)` | ids that stay unique when compare shows several frames |
 
-```js
-var VARIANTS = {
-  a: {name: 'A · Omnibox', thesis: 'One smart box does everything…'},
-  b: {name: 'B · Decoder studio', thesis: 'Tool-first two-pane home…'},
-  c: {name: 'C · Editorial', thesis: 'Magazine-grade masthead…'},
-  d: {name: 'D · Bento app', thesis: 'App shell with sidebar and ⌘K…'}
-};
-```
+Escape every value from `DATA` or a form with `esc()`.
 
-Pages share one function per route; where a variant's concept differs, branch inside it (`R.v === 'c' ? homeC() : …`). Shells differ per variant (top nav vs. sidebar app shell vs. masthead), each with its own mobile pattern.
+## Rules that keep it working
 
-## State
+- **Links are hashes of the form `#<variant>--<segments joined by -->`**, built by `ctx.link()`. Slashes, `?`, and `=` do not survive in an artifact's shared link, so slugs may hold letters, digits, and single hyphens only. Keep filters, sort, and tabs in `ctx.ui`.
+- **Breakpoints are `@container screen (…)`.** The frame is the container, so phone preview and compare lay out like the real width.
+- **Overlays go in `overlay(ctx)`**, positioned `absolute`. They then stay inside their own frame. Give dialogs `role="dialog"` and a label to get focus handling and Esc.
+- **Ids come from `ctx.id()`**, and labels point at them.
+- **No iframes for compare.** A page that frames itself can be blocked as recursion.
 
-```js
-var STORE_KEY = '<product>-redesign-v1';
-var S = {theme: 'system', v: 'a', user: null, force: 'live', failNext: false, proto: false /* + product state: history, favorites, usage… */};
-try { Object.assign(S, JSON.parse(localStorage.getItem(STORE_KEY) || 'null') || {}); } catch (e) {}
-function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (e) {} }
-var UI = {};   // open menus, drawers, palette, dialogs, reset on route change
-var PAGE = {}; // per-page transient state, reset on route change
-```
+## Growing to a whole product
 
-Product state is shared by all variants, so a favorite added in A shows on B's dashboard; that keeps the comparison fair.
+- **Order**: all routes with plain pages first, then shells, then the pages where a concept differs. A variant's `pages` object holds only its own versions: `pages: {'': homeC, 'emoji/:slug': emojiC}`. Everything else falls back to the shared page.
+- **Shared pages must still look at home.** Skin shared components per variant with `.wf-screen[data-v="c"] .panel { … }` placed after the shared rules, and override tokens the same way: `.wf-screen[data-v="c"] { --radius: 0; }`. Give a variant's dark values their own block, `.wf-screen[data-v="c"][data-theme="dark"]`.
+- **Shells do the heavy lifting.** Two variants with the same shell read as one design.
+- **Lists**: write one `filtered(ctx)` helper that reads `ctx.ui.query`, `ctx.ui.sort`, and `ctx.ui.page`, and let every variant use it. A field with `data-input="name"` calls that action on every keystroke, and focus and caret survive the redraw.
+- **Search and palettes**: a dialog in `overlay` with a text field and a list of links marked `data-list`. Arrow keys move from the field into the list, Enter opens.
+- **Sections**: keep the banner comments (`/* ===== Name ===== */`). `save-wireframe` splits the page at them.
+- **Start call last**: `WF.start()` stays at the end, after everything it uses.
 
-## Router
+## Checking
 
-```js
-// #/<variant>/<path>?<query>
-function parse() {
-  var h = location.hash.replace(/^#\/?/, ''), qi = h.indexOf('?');
-  var qs = qi >= 0 ? h.slice(qi + 1) : ''; if (qi >= 0) h = h.slice(0, qi);
-  var parts = h.split('/').filter(Boolean).map(decodeURIComponent);
-  var v = /^[a-e]$/.test(parts[0]) ? parts.shift() : S.v;
-  var q = Object.fromEntries(new URLSearchParams(qs));
-  return {v: v, parts: parts, q: q, embed: q.embed === '1'};
-}
-function L(path) { return '#/' + R.v + '/' + (path || ''); } // every in-product link goes through L()
-window.addEventListener('hashchange', function () { R = parse(); /* reset UI/PAGE if path changed */ render(); });
-```
-
-`route()` is one table mirroring the real paths (`emoji/:slug`, `emoji/category/:key`, `dashboard/:tab`, `admin/emojis/:slug`…) and falls through to `page404()`. Each page returns `{title, html, bare?, after?}`; `after` wires anything that needs the DOM (streaming, focus).
-
-## Render loop and events
-
-- `render()` sets `body[data-v]`, applies the theme, builds `shell(page) + overlays()`, renders the toolbar (hidden when `embed`), restores focus and caret, then runs `page.after`.
-- One delegated `click`, `input`, `submit`, and `keydown` listener on `document`, dispatching on `data-act`, `data-input`, and `data-form` attributes, keeps hundreds of controls manageable.
-- Global keys: Esc closes the top overlay; ⌘K / Ctrl+K opens the palette where a variant has one; arrows and Enter drive suggestion lists.
-
-## Forced states and latency
-
-```js
-function gate(okHtml, opts) {
-  if (S.force === 'loading') return skeleton(opts);
-  if (S.force === 'error') return errorBox();
-  if (S.force === 'empty') return emptyBox(opts);
-  return okHtml;
-}
-function fakeRequest(ms) {
-  return new Promise(function (res, rej) {
-    setTimeout(function () { if (S.failNext) { S.failNext = false; save(); rej(new Error('Simulated failure')); } else res(); }, ms || 600);
-  });
-}
-```
-
-Wrap every data-backed section in `gate()`; route every submit through `fakeRequest()`.
-
-## Toolbar
-
-Rows: header (`PROTOTYPE`, Compare, minimize) · variant buttons + thesis · theme · user role · state · simulate (next request fails, reset quota, reset all) · page jump `<select>` built from a `SITEMAP` array that lists every route in the coverage matrix. Minimized, it is one button: `<variant name> · switch variant, theme, user, state ▸`. Switching variant rewrites only the first hash segment, so the page and query stay.
-
-## Compare view
-
-```js
-function compareHtml() {
-  var path = R.parts.join('/');
-  return '<div class="compare">' + Object.keys(VARIANTS).map(function (k) {
-    return '<div class="fr"><span>' + VARIANTS[k].name + '</span><iframe src="#/' + k + '/' + path + '?embed=1"></iframe></div>';
-  }).join('') + '</div>';
-}
-```
-
-Grid of 2 columns on desktop (one per row on mobile); iframes at `width:200%;height:200%;transform:scale(.5)` so each frame shows a desktop-width page. Frames share `localStorage`, so role and theme match across them.
-
-## Coverage loop (optional, when a headless browser is available)
-
-```js
-// bun or node + playwright, run from a scratch directory, not the project
-for (const v of variants) for (const path of sitemap) {
-  await page.goto(`file://${file}#/${v}/${path}`);
-  // assert: no console errors, no 404 heading, toolbar page-jump lists `path`
-}
-```
-
-Report any failures and fix them before publishing.
+`WF.coverage()` renders every variant × route × role × state off screen. It lists pages that throw, fall through to the not-found page, print `undefined`, link to a missing route, or name an action that does not exist. `wireframe_check.py check` runs it and prints the result. In the browser console, `WF.hashes()` lists every page's hash.

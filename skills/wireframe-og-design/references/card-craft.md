@@ -7,6 +7,7 @@ Rules for drawing each social card so variants are comparable, legible at feed s
 - **Size**: every card is a fixed `1200 × 630` element. Scale it for display with `transform: scale()` inside a wrapper; never let it reflow. Label the real size under it.
 - **Safe area**: keep text and the logo inside a `64 px` inset (live area `1072 × 502`). Some platforms round the corners or crop a few pixels; the inset survives both.
 - **Center band**: anything that must survive a square crop (`summary` cards, some chat apps) sits inside the centered `630 × 630` band. Show that band in the safe-area overlay.
+- **Title strip**: X prints the page title over the bottom-left of the image. Keep the bottom 140 px free of text and logos, or accept that they will be covered.
 - **One ground**: a single background from the project's tokens (light ground, dark ground, or brand color). A texture, grid, or motif is fine only if the site already uses it.
 
 ## Typography
@@ -19,7 +20,7 @@ Rules for drawing each social card so variants are comparable, legible at feed s
 ## Composition
 
 - One focal point per card: the headline, the product shot, or the mark. Not all three at the same weight.
-- Put the logo in a consistent spot across per-page versions (usually top-left or bottom-left of the safe area), at 48–72 px tall.
+- Put the logo in a consistent spot across per-page versions (usually top-left of the safe area; never bottom-left, where X prints the title), at 48–72 px tall.
 - Product shots and UI fragments are drawn as HTML or SVG from the project's own components and tokens, framed with the project's radius. Do not embed raster screenshots unless the project already ships one; then reference that file.
 - Leave at least 25% of the card empty. Cards that fill every edge read as ads.
 
@@ -35,11 +36,13 @@ Each preview is a static mock, drawn in neutral UI colors (not the project's tok
 
 | Platform | Card shown as | Text around the card |
 | --- | --- | --- |
-| X `summary_large_image` | 1.91:1, rounded corners, domain overlaid bottom-left | Title only, under the image on some clients |
-| LinkedIn | 1.91:1, full width of the post | Title and domain below |
+| X `summary_large_image` | 1.91:1, rounded corners, page title in a dark strip over the bottom-left | "From domain" below. No description |
+| LinkedIn | 1.91:1, full width of the post; an image under 401 px wide becomes a thumbnail | Title and domain below |
 | Slack | Small left bar, site name, bold title, description, image below at about 360 px wide | All three lines |
 | Discord | Embed with a colored left border (`theme-color` if set), title, description, image | All three lines |
 | iMessage | Large image with a gray caption bar | Title and domain |
+
+Clients change these layouts often, and X has changed its card several times. Treat the previews as a close guess checked in December 2026, and tell the user to paste a real link into the app that matters most to them.
 
 Draw these as generic UI shapes. Do not copy a platform's logo, icons, or trademarked artwork, and label each preview by platform name in plain text.
 

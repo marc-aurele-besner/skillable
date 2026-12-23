@@ -42,6 +42,13 @@ Goal: show the user what their social profiles could look like as one coherent k
 
 Do not run a questionnaire. Fill gaps with sensible assumptions and list them in the report.
 
+## What ships with this skill
+
+Paths are relative to this skill's folder. Work in a scratch directory outside the project.
+
+- `assets/profile-board.html`: a working board. You draw one avatar and one banner per variant; it fits the banner to each platform's safe zone and draws the mock profiles, crops, small sizes, and compare view.
+- `scripts/wireframe_check.py`: checks the board in headless Chrome and exports every asset as a PNG at its exact size. Python 3, no install.
+
 ## 1. Find the current profile assets
 
 Follow [references/profile-discovery.md](references/profile-discovery.md). Capture into a short working note:
@@ -68,40 +75,43 @@ For a `user` subject with no brand system, derive a neutral one from the portfol
 
 ## 3. Diverge: variants
 
-Pick N **kit variants** that differ in **concept and layout**, not just color. Good families:
+A profile is read in this order: avatar (in every comment and list), name, then banner (only on a visit). So the avatar has to work alone, and the banner should say what the name does not. Pick N **kit variants** that differ in concept and layout:
 
-- Mark-led: the logo carries the avatar and a quiet field carries the banner
-- Big type: the name or tagline set large in the banner, the avatar a simple monogram
-- Pattern / motif: the site's background or illustration system as the banner stage
-- Product shot: a framed UI fragment in the banner, the mark in the avatar
-- Split: copy on one side, visual on the other, with the empty zone kept for the avatar overlap
-- Photo-led (`user` only): the real photo in the avatar, a typographic banner
+- **Mark-led**: the logo carries the avatar and a quiet field carries the banner
+- **Big type**: the promise set large in the banner, a simple monogram in the avatar
+- **Motif**: the site's pattern or illustration system as the banner stage
+- **Product shot**: a framed piece of the product in the banner, the mark in the avatar
+- **Split**: copy on one side, visual on the other, with room for the avatar overlap
+- **Photo-led** (`user` only): the real photo in the avatar, a typographic banner
 
-Name each variant ("A · Mark-led"), write a one-sentence thesis, and number it `A`…`F`. Keep every asset in a variant on one system: the same ground, type, and mark treatment, so the kit reads as one identity on every platform.
+Name each variant ("A · Mark-led"), write a one-sentence thesis, and letter them `A` to `F`. Two variants that swap ground colors are one variant. Within a variant every asset shares one ground, type, and mark treatment, so the kit reads as one identity on every platform.
 
-## 4. Build each asset
+The banner should not repeat the profile name in large type: the platform prints it right below. Say what the product does, or show it.
 
-Draw every asset as HTML/CSS with inline SVG, using the rules in [references/profile-craft.md](references/profile-craft.md) and the sizes in [references/platform-specs.md](references/platform-specs.md). For each variant produce:
+## 4. Build the kit
 
-- **Master avatar**: one 1:1 artwork (at least 800 × 800) shown with the circle mask and the rounded-square mask.
-- **Banners**: one per requested platform at its real pixel size, with the real size labelled.
-- **Mock profiles**: each platform's banner and avatar inside a generic profile layout, desktop and mobile, with the avatar overlap and the platform's crop drawn in. This is where the safe zones are judged.
-- **Safe-zone overlay toggle**: shows the zone that survives every crop and the area the avatar and UI cover.
-- **Small size**: the avatar at 48 px and 32 px to check it still reads in comments and lists.
+Copy `assets/profile-board.html` to the scratch directory as `wireframe-social-<brand>.html` and replace the parts marked `PRODUCT`:
 
-Color and type come only from the project's tokens and fonts. Use the project's real logo; if none exists, use the brand name set in the display font, never an invented mark.
+1. The tokens and asset styles, `SUBJECT`, `PLATFORMS`, and `VARIANTS` (with alt text).
+2. `<template id="avatar-x">`: one 800 × 800 artwork.
+3. `<template id="banner-x">`: a `.ground` layer that fills the banner and a `.content` box sized in `em`. The board places that box in every platform's safe zone.
+4. `<template id="banner-x-<platform>">` where one layout does not suit, usually the very thin LinkedIn company banner or a banner with a visual.
+
+Follow [references/profile-craft.md](references/profile-craft.md), and [references/platform-specs.md](references/platform-specs.md) for sizes. If you change a size, change it in both the reference note and the board's `SPECS`. Color and type come only from the project's tokens and fonts. Use the project's real logo; if none exists, set the brand name in the display font, never an invented mark.
+
+```bash
+python3 scripts/wireframe_check.py check wireframe-social-<brand>.html --hash a,b,c,compare --widths 390,1280 --out shots/
+```
+
+Then look at the screenshots with **Safe zones** on. For each mock: does the avatar cover any text, on desktop or mobile? Does the banner line read in the mobile mock? Is the 32 px avatar still recognizable? Does the avatar stand out from the banner behind it? Fix what fails.
 
 ## 5. Publish: every variant in one artifact
 
-Publish all variants of a pass together in **one** artifact so they sit side by side and collect comments in one place. Never publish one artifact per variant.
+Publish all variants of a pass in **one** artifact, never one each.
 
-- **Design canvas (preferred)**: call the artifact tool's `quickstart` with intent `design` and follow the Design type's instructions for its file format. Create one canvas titled `<Brand> social profile kit`. Then:
-  - a first artboard `Current` with the existing assets (or the platform defaults), the handles found, and the issues from step 1;
-  - one artboard per variant, titled `<letter> · <name>`, about 1440 px wide, fluid height;
-  - each artboard holds: the variant name and thesis, the palette and fonts used, the master avatar with both masks, every banner, the mock profiles, and the small-size check;
-  - a canvas note above the first artboard: `Social kit: <Brand> · N variants · <platforms>`.
-- **Single page (fallback)**: when no canvas type is available, publish one HTML page with a variant switcher (`#current`, `#a`, `#b`, …), a platform selector, a desktop/mobile toggle, and a compare view that shows every variant in the same mock profile. Title it `<Brand> social profile kit`.
-- **No artifact tool**: write the same single page to a scratch directory outside the project as `wireframe-social-<brand>.html` and open it locally (`open` / `xdg-open`).
+- **Design canvas (preferred when available)**: ask the artifact tool for its design type and follow that type's instructions for its file format. Create one canvas titled `<Brand> social profile kit` with one row per variant. Give each avatar and banner its own artboard at its exact pixel size, so the user can export it as a PNG at 1×, followed by an artboard with the mock profiles. Start with a row for the current assets and the issues from step 1. Artboards have their own format: redraw the assets in it, do not paste the board in.
+- **Single page**: publish the board itself, titled `<Brand> social profile kit`.
+- **No artifact tool**: leave the board in the scratch directory and open it locally (`open` / `xdg-open`).
 - Never commit images, create branches, or open PRs unless the user asks.
 
 ## 6. Report the first pass
@@ -117,7 +127,7 @@ Publish all variants of a pass together in **one** artifact so they sit side by 
 | --- | --- | --- | --- |
 | A · Mark-led | … | … | … |
 
-**Strongest:** <letter> (one line why)
+**My pick:** <letter>, because <one line>
 **Assumptions:** <bullets: placeholder handles, monogram instead of photo, copy tightened, platform specs date>
 **Pick a variant by letter (e.g. "C"), mix (e.g. "A's avatar with D's banner"), or ask for another round.**
 ```
@@ -130,16 +140,16 @@ Every change goes into the **same** artifact so its link stays stable.
 - **"Mix A and D"** → a new variant `M1` that names what it took from each.
 - **"More like B"** → N fresh variants in B's family that avoid layouts already shown.
 - **Feedback on a detail** (avatar crop, tagline size, banner color) → apply it to that variant and list the change in one line.
-- When the user settles on a variant, offer a handoff: a list of every file with its exact pixel size and format, and an export of each as SVG or PNG. Write to the repo only if asked.
+- When the user settles on a variant, export it: `python3 scripts/wireframe_check.py export wireframe-social-<brand>.html --all --only 'c-*' --out exports/`. Hand over the folder with a list of file, size, platform, and alt text, and the upload limits from the specs. Write to the repo only if asked.
 
 ## Quality bar before reporting
 
-- [ ] Every asset is drawn at its platform's real pixel size, and the size is labelled
-- [ ] Nothing important sits under the avatar overlap, the circle mask, or the mobile crop
-- [ ] The avatar still reads at 48 px and 32 px
+- [ ] Every asset is at its platform's real pixel size, and the size is labeled
+- [ ] Nothing important sits under the avatar, the circle mask, or the mobile crop, checked in the mocks
+- [ ] The avatar still reads at 48 px and 32 px, and stands apart from its banner
 - [ ] Each variant is one coherent kit and differs from the others in concept or layout
 - [ ] Colors, fonts, and logo come from the project; copy comes from its real tags and README
 - [ ] Handles are real (from the project) or clearly placeholders; no fake follower counts or engagement
-- [ ] Platform specs are the ones in the reference, and the report notes they change over time
-- [ ] All variants sit in one artifact, each labelled and easy to compare
-- [ ] Nothing committed, and no network access beyond the project's own font and image links
+- [ ] `check` reports no errors, and the screenshots were looked at
+- [ ] The report says when the platform sizes were checked
+- [ ] One artifact, each variant labeled; nothing committed

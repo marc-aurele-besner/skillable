@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Members and invites wireframes</title>
+<meta name="claude:search" content="Clickable wireframes of a members and invitations feature, in two variants. Switch variant, theme, role, state, and screen size from the toolbar, or compare the variants side by side.">
+<!--
+  Wireframe harness. A working example: a members page in two variants.
+  Replace the PRODUCT parts (tokens, components, data, variants, routes, actions).
+  Keep the HARNESS parts as they are; they only read the objects above them.
+-->
+<style>
+/* ===== Tokens ===== */
+/* PRODUCT: the project's own token names and values, one block per theme. */
+.wf-screen {
+  --background: #ffffff; --surface: #f6f7f8; --foreground: #17191c; --muted: #5b626c;
+  --border: #dcdfe4; --primary: #1f5fd0; --primary-foreground: #ffffff;
+  --danger: #b3261e; --success: #1a7044;
+  --radius: 8px; --font-body: system-ui, sans-serif; --font-display: var(--font-body);
+  color-scheme: light;
+}
+.wf-screen[data-theme="dark"] {
+  --background: #14161a; --surface: #1d2025; --foreground: #eceef1; --muted: #a3abb6;
+  --border: #343941; --primary: #8fb4ff; --primary-foreground: #0c1a33;
+  --danger: #ff9a91; --success: #7fd6a6;
+  color-scheme: dark;
+}
+
+/* ===== Components ===== */
+/* PRODUCT: shared by every variant. Colors come from tokens only.
+   Responsive rules use @container screen, not @media, so that the device
+   preview and the compare view lay out like the real width. */
+.app { background: var(--background); color: var(--foreground); font: 16px/1.5 var(--font-body); }
+.app h1 { font: 650 26px/1.2 var(--font-display); margin: 0; text-wrap: balance; }
+.app h2 { font: 650 18px/1.3 var(--font-display); margin: 0; }
+.app p { margin: 0; }
+.app a { color: var(--primary); }
+.muted { color: var(--muted); }
+.btn, .field input, .field select { font: inherit; min-height: 44px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--background); color: var(--foreground); }
+.btn { padding: 0 16px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; }
+.btn.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+.btn.quiet { border-color: transparent; background: none; }
+.btn:disabled { opacity: .6; cursor: default; }
+.field { display: grid; gap: 6px; }
+.field label { font-weight: 550; }
+.field input, .field select { padding: 0 12px; width: 100%; }
+.field [aria-invalid="true"] { border-color: var(--danger); }
+.field .error { color: var(--danger); font-size: 14px; }
+.panel { border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; display: grid; gap: 12px; justify-items: start; }
+.rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+.rows li { display: grid; grid-template-columns: minmax(0, 1fr) 96px 96px; gap: 0 16px; align-items: center; min-height: 68px; border-bottom: 1px solid var(--border); }
+.rows .who { display: grid; overflow-wrap: anywhere; text-decoration: none; padding: 8px 0; }
+.rows .who span:first-child { text-decoration: underline; }
+.skeleton { height: 20px; border-radius: 4px; background: var(--border); animation: wf-pulse 1.2s ease-in-out infinite alternate; }
+@keyframes wf-pulse { to { opacity: .45; } }
+.app :focus-visible, .overlay :focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+
+/* ===== Shells ===== */
+/* PRODUCT: the app chrome around the feature. */
+.topbar { display: flex; align-items: center; gap: 4px 24px; padding: 8px 32px; border-bottom: 1px solid var(--border); }
+.topbar nav { display: flex; gap: 4px; }
+.topbar nav a, .side nav a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: var(--radius); color: var(--muted); text-decoration: none; }
+.topbar nav a[aria-current], .side nav a[aria-current] { color: var(--foreground); background: var(--surface); }
+.page { width: 100%; max-width: 960px; margin: 0 auto; padding: 32px; display: grid; gap: 24px; align-content: start; }
+.page-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.split { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100%; }
+.side { border-right: 1px solid var(--border); padding: 16px; display: grid; align-content: start; gap: 16px; }
+.overlay { position: absolute; inset: 0; z-index: 10; background: rgb(0 0 0 / .45); display: flex; justify-content: flex-end; }
+.drawer { width: min(440px, 100%); height: 100%; overflow: auto; background: var(--background); color: var(--foreground); font: 16px/1.5 var(--font-body); padding: 24px; display: grid; align-content: start; gap: 20px; }
+.toast { position: absolute; z-index: 20; left: 50%; bottom: 24px; translate: -50% 0; background: var(--foreground); color: var(--background); font: 15px/1.4 var(--font-body); padding: 12px 16px; border-radius: var(--radius); max-width: calc(100% - 32px); }
+@container screen (max-width: 720px) {
+  .page { padding: 20px 16px 96px; }
+  .topbar { padding: 8px 16px; flex-wrap: wrap; }
+  .split { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .side { border-right: 0; border-bottom: 1px solid var(--border); padding: 8px 16px; }
+  .side nav { display: flex; }
+  .rows li { grid-template-columns: minmax(0, 1fr) auto; }
+  .rows .role { grid-row: 2; padding-bottom: 12px; }
+}
+
+/* ===== Harness ===== */
+/* HARNESS: neutral on purpose, never the product's look. */
+html, body { margin: 0; height: 100%; }
+* { box-sizing: border-box; }
+body { background: #8b8f96; overflow: hidden; }
+#stage { height: 100dvh; overflow: auto; }
+#stage[data-view="device"] { display: grid; place-items: start center; padding: 24px 16px 96px; }
+#stage[data-view="compare"] { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 16px; padding: 16px 16px 96px; align-content: start; }
+.wf-frame { min-width: 0; }
+#stage[data-view="fit"] .wf-frame { height: 100%; }
+.wf-frame > h2 { font: 600 14px/1.4 system-ui, sans-serif; margin: 0 0 6px; color: #14161a; }
+.wf-clip { overflow: hidden; position: relative; }
+#stage[data-view="fit"] .wf-clip { height: 100%; }
+.wf-screen { container: screen / inline-size; contain: layout paint; position: relative; overflow: hidden; height: 100%; transform-origin: 0 0; }
+.wf-screen > .app { height: 100%; overflow: auto; }
+.wf-assume { text-decoration: underline dotted currentColor; text-underline-offset: 3px; cursor: help; }
+[data-assumptions="on"] .wf-assume { outline: 2px dashed #d97706; outline-offset: 2px; }
+#wf-bar { position: fixed; z-index: 1000; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom)); translate: -50% 0; width: max-content; max-width: calc(100vw - 24px); max-height: 70dvh; overflow: auto; background: #1b1c1f; color: #f2f2f3; font: 14px/1.4 system-ui, sans-serif; border-radius: 10px; }
+#wf-bar button, #wf-bar select { font: inherit; color: inherit; background: #34363c; border: 0; border-radius: 6px; min-height: 40px; padding: 0 12px; cursor: pointer; }
+#wf-bar button[aria-pressed="true"] { background: #f2f2f3; color: #1b1c1f; }
+#wf-bar :focus-visible { outline: 2px solid #9cc2ff; outline-offset: 1px; }
+#wf-bar .panel-body { padding: 14px; display: grid; gap: 10px; width: min(560px, calc(100vw - 24px)); }
+#wf-bar .row { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 8px; align-items: center; }
+#wf-bar .row > div { display: flex; flex-wrap: wrap; gap: 4px; }
+#wf-bar .thesis { margin: 0; color: #c9cbd0; }
+#wf-bar ul { margin: 0; padding-left: 18px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<main id="stage"></main>
+<div id="wf-bar" data-wf-chrome role="region" aria-label="Prototype controls"></div>
+<div id="wf-live" data-wf-chrome aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+
+<script>
+/* ===== Data ===== */
+/* PRODUCT: realistic sample data in the project's own shapes. No network, no real people. */
+var DATA = {
+  members: [
+    {id: 'm1', name: 'Priya Raman', email: 'priya@example.com', role: 'Owner'},
+    {id: 'm2', name: 'Tomás Ferreira', email: 'tomas@example.com', role: 'Editor'},
+    {id: 'm3', name: 'Wilhelmina Oyelaran-Castellanos', email: 'wilhelmina.oyelaran@example.com', role: 'Viewer'}
+  ]
+};
+</script>
+<script>
+/* ===== Product ===== */
+/* PRODUCT: what the toolbar offers. STATES are forced on every section wrapped in ctx.gate(). */
+var PRODUCT = {key: 'members-wireframes-v1', defaultPath: 'members'};
+var ROLES = {admin: 'Admin', viewer: 'Viewer'};
+var STATES = {live: 'Live', loading: 'Loading', empty: 'Empty', error: 'Error'};
+var ASSUMPTIONS = ['Invites expire after 7 days'];
+
+function memberRows(ctx) {
+  var can = ctx.role === 'admin';
+  var query = (ctx.ui.query || '').toLowerCase();
+  var shown = ctx.data.members.filter(function (m) { return (m.name + ' ' + m.email).toLowerCase().includes(query); });
+  var id = ctx.id('filter');
+  return '<div class="field"><label for="' + id + '">Find a member</label><input id="' + id + '" type="search" data-input="filter" value="' + esc(ctx.ui.query || '') + '"></div>' +
+    (shown.length ? '' : '<p>No member matches “' + esc(ctx.ui.query) + '”.</p>') +
+    '<ul class="rows" data-list>' + shown.map(function (m) {
+    return '<li><a class="who" href="' + ctx.link('members/' + m.id) + '"><span>' + esc(m.name) + '</span><span class="muted">' + esc(m.email) + '</span></a>' +
+      '<span class="role muted">' + esc(m.role) + '</span>' +
+      (can && m.role !== 'Owner' ? '<button class="btn quiet" data-act="remove" data-id="' + m.id + '" aria-label="Remove ' + esc(m.name) + '">Remove</button>' : '<span></span>') + '</li>';
+  }).join('') + '</ul>';
+}
+function memberList(ctx) {
+  return ctx.gate(memberRows, {
+    loading: '<div aria-busy="true" aria-label="Loading members" style="display:grid;gap:24px">' + '<div class="skeleton"></div>'.repeat(4) + '</div>',
+    empty: '<div class="panel"><h2>No one here yet</h2><p class="muted">Invite the people you work with. They get an email with a link.</p>' + inviteButton(ctx) + '</div>',
+    error: '<div class="panel" role="alert"><h2>Members did not load</h2><p class="muted">The server did not answer. Your members are safe.</p><button class="btn" data-act="retry">Try again</button></div>'
+  });
+}
+function inviteButton(ctx) {
+  if (ctx.role !== 'admin') return '<p class="muted">Only admins can invite people.</p>';
+  return ctx.v === 'a' ? '<button class="btn primary" data-act="open-invite">Invite people</button>'
+    : '<a class="btn primary" style="color:var(--primary-foreground);text-decoration:none" href="' + ctx.link('members/invite') + '">Invite people</a>';
+}
+function inviteForm(ctx) {
+  var f = ctx.ui.form || {}, id = ctx.id('email'), rid = ctx.id('role');
+  return '<form data-form="invite" novalidate style="display:grid;gap:20px;max-width:480px">' +
+    '<div class="field"><label for="' + id + '">Email address</label><input id="' + id + '" name="email" type="email" autocomplete="off" value="' + esc(f.email || '') + '"' +
+    (f.error ? ' aria-invalid="true" aria-describedby="' + id + '-error"' : '') + '>' + (f.error ? '<span class="error" id="' + id + '-error">' + esc(f.error) + '</span>' : '') + '</div>' +
+    '<div class="field"><label for="' + rid + '">Role</label><select id="' + rid + '" name="role">' + ['Viewer', 'Editor'].map(function (r) { return '<option' + (f.role === r ? ' selected' : '') + '>' + r + '</option>'; }).join('') + '</select></div>' +
+    '<p class="muted"><span class="wf-assume" title="Assumed: the project has no expiry rule today">The invite expires after 7 days.</span></p>' +
+    '<div style="display:flex;gap:8px"><button class="btn primary"' + (f.saving ? ' disabled' : '') + '>' + (f.saving ? 'Sending…' : 'Send invite') + '</button><button type="button" class="btn" data-act="cancel-invite">Cancel</button></div></form>';
+}
+function nav(ctx) {
+  return '<nav aria-label="Main"><a href="' + ctx.link('members') + '"' + (/^members/.test(ctx.path) ? ' aria-current="page"' : '') + '>Members</a><a href="' + ctx.link('billing') + '"' + (ctx.path === 'billing' ? ' aria-current="page"' : '') + '>Billing</a></nav>';
+}
+
+/* ===== Variants ===== */
+/* PRODUCT: each variant has a shell and may replace any route's page in `pages`. */
+var VARIANTS = {
+  a: {
+    name: 'Side drawer', thesis: 'Invite without leaving the list, so you see who is already in.',
+    shell: function (ctx, page) { return '<header class="topbar"><strong>Fieldnote</strong>' + nav(ctx) + '</header><main class="page">' + page + '</main>'; },
+    overlay: function (ctx) {
+      return ctx.ui.dialog !== 'invite' ? '' : '<div class="overlay" data-act="close-dialog" data-self><div class="drawer" role="dialog" aria-modal="true" aria-label="Invite people"><h2>Invite people</h2>' + inviteForm(ctx) + '</div></div>';
+    }
+  },
+  b: {
+    name: 'Full page', thesis: 'Give inviting its own page and link, with room to grow into bulk invites.',
+    shell: function (ctx, page) { return '<div class="split"><aside class="side"><strong>Fieldnote</strong>' + nav(ctx) + '</aside><main class="page">' + page + '</main></div>'; },
+    pages: {}
+  }
+};
+
+/* ===== Routes ===== */
+/* PRODUCT: every page. `sample` gives one real value per :param for the page list
+   and the coverage run. The first match wins, so put fixed paths before :params. */
+var ROUTES = [
+  {path: 'members', name: 'Members', render: function (ctx) {
+    return '<div class="page-head"><h1>Members</h1>' + (ctx.state === 'empty' ? '' : inviteButton(ctx)) + '</div>' + memberList(ctx);
+  }},
+  {path: 'members/invite', name: 'Invite people', render: function (ctx) {
+    return '<h1>Invite people</h1>' + (ctx.role === 'admin' ? inviteForm(ctx) : '<div class="panel"><h2>You cannot invite people</h2><p class="muted">Ask an admin to change your role.</p></div>');
+  }},
+  {path: 'members/:id', name: 'Member', sample: {id: 'm2'}, render: function (ctx) {
+    var m = ctx.data.members.find(function (x) { return x.id === ctx.params.id; });
+    if (!m) return notFound(ctx);
+    return '<p><a href="' + ctx.link('members') + '">All members</a></p><h1>' + esc(m.name) + '</h1><p class="muted">' + esc(m.email) + ', ' + esc(m.role) + '</p>';
+  }},
+  {path: 'billing', name: 'Billing', render: function () { return '<h1>Billing</h1><p class="muted">Not part of this wireframe.</p>'; }}
+];
+function notFound(ctx) { return '<div class="panel" data-wf-404><h1>Page not found</h1><a href="' + ctx.link(PRODUCT.defaultPath) + '">Go to the start page</a></div>'; }
+
+/* ===== Actions ===== */
+/* PRODUCT: data-act="name" on a control, data-input="name" on a field that acts while
+   typing, data-form="name" on a form. Arrow keys move through a [data-list]. */
+var ACTIONS = {
+  'filter': function (ctx, el) { ctx.set({query: el.value}); },
+  'open-invite': function (ctx) { ctx.set({dialog: 'invite', form: {}}); },
+  'close-dialog': function (ctx) { ctx.set({dialog: null}); },
+  'cancel-invite': function (ctx) { ctx.v === 'a' ? ctx.set({dialog: null}) : ctx.go('members'); },
+  'retry': function () { WF.set({state: 'live'}); },
+  'remove': function (ctx, el) {
+    var gone = ctx.data.members.find(function (m) { return m.id === el.dataset.id; });
+    ctx.data.members = ctx.data.members.filter(function (m) { return m !== gone; });
+    ctx.toast(gone.name + ' was removed');
+  }
+};
+var FORMS = {
+  invite: function (ctx, values) {
+    if (!/^\S+@\S+\.\S+$/.test(values.email)) return ctx.set({form: {email: values.email, role: values.role, error: 'Enter an email address, like name@example.com'}});
+    ctx.set({form: {email: values.email, role: values.role, saving: true}});
+    ctx.request().then(function () {
+      ctx.data.members.push({id: 'm' + Date.now(), name: values.email.split('@')[0], email: values.email, role: values.role});
+      ctx.set({dialog: null, form: {}});
+      if (ctx.v === 'b') ctx.go('members');
+      ctx.toast('Invite sent to ' + values.email);
+    }, function () { ctx.set({form: {email: values.email, role: values.role, error: 'The invite was not sent. Try again.'}}); });
+  }
+};
+</script>
+<script>
+/* ===== Harness core ===== */
+/* HARNESS: nothing below needs to change for a new feature. */
+function esc(value) { return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+
+var WF = (function () {
+  var DEVICES = {fit: ['Window', 0, 0], phone: ['Phone', 390, 844], tablet: ['Tablet', 820, 1100], desktop: ['Desktop', 1440, 900]};
+  var stage = document.getElementById('stage'), bar = document.getElementById('wf-bar'), live = document.getElementById('wf-live');
+  var letters = Object.keys(VARIANTS);
+  var S = {v: letters[0], path: PRODUCT.defaultPath, theme: 'system', role: Object.keys(ROLES)[0], state: 'live', device: 'fit', compare: false, failNext: false, open: false, assumptions: false};
+  var KEPT = ['theme', 'role', 'device'];
+  var pristine = JSON.stringify(DATA), frames = [];
+  try {
+    var saved = JSON.parse(localStorage.getItem(PRODUCT.key) || '{}');
+    KEPT.forEach(function (k) { if (k in saved) S[k] = saved[k]; });
+  } catch (e) { /* storage may be off */ }
+  if (!ROLES[S.role]) S.role = Object.keys(ROLES)[0];
+  if (!DEVICES[S.device]) S.device = 'fit';
+
+  /* Hash: #<variant>--<path segments joined by -->. Only a plain #name of letters,
+     digits, and hyphens survives in an artifact's shared link. */
+  function toHash(v, path) { return '#' + v + '--' + path.split('/').join('--'); }
+  function readHash() {
+    var parts = location.hash.slice(1).split('--'), known = VARIANTS[parts[0]];
+    if (known) { S.v = parts[0]; S.path = parts.slice(1).join('/') || PRODUCT.defaultPath; }
+  }
+  function match(path) {
+    var given = path.split('/');
+    for (var i = 0; i < ROUTES.length; i++) {
+      var want = ROUTES[i].path.split('/'), params = {};
+      if (want.length === given.length && want.every(function (w, n) { if (w[0] !== ':') return w === given[n]; params[w.slice(1)] = given[n]; return true; })) return {route: ROUTES[i], params: params};
+    }
+    return {route: null, params: {}};
+  }
+  function samplePath(route) { return route.path.replace(/:(\w+)/g, function (_, k) { return (route.sample || {})[k] || 'missing-sample'; }); }
+  function theme() {
+    if (S.theme !== 'system') return S.theme;
+    var host = document.documentElement.dataset.theme;
+    return host === 'dark' || host === 'light' ? host : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function context(frame) {
+    var found = match(S.path);
+    var ctx = {
+      v: frame.v, path: S.path, params: found.params, route: found.route, role: S.role, state: S.state, ui: frame.ui, data: DATA,
+      id: function (name) { return 'wf-' + frame.v + '-' + name; },
+      link: function (path) { return toHash(frame.v, path); },
+      go: function (path) { go(frame.v, path); },
+      set: function (patch) { Object.assign(frame.ui, patch); draw(frame); },
+      toast: function (text) {
+        frame.ui.toast = text; live.textContent = text; frames.forEach(draw);
+        clearTimeout(frame.timer); frame.timer = setTimeout(function () { frame.ui.toast = null; draw(frame); }, 3500);
+      },
+      request: function (ms) {
+        return new Promise(function (resolve, reject) {
+          setTimeout(function () { if (S.failNext) { S.failNext = false; toolbar(); reject(new Error('Simulated failure')); } else resolve(); }, ms || 700);
+        });
+      },
+      /* gate(render, {loading, empty, error}): shows the forced state, else the real content. */
+      gate: function (render, forced) { return S.state !== 'live' && forced && forced[S.state] ? forced[S.state] : render(ctx); }
+    };
+    return ctx;
+  }
+  function html(frame) {
+    var ctx = context(frame), variant = VARIANTS[frame.v], page;
+    if (!ctx.route) page = notFound(ctx);
+    else page = (variant.pages && variant.pages[ctx.route.path] || ctx.route.render)(ctx);
+    return {app: variant.shell(ctx, page), over: (variant.overlay ? variant.overlay(ctx) : '') + (frame.ui.toast ? '<div class="toast">' + esc(frame.ui.toast) + '</div>' : '')};
+  }
+
+  /* Redraw one frame, keeping focus, caret, typed text, and scroll. */
+  function draw(frame) {
+    var app = frame.screen.querySelector('.app'), over = frame.screen.querySelector('.over'), was = document.activeElement;
+    var inside = frame.screen.contains(was), id = inside && was.id, caret = null, top = app.scrollTop;
+    try { caret = inside && was.selectionStart; } catch (e) { /* not a text field */ }
+    var typed = {};
+    frame.screen.querySelectorAll('input[id], textarea[id], select[id]').forEach(function (f) { typed[f.id] = {value: /checkbox|radio/.test(f.type) ? f.checked : f.value, from: f.defaultValue}; });
+    var hadDialog = !!over.querySelector('[role=dialog]'), out = html(frame);
+    if (!hadDialog && inside) frame.opener = was.dataset.act;
+    app.innerHTML = out.app; over.innerHTML = out.over;
+    frame.screen.dataset.v = frame.v; frame.screen.dataset.theme = theme();
+    var dialog = over.querySelector('[role=dialog]');
+    app.inert = !!dialog;
+    if (hadDialog || !dialog) Object.keys(typed).forEach(function (key) {
+      var f = document.getElementById(key);
+      /* A page that rendered a new value (a cleared form) wins over what was typed. */
+      if (!f || f.defaultValue !== typed[key].from) return;
+      if (/checkbox|radio/.test(f.type)) f.checked = typed[key].value; else f.value = typed[key].value;
+    });
+    app.scrollTop = top;
+    var target = dialog && !hadDialog ? dialog.querySelector('input, select, textarea, button')
+      : hadDialog && !dialog && frame.opener ? app.querySelector('[data-act="' + frame.opener + '"]')
+      : frame.screen.querySelector('[aria-invalid="true"]') && inside ? frame.screen.querySelector('[aria-invalid="true"]') : id ? document.getElementById(id) : null;
+    if (target) { target.focus({preventScroll: true}); try { if (caret != null && target.id === id) target.setSelectionRange(caret, caret); } catch (e) { /* not a text field */ } }
+  }
+
+  /* Build the stage: one frame, or one per variant when comparing. */
+  function build() {
+    var old = {}; frames.forEach(function (f) { clearTimeout(f.timer); old[f.v] = f.ui; });
+    var device = DEVICES[S.device], view = S.compare ? 'compare' : S.device === 'fit' ? 'fit' : 'device';
+    stage.dataset.view = view; stage.dataset.assumptions = S.assumptions ? 'on' : 'off'; stage.innerHTML = '';
+    frames = (S.compare ? letters : [S.v]).map(function (v) {
+      var el = document.createElement('section');
+      el.className = 'wf-frame';
+      el.innerHTML = (S.compare ? '<h2 data-wf-chrome>' + v.toUpperCase() + ' · ' + esc(VARIANTS[v].name) + '</h2>' : '') +
+        '<div class="wf-clip"><div class="wf-screen"><div class="app" data-wf-scroller></div><div class="over"></div></div></div>';
+      stage.appendChild(el);
+      return {v: v, el: el, ui: old[v] || {}, screen: el.querySelector('.wf-screen')};
+    });
+    scale(view, view === 'compare' && S.device === 'fit' ? DEVICES.desktop : device);
+    frames.forEach(draw); toolbar();
+  }
+  function scale(view, device) {
+    if (view === 'fit') return;
+    frames.forEach(function (f) {
+      var clip = f.el.querySelector('.wf-clip'), room = view === 'compare' ? f.el.clientWidth : stage.clientWidth - 32, k = Math.min(1, room / device[1]);
+      f.screen.style.cssText = 'width:' + device[1] + 'px;height:' + device[2] + 'px;transform:scale(' + k + ')';
+      clip.style.cssText = 'width:' + device[1] * k + 'px;height:' + device[2] * k + 'px;margin:0 auto';
+    });
+  }
+  function go(v, path) {
+    var next = toHash(v, path);
+    if (S.compare) { S.path = path; frames.forEach(function (f) { f.ui = {toast: f.ui.toast}; }); history.replaceState(null, '', next); frames.forEach(draw); toolbar(); }
+    else if (location.hash !== next) location.hash = next;
+  }
+  function set(patch) {
+    Object.assign(S, patch);
+    try { var keep = {}; KEPT.forEach(function (k) { keep[k] = S[k]; }); localStorage.setItem(PRODUCT.key, JSON.stringify(keep)); } catch (e) { /* storage may be off */ }
+    build();
+  }
+
+  /* ===== Harness toolbar ===== */
+  function choice(key, options, value) {
+    return Object.keys(options).map(function (k) { return '<button data-set="' + key + '" data-value="' + k + '" aria-pressed="' + (String(value) === k) + '">' + esc(options[k]) + '</button>'; }).join('');
+  }
+  function row(label, body) { return '<div class="row"><span>' + label + '</span><div>' + body + '</div></div>'; }
+  function toolbar() {
+    var active = document.activeElement, key = bar.contains(active) && (active.dataset.set ? '[data-set="' + active.dataset.set + '"][data-value="' + active.dataset.value + '"]' : active.id ? '#' + active.id : null);
+    var names = {}, devices = {}; letters.forEach(function (v) { names[v] = v.toUpperCase() + ' · ' + VARIANTS[v].name; });
+    Object.keys(DEVICES).forEach(function (d) { devices[d] = DEVICES[d][0]; });
+    bar.innerHTML = !S.open ? '<button id="wf-toggle" aria-expanded="false">' + esc(S.compare ? 'Comparing ' + letters.length + ' variants' : names[S.v]) + ' · options</button>' :
+      '<div class="panel-body">' + row('Variant', choice('v', names, S.compare ? '' : S.v) + choice('compare', {true: 'Compare all'}, S.compare)) +
+      (S.compare ? '' : '<p class="thesis">' + esc(VARIANTS[S.v].thesis) + '</p>') +
+      row('Page', '<select id="wf-page" aria-label="Go to page">' + ROUTES.map(function (r) { var p = samplePath(r); return '<option value="' + p + '"' + (match(S.path).route === r ? ' selected' : '') + '>' + esc(r.name) + '</option>'; }).join('') + '</select>') +
+      row('Size', choice('device', devices, S.device)) + row('Theme', choice('theme', {system: 'System', light: 'Light', dark: 'Dark'}, S.theme)) +
+      (Object.keys(ROLES).length > 1 ? row('Role', choice('role', ROLES, S.role)) : '') + row('State', choice('state', STATES, S.state)) +
+      row('Simulate', choice('failNext', {true: 'Next request fails'}, S.failNext) + '<button id="wf-reset">Reset data</button>') +
+      (ASSUMPTIONS.length ? row('Assumed', choice('assumptions', {true: 'Highlight'}, S.assumptions)) + '<ul>' + ASSUMPTIONS.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul>' : '') +
+      '<button id="wf-toggle" aria-expanded="true">Hide options</button></div>';
+    if (key) { var el = bar.querySelector(key); if (el) el.focus({preventScroll: true}); }
+  }
+  bar.addEventListener('click', function (event) {
+    var b = event.target.closest('button'); if (!b) return;
+    if (b.id === 'wf-toggle') { S.open = !S.open; return toolbar(); }
+    if (b.id === 'wf-reset') { DATA = JSON.parse(pristine); frames.forEach(function (f) { f.ui = {}; }); return set({state: 'live', failNext: false}); }
+    var k = b.dataset.set, value = b.dataset.value;
+    if (k === 'v') { S.compare = false; S.v = value; build(); if (location.hash !== toHash(value, S.path)) location.hash = toHash(value, S.path); return; }
+    if (value === 'true') { var patch = {}; patch[k] = !S[k]; return set(patch); }
+    var one = {}; one[k] = value; set(one);
+  });
+  bar.addEventListener('change', function (event) { if (event.target.id === 'wf-page') go(S.v, event.target.value); });
+
+  /* ===== Harness events ===== */
+  function frameOf(node) { return frames.find(function (f) { return f.screen.contains(node); }); }
+  stage.addEventListener('click', function (event) {
+    var frame = frameOf(event.target); if (!frame) return;
+    var a = event.target.closest('a[href^="#"]');
+    if (a) { event.preventDefault(); var parts = a.getAttribute('href').slice(1).split('--'); return go(parts[0], parts.slice(1).join('/')); }
+    var el = event.target.closest('[data-act]');
+    if (!el || (el.hasAttribute('data-self') && event.target !== el)) return;
+    var act = ACTIONS[el.dataset.act];
+    if (act) act(context(frame), el, event); else console.error('No action named ' + el.dataset.act);
+  });
+  stage.addEventListener('input', function (event) {
+    var frame = frameOf(event.target), act = event.target.dataset.input;
+    if (!frame || !act || event.isComposing) return;
+    if (ACTIONS[act]) ACTIONS[act](context(frame), event.target, event); else console.error('No action named ' + act);
+  });
+  stage.addEventListener('keydown', function (event) {
+    if (!/^Arrow(Up|Down)$/.test(event.key)) return;
+    var frame = frameOf(event.target), field = event.target.matches('[data-input]'), list = event.target.closest('[data-list]');
+    if (!list && field && frame) list = (event.target.closest('[role=dialog]') || frame.screen).querySelector('[data-list]');
+    if (!list) return;
+    var stops = [].slice.call(list.querySelectorAll('a[href], button:not(:disabled)')), at = stops.indexOf(event.target);
+    var next = stops[event.key === 'ArrowDown' ? at + 1 : at - 1];
+    if (next) { event.preventDefault(); next.focus(); }
+  });
+  stage.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var frame = frameOf(event.target), form = FORMS[event.target.dataset.form];
+    if (form) form(context(frame), Object.fromEntries(new FormData(event.target)), event.target); else console.error('No form named ' + event.target.dataset.form);
+  });
+  document.addEventListener('keydown', function (event) {
+    var frame = frames.find(function (f) { return f.screen.querySelector('[role=dialog]'); }), dialog = frame && frame.screen.querySelector('[role=dialog]');
+    if (event.key === 'Escape') { if (frame) { frame.ui.dialog = null; draw(frame); } else if (S.open) { S.open = false; toolbar(); } }
+    if (event.key === 'Tab' && dialog && dialog.contains(document.activeElement)) {
+      var stops = dialog.querySelectorAll('a[href], button:not(:disabled), input, select, textarea'), first = stops[0], last = stops[stops.length - 1];
+      if (event.shiftKey ? document.activeElement === first : document.activeElement === last) { event.preventDefault(); (event.shiftKey ? last : first).focus(); }
+    }
+  });
+  addEventListener('hashchange', function () {
+    var before = S.v + S.path; readHash();
+    if (before !== S.v + S.path) { frames.forEach(function (f) { f.ui = f.ui.toast ? {toast: f.ui.toast} : {}; }); build(); }
+  });
+  addEventListener('resize', function () { if (stage.dataset.view !== 'fit') build(); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { frames.forEach(draw); });
+  new MutationObserver(function () { frames.forEach(draw); }).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+
+  /* Render every variant × route × role × state off screen and list what breaks. */
+  function coverage() {
+    var keep = Object.assign({}, S), problems = {}, count = 0, box = document.createElement('template');
+    function note(text, where) { var seen = problems[text] = problems[text] || []; if (seen.indexOf(where) < 0) seen.push(where); }
+    letters.forEach(function (v) { ROUTES.forEach(function (route) { Object.keys(ROLES).forEach(function (role) { Object.keys(STATES).forEach(function (state) {
+      Object.assign(S, {v: v, path: samplePath(route), role: role, state: state}); count++;
+      var where = [v, S.path || '(start)', role, state].join(' ');
+      try {
+        var out = html({v: v, ui: {}}); box.innerHTML = out.app + out.over;
+        if (box.content.querySelector('[data-wf-404]')) note('shows the not-found page', where);
+        if (/\bundefined\b|\[object Object\]|\bNaN\b/.test(box.content.textContent)) note('prints undefined, NaN, or an object', where);
+        box.content.querySelectorAll('[data-act], [data-input]').forEach(function (e) {
+          [e.dataset.act, e.dataset.input].forEach(function (name) { if (name && !ACTIONS[name]) note('no action named ' + name, where); });
+        });
+        box.content.querySelectorAll('[data-form]').forEach(function (e) { if (!FORMS[e.dataset.form]) note('no form named ' + e.dataset.form, where); });
+        box.content.querySelectorAll('a[href^="#"]').forEach(function (e) {
+          var to = e.getAttribute('href').slice(1).split('--').slice(1).join('/');
+          if (!match(to).route) note('link to a page that does not exist, ' + (to || e.getAttribute('href')), where);
+        });
+      } catch (e) { note(e.message, where); }
+    }); }); }); });
+    Object.assign(S, keep);
+    return {rendered: count, problems: Object.keys(problems).map(function (text) {
+      var seen = problems[text]; return text + ' [' + seen[0] + (seen.length > 1 ? ' and ' + (seen.length - 1) + ' more' : '') + ']';
+    })};
+  }
+  function start() { readHash(); build(); }
+  return {start: start, set: set, coverage: coverage, hashes: function () { var all = []; letters.forEach(function (v) { ROUTES.forEach(function (r) { all.push(toHash(v, samplePath(r)).slice(1)); }); }); return all; }};
+})();
+
+/* ===== Start ===== */
+WF.start();
+</script>
+</body>
+</html>

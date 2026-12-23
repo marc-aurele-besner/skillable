@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fieldnote social cards</title>
+<meta name="claude:search" content="Social share card concepts at 1200 by 630, each shown at full size, inside link previews for X, LinkedIn, Slack, Discord, and iMessage, at feed size, and as a square crop.">
+<!-- Card board. Replace the PRODUCT parts: tokens, card styles, META, CARDS, and one
+     <template id="card-x"> per variant. The rest draws the previews from them. -->
+<style>
+/* ===== Tokens ===== */
+/* PRODUCT: the project's own names and values. */
+.card { --background: #fbfaf7; --foreground: #1d2420; --primary: #1c6b4a; --primary-foreground: #ffffff; --muted: #55605a;
+  --font-display: Georgia, serif; --font-body: system-ui, sans-serif; }
+
+/* ===== Cards ===== */
+/* PRODUCT: absolute pixels and flexbox only, so a card can move to next/og unchanged. */
+.card { width: 1200px; height: 630px; box-sizing: border-box; overflow: hidden; position: relative; display: flex; background: var(--background); color: var(--foreground); font-family: var(--font-body); }
+.card * { box-sizing: border-box; margin: 0; }
+.card-a { flex-direction: column; justify-content: space-between; padding: 64px 64px 140px; }
+.card-a .brand { font-size: 32px; font-weight: 650; }
+.card-a h2 { font: 400 84px/1.06 var(--font-display); max-width: 980px; letter-spacing: -1px; }
+.card-b { background: var(--primary); color: var(--primary-foreground); }
+.card-b .copy { width: 640px; padding: 64px 0 140px 64px; display: flex; flex-direction: column; justify-content: space-between; }
+.card-b .brand { font-size: 32px; font-weight: 650; }
+.card-b h2 { font: 400 68px/1.08 var(--font-display); }
+.card-b .notes { position: absolute; left: 760px; top: 153px; width: 380px; display: flex; flex-direction: column; gap: 20px; }
+.card-b .notes div { background: var(--background); color: var(--foreground); font-size: 28px; line-height: 1.35; padding: 24px; border-radius: 6px; }
+
+/* ===== Board ===== */
+:root { color-scheme: light dark; --bg: light-dark(#e9eaec, #17181b); --ink: light-dark(#17181b, #ededee); --soft: light-dark(#4d535b, #aab0b8); --line: light-dark(#c5c8cd, #3b3e44); }
+:root[data-theme="light"] { color-scheme: light; } :root[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+#board { max-width: 1240px; margin: 0 auto; padding: 24px 16px 64px; display: grid; gap: 56px; }
+#bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px 16px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+#bar button, #bar select { font: inherit; font-size: 15px; min-height: 40px; padding: 0 14px; border-radius: 6px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+#bar button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+:focus-visible { outline: 3px solid #3d7bea; outline-offset: 2px; }
+h1, h3, p, ul { margin: 0; } h1 { font-size: 28px; line-height: 1.2; } h3 { font-size: 15px; font-weight: 600; }
+.variant { display: grid; gap: 20px; min-width: 0; align-content: start; }
+.variant[hidden] { display: none; }
+.lead { color: var(--soft); max-width: 68ch; }
+.previews { display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); align-items: start; }
+.preview { display: grid; gap: 8px; min-width: 0; }
+.fit { position: relative; overflow: hidden; width: 100%; }
+.fit > .card, .fit > img { transform-origin: 0 0; position: absolute; left: 0; top: 0; }
+.none { aspect-ratio: 1200/630; display: grid; place-items: center; border: 2px dashed var(--line); color: var(--soft); padding: 16px; text-align: center; }
+body[data-safe="on"] .full::after { content: ""; position: absolute; inset: 10.16% 5.33%; border: 2px dashed #e0218a; pointer-events: none; }
+body[data-safe="on"] .full::before { content: "X draws the page title here"; position: absolute; z-index: 2; left: 1%; bottom: 2%; height: 19%; padding: 0 1em; display: grid; place-items: center; background: rgb(224 33 138 / .85); color: #fff; font-size: 13px; }
+.compare #board { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 32px 24px; }
+.compare .only-full { display: none; }
+.compare .previews { grid-template-columns: minmax(0, 1fr); }
+/* Previews use neutral client colors, not the product's. */
+.ui { font: 14px/1.4 system-ui, sans-serif; background: #fff; color: #16181c; padding: 12px; border-radius: 10px; }
+.ui.dark { background: #1f2125; color: #eceef0; }
+.ui .sub { color: #5b6470; } .ui.dark .sub { color: #aeb4bd; }
+.ui strong { display: block; overflow-wrap: anywhere; }
+.x .fit { border-radius: 14px; } .x .fit::after { box-sizing: border-box; content: attr(data-title); position: absolute; left: 10px; bottom: 10px; max-width: calc(100% - 20px); background: rgb(0 0 0 / .77); color: #fff; font-size: 13px; padding: 1px 6px; border-radius: 4px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.slack .in, .discord .in { border-left: 4px solid var(--accent, #c5c8cd); padding-left: 12px; display: grid; gap: 6px; }
+.discord .in { background: #f1f2f4; padding: 12px; border-radius: 4px; } .discord.dark .in { background: #2a2c31; }
+.imessage .in { border-radius: 16px; overflow: hidden; background: #e6e7ea; } .imessage.dark .in { background: #35373c; } .imessage .in > div:last-child { padding: 8px 12px; }
+.linkedin .in { border: 1px solid #d5d8dc; } .linkedin.dark .in { border-color: #44474d; } .linkedin .in > div:last-child { padding: 10px 12px; }
+.sizes { display: flex; flex-wrap: wrap; gap: 24px; align-items: start; }
+.issues { padding-left: 20px; } .issues li + li { margin-top: 4px; }
+</style>
+</head>
+<body>
+<div id="bar" data-wf-chrome role="toolbar" aria-label="Board controls"></div>
+<main id="board"></main>
+
+<!-- PRODUCT: one template per variant. -->
+<template id="card-a"><div class="card card-a"><div class="brand">Fieldnote</div><h2>Research notes your whole team can find again</h2></div></template>
+<template id="card-b"><div class="card card-b"><div class="copy"><div class="brand">Fieldnote</div><h2>Every interview, one search away</h2></div>
+  <div class="notes"><div>“I print the map because the app loses signal.”</div><div>“We check the weather twice before we leave.”</div></div></div></template>
+
+<script>
+/* ===== Content ===== */
+/* PRODUCT: the page's real tags. `current.image` is a data: URI, or null when there is no card. */
+var META = {title: 'Fieldnote: research notes your team can find again', description: 'Tag, search, and share interview notes without leaving the call.', domain: 'fieldnote.example', site: 'Fieldnote', themeColor: '#1c6b4a'};
+var CARDS = [
+  {id: 'current', name: 'Current', current: {image: null, issues: ['No og:image is set, so links show a title and a domain only', 'twitter:card is missing, so X falls back to a small card']}},
+  {id: 'a', name: 'Big type', thesis: 'The promise alone, set in the display face, with nothing competing.', alt: 'The words “Research notes your whole team can find again” on a warm white ground.'},
+  {id: 'b', name: 'Quotes from the field', thesis: 'Show what is inside: real-looking notes beside a short line.', alt: 'Two interview quotes on paper cards beside the words “Every interview, one search away”.'}
+];
+
+/* ===== Board ===== */
+var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
+var view = {show: 'all', client: 'light', safe: false, only: 'all'};
+var CLIENTS = {
+  x: ['X', function (art) { return art(' data-title="' + esc(META.title) + '"') + '<div class="sub">From ' + esc(META.domain) + '</div>'; }],
+  linkedin: ['LinkedIn', function (art) { return '<div class="in">' + art('') + '<div><strong>' + esc(META.title) + '</strong><span class="sub">' + esc(META.domain) + '</span></div></div>'; }],
+  slack: ['Slack', function (art) { return '<div class="in"><span class="sub">' + esc(META.site) + '</span><strong>' + esc(META.title) + '</strong><span>' + esc(META.description) + '</span>' + art('') + '</div>'; }],
+  discord: ['Discord', function (art) { return '<div class="in" style="--accent:' + esc(META.themeColor) + '"><span class="sub">' + esc(META.site) + '</span><strong>' + esc(META.title) + '</strong><span>' + esc(META.description) + '</span>' + art('') + '</div>'; }],
+  imessage: ['iMessage', function (art) { return '<div class="in">' + art('') + '<div><strong>' + esc(META.title) + '</strong><span class="sub">' + esc(META.domain) + '</span></div></div>'; }]
+};
+/* A card scaled to its box. crop: 'square' keeps the centered 630 × 630. */
+function art(card, crop) {
+  return function (attrs) {
+    if (card.current && !card.current.image) return attrs ? '<div class="none">No image</div>' : '';
+    return '<div class="fit" data-crop="' + (crop || '') + '"' + attrs + '>' + (card.current ? '<img alt="" src="' + card.current.image + '" style="width:1200px;height:630px;object-fit:cover">' : document.getElementById('card-' + card.id).innerHTML.trim()) + '</div>';
+  };
+}
+function section(card) {
+  var letter = card.current ? '' : card.id.toUpperCase() + ' · ', full = art(card)(' ');
+  return '<section class="variant" data-card="' + card.id + '"><div><h1>' + letter + esc(card.name) + '</h1>' + (card.thesis ? '<p class="lead">' + esc(card.thesis) + '</p>' : '') +
+    (card.current ? '<ul class="issues">' + card.current.issues.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>' : '') + '</div>' +
+    '<div class="only-full">' + (card.current ? full : full.replace('class="fit"', 'class="fit full"').replace('class="card ', 'data-wf-fixed data-wf-export="' + card.id + '-card" data-wf-size="1200x630" class="card ')) +
+    (card.alt ? '<p class="lead">1200 × 630. Alt text: ' + esc(card.alt) + '</p>' : '') + '</div>' +
+    '<div class="previews">' + Object.keys(CLIENTS).map(function (k) { return '<div class="preview" data-client="' + k + '"><h3>' + CLIENTS[k][0] + '</h3><div class="ui ' + k + '" data-wf-chrome>' + CLIENTS[k][1](art(card)) + '</div></div>'; }).join('') + '</div>' +
+    (card.current && !card.current.image ? '' : '<div class="sizes only-full"><div class="preview" style="width:300px"><h3>In a feed, 300 px wide</h3>' + art(card)('') + '</div><div class="preview" style="width:158px"><h3>Square crop</h3>' + art(card, 'square')('') + '</div></div>') + '</section>';
+}
+function fit() {
+  document.querySelectorAll('.fit').forEach(function (box) {
+    var square = box.dataset.crop === 'square', w = box.clientWidth, k = square ? w / 630 : w / 1200;
+    box.style.height = 630 * k + 'px';
+    box.firstElementChild.style.transform = 'scale(' + k + ')' + (square ? ' translateX(-285px)' : '');
+  });
+}
+function apply() {
+  document.body.dataset.safe = view.safe ? 'on' : 'off';
+  document.body.classList.toggle('compare', view.show === 'compare');
+  document.querySelectorAll('.variant').forEach(function (s) { s.hidden = !/^(all|compare)$/.test(view.show) && s.dataset.card !== view.show; });
+  document.querySelectorAll('.preview[data-client]').forEach(function (p) { p.style.display = view.only === 'all' || view.only === p.dataset.client ? '' : 'none'; });
+  document.querySelectorAll('.ui').forEach(function (u) { u.classList.toggle('dark', view.client === 'dark'); });
+  document.querySelectorAll('#bar button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.show ? b.dataset.show === view.show : b.dataset.flip === 'safe' ? view.safe : view.client === 'dark'); });
+  fit();
+}
+document.getElementById('board').innerHTML = CARDS.map(section).join('');
+document.getElementById('bar').innerHTML = '<button data-show="all">All</button>' + CARDS.map(function (c) { return '<button data-show="' + c.id + '">' + (c.current ? 'Current' : c.id.toUpperCase()) + '</button>'; }).join('') +
+  '<button data-show="compare">Compare</button><select id="only" aria-label="Preview in"><option value="all">All apps</option>' + Object.keys(CLIENTS).map(function (k) { return '<option value="' + k + '">' + CLIENTS[k][0] + '</option>'; }).join('') + '</select><button data-flip="client">Dark apps</button><button data-flip="safe">Safe area</button>';
+document.getElementById('bar').addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.show) { view.show = b.dataset.show; if (location.hash.slice(1) !== view.show) location.hash = view.show; }
+  if (b.dataset.flip === 'safe') view.safe = !view.safe;
+  if (b.dataset.flip === 'client') view.client = view.client === 'dark' ? 'light' : 'dark';
+  apply();
+});
+document.getElementById('only').addEventListener('change', function (e) { view.only = e.target.value; apply(); });
+function fromHash() { var h = location.hash.slice(1); if (/^(all|compare)$/.test(h) || CARDS.some(function (c) { return c.id === h; })) view.show = h; apply(); scrollTo(0, 0); }
+addEventListener('hashchange', fromHash); addEventListener('resize', fit); fromHash();
+</script>
+</body>
+</html>

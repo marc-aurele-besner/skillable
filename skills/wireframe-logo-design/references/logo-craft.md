@@ -8,7 +8,10 @@ Rules for drawing the 8 logos in each direction so they are comparable, legible,
 - **Feature size**: no feature thinner than 4 units (about 1 px at 16 px). Strokes are 4–6 units in a single weight per mark.
 - **Shapes**: `rect`, `circle`, `ellipse`, `line`, `polygon`, `path`. No `<image>`, no `<text>` inside the mark, no `<filter>`, no `<mask>` unless the mask is the concept.
 - **Corners**: take the project's radius token as a ratio of its UI element size, then reuse that ratio for the mark's corners. Sharp UI gets sharp corners; soft UI gets rounded ones.
-- **Color**: `fill="currentColor"` or `stroke="currentColor"` on the mark, with the token value set on a wrapper `color`. Two colors at most: ink and accent. Never a gradient, shadow, or opacity fade used as a color.
+- **Color**: only `currentColor` (ink), `var(--accent)`, and `var(--ground)` (to cut a shape out of another). The tile sets them, so one file works on light, dark, one color, and the app icon. Set `fill` or `stroke` on every shape. Never a gradient, shadow, or opacity fade used as a color.
+- **The accent must not carry the shape**: in one color, accent becomes ink. An accent dot on an ink disc turns into a plain disc. Separate the two with a gap of 4 units or more, or a `var(--ground)` line.
+- **Optical correction**: circles and points look smaller than squares. Let them reach the edge of the live area while squares stop 2 to 3 units short. Center by eye, not by box: a triangle sits a little toward its point.
+- **Few, related numbers**: build from one unit (4 or 8) and reuse the same angles and radii. Marks look drawn by accident when every number is different.
 - **Negative space**: when the concept uses counters or cut-outs, draw them with `fill-rule="evenodd"` or a path that goes the other way. Do not use a mask.
 
 ## Variety inside a direction
@@ -34,6 +37,8 @@ Every mark must pass these before it appears on a card:
 - **Reversed**: the light version on the dark tile still reads, with no outline added to fake contrast.
 - **16 px**: the mark still reads at favicon size. If it does not, simplify it.
 - **Contrast**: the mark against its tile reaches at least 3:1 (non-text contrast).
+
+`scripts/logo_board.py` checks the measurable rules and draws the tiles for the rest.
 
 ## Lockups
 

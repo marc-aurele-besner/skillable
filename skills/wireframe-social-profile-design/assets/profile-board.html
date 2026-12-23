@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fieldnote social profile kit</title>
+<meta name="claude:search" content="Social profile kit concepts: one avatar and a banner for each platform per variant, shown inside mock desktop and mobile profiles with the real crops, plus small avatar sizes and a safe-zone overlay.">
+<!-- Profile board. Replace the PRODUCT parts: tokens, asset styles, SUBJECT, PLATFORMS,
+     VARIANTS, and two templates per variant (avatar-x, banner-x). A banner is drawn once:
+     the board places its content in each platform's safe zone and scales it. For a platform
+     that needs its own layout, add <template id="banner-x-<platform>">. -->
+<style>
+/* ===== Tokens ===== */
+/* PRODUCT: the project's own names and values. */
+.asset { --background: #fbfaf7; --foreground: #1d2420; --primary: #1c6b4a; --primary-foreground: #ffffff;
+  --font-display: Georgia, serif; --font-body: system-ui, sans-serif; }
+
+/* ===== Assets ===== */
+/* PRODUCT: .ground fills the asset. .content is laid out in em inside a box about
+   26em wide and 6em tall, which the board fits to each safe zone. */
+.asset { position: relative; overflow: hidden; font-family: var(--font-body); }
+.asset * { box-sizing: border-box; margin: 0; }
+.ground { position: absolute; inset: 0; }
+.avatar-a .ground, .banner-b .ground { background: var(--primary); }
+.avatar-a .mark, .avatar-b .mark { position: absolute; inset: 0; display: grid; place-items: center; color: var(--primary-foreground); font: 400 460px/1 var(--font-display); }
+.avatar-b .ground, .banner-a .ground { background: var(--background); }
+.avatar-b .mark { color: var(--primary); }
+.banner-a .content { color: var(--foreground); }
+.banner-b .content { color: var(--primary-foreground); }
+.banner-a p, .banner-b p { font: 400 1.7em/1.15 var(--font-display); }
+.banner-b small { font-size: 1em; }
+
+/* ===== Board ===== */
+:root { color-scheme: light dark; --bg: light-dark(#dfe1e4, #17181b); --ink: light-dark(#17181b, #ededee); --soft: light-dark(#474d55, #aab0b8); --line: light-dark(#b9bdc3, #3b3e44); }
+:root[data-theme="light"] { color-scheme: light; } :root[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+#bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px 16px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+#bar button, #bar select { font: inherit; font-size: 15px; min-height: 40px; min-width: 40px; padding: 0 14px; border-radius: 6px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+#bar button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+:focus-visible { outline: 3px solid #3d7bea; outline-offset: 2px; }
+#board { max-width: 1240px; margin: 0 auto; padding: 24px 16px 64px; display: grid; gap: 56px; }
+h1, h2, h3, p, ul { margin: 0; } h1 { font-size: 28px; line-height: 1.2; } h2 { font-size: 18px; } h3 { font-size: 14px; font-weight: 600; }
+.soft { color: var(--soft); max-width: 68ch; } .soft.small { font-size: 14px; }
+.variant { display: grid; gap: 28px; min-width: 0; align-content: start; }
+.variant[hidden], [data-platform][hidden] { display: none; }
+.avatars { display: flex; flex-wrap: wrap; gap: 24px; align-items: end; }
+.fit { position: relative; overflow: hidden; }
+.fit > .asset { position: absolute; transform-origin: 0 0; }
+.platform { display: grid; gap: 12px; min-width: 0; }
+.mocks { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 24px; align-items: start; }
+@media (max-width: 760px) { .mocks { grid-template-columns: minmax(0, 1fr); } }
+.mock { background: #fff; color: #16181c; border-radius: 10px; overflow: hidden; }
+.mock .who { padding: 12px 16px 16px; } .mock .who div + div { color: #59616c; font-size: 14px; }
+.mock .face { border: 4px solid #fff; position: relative; margin-left: 4%; overflow: hidden; background: #fff; }
+.compare #board { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 32px 24px; }
+.compare .mocks { grid-template-columns: minmax(0, 1fr); } .compare .only-full { display: none; }
+.safe { position: absolute; border: 2px dashed #e0218a; pointer-events: none; display: none; z-index: 3; }
+body[data-safe="on"] .safe { display: block; }
+</style>
+</head>
+<body>
+<div id="bar" data-wf-chrome role="toolbar" aria-label="Board controls"></div>
+<main id="board"></main>
+
+<!-- PRODUCT: an avatar (800 × 800) and a banner per variant. -->
+<template id="avatar-a"><div class="asset avatar-a"><div class="ground"></div><div class="mark">F</div></div></template>
+<template id="banner-a"><div class="asset banner-a"><div class="ground"></div><div class="content"><p>Notes your team can find again</p></div></div></template>
+<template id="avatar-b"><div class="asset avatar-b"><div class="ground"></div><div class="mark">F</div></div></template>
+<template id="banner-b"><div class="asset banner-b"><div class="ground"></div><div class="content"><p>Fieldnote</p><small>Every interview, one search away</small></div></div></template>
+
+<script>
+/* ===== Content ===== */
+/* PRODUCT */
+var SUBJECT = {name: 'Fieldnote', handle: '@brand (placeholder)', kind: 'org'};
+var PLATFORMS = ['linkedin-page', 'x', 'youtube', 'instagram'];
+var VARIANTS = [
+  {id: 'a', name: 'Quiet paper', thesis: 'A solid mark on a calm ground, so the line does the talking.', avatarAlt: 'A white letter F on green.', bannerAlt: 'The words “Notes your team can find again” on warm white.'},
+  {id: 'b', name: 'Full color', thesis: 'The brand color fills the banner and the mark flips to paper.', avatarAlt: 'A green letter F on warm white.', bannerAlt: 'The words “Fieldnote. Every interview, one search away” on green.'}
+];
+
+/* ===== Platforms ===== */
+/* Sizes, crops, and safe zones in banner pixels: [x, y, width, height]. Sources and dates
+   are in references/platform-specs.md. face: avatar width as a share of the banner's shown
+   width; overlap: the share of the avatar that covers the banner. */
+var SPECS = {
+  'linkedin-personal': {name: 'LinkedIn, personal', banner: [1584, 396], safe: [530, 50, 1000, 296], face: .19, overlap: .7, mask: 'circle'},
+  'linkedin-page': {name: 'LinkedIn, company page', banner: [1512, 256], safe: [400, 32, 900, 170], face: .14, overlap: .6, mask: 'square'},
+  x: {name: 'X', banner: [1500, 500], safe: [530, 90, 900, 320], mobile: [0, 60, 1500, 380], face: .23, overlap: .5, mask: 'circle'},
+  youtube: {name: 'YouTube', banner: [2560, 1440], safe: [507, 508, 1546, 423], desktop: [0, 508, 2560, 423], mobile: [507, 508, 1546, 423], face: .15, overlap: 0, mask: 'circle'},
+  facebook: {name: 'Facebook page', banner: [1702, 630], safe: [420, 60, 1080, 440], mobile: [95, 0, 1512, 630], face: .2, overlap: .3, mask: 'circle'},
+  discord: {name: 'Discord server', banner: [960, 540], safe: [80, 150, 800, 300], face: .2, overlap: 0, mask: 'circle'},
+  twitch: {name: 'Twitch', banner: [1200, 480], safe: [120, 80, 960, 280], face: .12, overlap: 0, mask: 'circle'},
+  github: {name: 'GitHub', face: .3, mask: 'rounded'},
+  instagram: {name: 'Instagram', face: .3, mask: 'circle'},
+  tiktok: {name: 'TikTok', face: .3, mask: 'circle'},
+  producthunt: {name: 'Product Hunt', face: .3, mask: 'rounded'}
+};
+
+/* ===== Drawing ===== */
+var RADIUS = {circle: '50%', rounded: '18%', square: '0'};
+var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
+var view = {show: 'all', only: 'all', safe: false};
+function make(id, w, h) {
+  var node = document.getElementById(id).content.firstElementChild.cloneNode(true);
+  node.style.width = w + 'px'; node.style.height = h + 'px'; return node;
+}
+/* An asset scaled into a box `width` wide, showing only `crop`. A width of 0 follows the box. */
+function fit(asset, size, crop, width) {
+  var box = document.createElement('div'); box.className = 'fit'; box.appendChild(asset);
+  box.crop = crop || [0, 0, size[0], size[1]]; if (width) box.style.width = width + 'px';
+  return box;
+}
+function avatar(v, width, mask) { var b = fit(make('avatar-' + v, 800, 800), [800, 800], null, width); b.style.borderRadius = RADIUS[mask]; return b; }
+function banner(v, key) {
+  var spec = SPECS[key], own = document.getElementById('banner-' + v + '-' + key), s = spec.safe;
+  var node = make(own ? own.id : 'banner-' + v, spec.banner[0], spec.banner[1]), content = node.querySelector('.content');
+  if (content && !own) content.style.cssText = 'position:absolute;display:flex;flex-direction:column;justify-content:center;gap:.4em;padding:0 .8em;left:' + s[0] + 'px;top:' + s[1] + 'px;width:' + s[2] + 'px;height:' + s[3] + 'px;font-size:' + Math.min(s[2] / 26, s[3] / 6) + 'px';
+  var mark = document.createElement('div'); mark.className = 'safe'; mark.style.cssText = 'left:' + s[0] + 'px;top:' + s[1] + 'px;width:' + s[2] + 'px;height:' + s[3] + 'px;border-width:' + spec.banner[0] / 400 + 'px';
+  node.appendChild(mark); return node;
+}
+function el(tag, cls, html) { var n = document.createElement(tag); if (cls) n.className = cls; if (html) n.innerHTML = html; return n; }
+function mock(v, key, mode) {
+  var spec = SPECS[key], m = el('div', 'mock'), face = el('div', 'face'), share = mode === 'mobile' && spec.banner ? Math.min(.3, spec.face * 1.4) : spec.face;
+  m.setAttribute('data-wf-chrome', '');
+  if (spec.banner) m.appendChild(fit(banner(v, key), spec.banner, spec[mode]));
+  face.style.width = share * 100 + '%'; face.style.borderRadius = RADIUS[spec.mask];
+  face.style.marginTop = spec.overlap ? -share * spec.overlap * 100 + '%' : '16px';
+  face.appendChild(avatar(v, 0, spec.mask)); m.appendChild(face);
+  m.appendChild(el('div', 'who', '<div><strong>' + esc(SUBJECT.name) + '</strong></div><div>' + esc(SUBJECT.handle) + '</div>'));
+  return m;
+}
+function labelled(title, node) { var d = el('div', '', '<h3>' + title + '</h3>'); d.style.minWidth = 0; d.appendChild(node); return d; }
+function section(variant) {
+  var v = variant.id, s = el('section', 'variant', '<div><h1>' + v.toUpperCase() + ' · ' + esc(variant.name) + '</h1><p class="soft">' + esc(variant.thesis) + '</p></div>');
+  s.dataset.variant = v;
+  var row = el('div', 'avatars'), master = avatar(v, 200, 'square');
+  Object.assign(master.firstElementChild.dataset, {wfExport: v + '-avatar', wfSize: '800x800', wfFixed: ''});
+  [['Master, 800 × 800', master], ['Circle', avatar(v, 120, 'circle')], ['Rounded', avatar(v, 120, 'rounded')], ['48 px', avatar(v, 48, 'circle')], ['32 px', avatar(v, 32, 'circle')]].forEach(function (a) { row.appendChild(labelled(a[0], a[1])); });
+  var set = el('div', 'only-full'); set.appendChild(row); set.appendChild(el('p', 'soft small', 'Avatar alt text: ' + esc(variant.avatarAlt) + '<br>Banner alt text: ' + esc(variant.bannerAlt))); s.appendChild(set);
+  PLATFORMS.forEach(function (key) {
+    var spec = SPECS[key], p = el('div', 'platform', '<h2>' + spec.name + '</h2>'); p.dataset.platform = key;
+    var mocks = el('div', 'mocks'); mocks.appendChild(labelled('Desktop profile', mock(v, key, 'desktop'))); mocks.appendChild(labelled('Mobile profile', mock(v, key, 'mobile'))); p.appendChild(mocks);
+    if (spec.banner) {
+      var full = banner(v, key), wrap = el('div', 'only-full'); Object.assign(full.dataset, {wfExport: v + '-' + key + '-banner', wfSize: spec.banner.join('x'), wfFixed: ''});
+      wrap.appendChild(labelled('Full banner, ' + spec.banner.join(' × '), fit(full, spec.banner))); p.appendChild(wrap);
+    }
+    s.appendChild(p);
+  });
+  return s;
+}
+function scale() {
+  document.querySelectorAll('.fit').forEach(function (box) {
+    var c = box.crop, k = box.clientWidth / c[2]; if (!k) return;
+    box.style.height = c[3] * k + 'px';
+    box.firstElementChild.style.transform = 'scale(' + k + ') translate(' + -c[0] + 'px,' + -c[1] + 'px)';
+  });
+}
+
+/* ===== Controls ===== */
+function apply() {
+  document.body.classList.toggle('compare', view.show === 'compare'); document.body.dataset.safe = view.safe ? 'on' : 'off';
+  document.querySelectorAll('.variant').forEach(function (s) { s.hidden = !/^(all|compare)$/.test(view.show) && s.dataset.variant !== view.show; });
+  document.querySelectorAll('[data-platform]').forEach(function (p) { p.hidden = view.only !== 'all' && p.dataset.platform !== view.only; });
+  document.querySelectorAll('#bar button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.show ? b.dataset.show === view.show : view.safe); });
+  scale();
+}
+VARIANTS.forEach(function (v) { document.getElementById('board').appendChild(section(v)); });
+document.getElementById('bar').innerHTML = '<button data-show="all">All</button>' + VARIANTS.map(function (v) { return '<button data-show="' + v.id + '">' + v.id.toUpperCase() + '</button>'; }).join('') + '<button data-show="compare">Compare</button><select id="only" aria-label="Platform"><option value="all">All platforms</option>' + PLATFORMS.map(function (k) { return '<option value="' + k + '">' + SPECS[k].name + '</option>'; }).join('') + '</select><button data-flip="safe">Safe zones</button>';
+document.getElementById('bar').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; if (b.dataset.show) { view.show = b.dataset.show; location.hash = view.show; } else view.safe = !view.safe; apply(); });
+document.getElementById('only').addEventListener('change', function (e) { view.only = e.target.value; apply(); });
+function fromHash() { var h = location.hash.slice(1); if (/^(all|compare)$/.test(h) || VARIANTS.some(function (v) { return v.id === h; })) view.show = h; apply(); }
+addEventListener('hashchange', fromHash); addEventListener('resize', scale); fromHash();
+</script>
+</body>
+</html>
