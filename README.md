@@ -86,10 +86,18 @@ npx skills add marc-aurele-besner/skillable --skill sweep-dependency-prs
 
 ```bash
 npx skills add marc-aurele-besner/skillable --list   # preview without installing
-npx skills update                                    # pull the latest versions
+npx skills update                                    # update what's installed, without adding new skills
 npx skills remove sweep-dependency-prs               # uninstall one skill
 npx skills find skillable                            # search the public directory
 ```
+
+**Or install and update everything in one go, without prompts:**
+
+```bash
+npx skills add -g marc-aurele-besner/skillable --skill "*" -y
+```
+
+Run it again later to refresh the skills you have and add the ones published since. Drop `-g` for this project only. It replaces installed files, so keep your own edits to a skill under a different name.
 
 Start a **new agent session** after installing so the agent picks the skills up.
 
@@ -364,7 +372,7 @@ The wireframe, dashboard, and map skills publish an interactive page as an Artif
 
 ### How do I update or remove skills?
 
-Run `npx skills update` to pull the latest versions and `npx skills remove <skill-name>` to uninstall one. If you copied folders manually, `git pull` the clone and copy them again.
+Run `npx skills update` to update the skills you have installed and `npx skills remove <skill-name>` to uninstall one. `update` doesn't add newly published skills; to get those too, you can run `npx skills add -g marc-aurele-besner/skillable --skill "*" -y` (drop `-g` for a project install). If you copied folders manually, `git pull` the clone and copy them again.
 
 ### Can I write my own skill or suggest one?
 
