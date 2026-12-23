@@ -19,7 +19,7 @@ argument-hint: "[site-url-or-path] [variants=4] [direction hints]"
 
 # Wireframe Redesign
 
-Goal: show what the **whole** product could become, not one feature, every page, in several competing directions the user can click through, switch between on any page, and compare side by side. The redesign keeps every feature the product has today; only the presentation, information architecture, and interaction model change. Like `wireframe-feature`, the output is throwaway exploration: one artifact, never commits to the project.
+Goal: show what the **whole** product could become. Not one feature: every page, in several competing directions the user can click through, switch between on any page, and compare side by side. The redesign keeps every feature the product has today; only presentation, information architecture, and interaction change. The output is throwaway exploration: one artifact, never commits to the project.
 
 ## When to use
 
@@ -27,134 +27,147 @@ Goal: show what the **whole** product could become, not one feature, every page,
 - "What could <site> look like if we rebuilt it? Keep every page and feature."
 - "Reimagine the whole dashboard, not just one screen"
 - `/wireframe-redesign [url-or-path] [variants=N] [hints]`
-- Not for a single new feature (use `wireframe-feature`), a token/style audit (use `extract-design-system`), or shipping production UI.
+- Not for a single new feature (use `wireframe-feature`), a token or style audit (use `extract-design-system`), or shipping production UI.
 
 ## Inputs
 
 | Input | Default | Notes |
 | --- | --- | --- |
 | Target | current project | A repo path, or a public URL when there is no source. With source, read the code; a URL alone means crawling (see the inventory reference). |
-| Variants | 4 | First pass. Clamp 2–5. Fewer than 2 is not a choice between directions. |
-| Direction hints | none | "more editorial", "app-like", "keep the brand color"… Shape the variants; do not collapse them into one. |
-| Scope | entire product | Every public, auth, signed-in, and admin page. Narrow only if the user explicitly says so. |
+| Variants | 4 | First pass. Clamp 2 to 5. One is not a choice between directions. |
+| Direction hints | none | "more editorial", "app-like", "keep the brand color". They shape the variants; do not collapse them into one. |
+| Scope | entire product | Every public, auth, signed-in, and admin page. Narrow only if the user says so. |
 
 Do not run a questionnaire. Assume, then list assumptions in the report.
 
-## 1. Inventory the product, every page, every feature
+## What ships with this skill
 
-This is what separates a redesign prototype from a mood board: nothing the product does today may disappear. Build the inventory before designing anything; [references/site-inventory.md](references/site-inventory.md) says where to look per stack and how to crawl a URL.
+Paths are relative to this skill's folder. Work in a scratch directory outside the project.
 
-Write a working **coverage matrix** with one row per route:
+- `assets/harness.html`: a working multi-variant prototype with a router, toolbar, forced states, roles, device sizes, compare view, and coverage run. [references/prototype-harness.md](references/prototype-harness.md) explains how to scale it to a whole product.
+- `scripts/wireframe_check.py`: opens pages in headless Chrome and reports script errors, overflow, contrast, touch targets, and labels, with screenshots. Python 3, no install.
+
+## 1. Inventory the product
+
+This is what separates a redesign from a mood board: nothing the product does today may disappear. [references/site-inventory.md](references/site-inventory.md) says where to look per stack and how to crawl a URL. Write a **coverage matrix**, one row per route:
 
 | Route | Page | Features on it | Roles that see it | States |
 | --- | --- | --- | --- | --- |
-| `/emoji/:slug` | Emoji detail | TL;DR, context meanings, platform renders, warnings, related, copy, share, favorite | all | loading, 404 |
+| `/emoji/:slug` | Emoji detail | short answer, meanings, platform renders, warnings, related, copy, share, favorite | all | loading, 404 |
 
-Cover, at minimum:
+Cover at minimum:
 
-1. **Routes**, every static and dynamic route (with one or two real slugs each), redirects, 404, and pages only reachable by link (reset password, shared result pages, legal).
-2. **Features per page**, search and autocomplete, filters and sort, pagination, forms and their validation rules, uploads, copy/share, favorites, quotas and paywalls, streaming or async results, notifications, keyboard shortcuts.
-3. **Roles and gates**, guest, signed-in tiers (free, pro…), admin; what each sees or is blocked from; usage limits.
-4. **Global chrome**, header, nav labels and order, footer columns, mobile nav, theme switch, banners, cookie notice, sponsored slots.
-5. **States**, loading, empty, error, success, rate-limited, permission-denied, long content.
-6. **Content model**, entity types, fields, counts, and where the real content lives (seed files, JSON, MDX, CMS exports, DB fixtures).
+1. **Routes**: static and dynamic (with one or two real slugs), redirects, 404, and pages only reachable by link.
+2. **Features per page**: search, filters, sort, pagination, forms and their rules, uploads, copy and share, favorites, quotas, streaming results, shortcuts.
+3. **Roles and gates**: guest, each signed-in tier, admin; what each sees or is blocked from.
+4. **Global chrome**: header, nav labels and order, footer, mobile nav, theme switch, banners.
+5. **States**: loading, empty, error, success, rate-limited, permission denied, long content.
+6. **Content model**: entities, fields, counts, and where the real content lives.
 
-The matrix becomes the prototype's **sitemap** (step 4) and the coverage check (step 6). If a route cannot be reproduced faithfully (a third-party checkout, an OAuth provider), keep the page and stub the hand-off with a clearly marked placeholder.
+The matrix becomes `ROUTES` (step 4) and the coverage check (step 5). Keep a page even when it cannot be reproduced (checkout, OAuth) and stub the hand-off with a clearly marked placeholder.
 
-## 2. Capture the current design language and real content
+## 2. Diagnose before redesigning
 
-- **Design language**: tokens and their names, themes and the switch mechanism, fonts, breakpoints, layout shell, component idioms, icon set, copy tone. If a published design system exists (e.g. from `extract-design-system`), start from it. The redesign may propose new values, but keeps the project's **token names** so the winning direction maps back onto the codebase. Comment proposed values as `/* proposed */` when they differ.
-- **Real content**: export the product's actual content into one plain data object (`window.<APP>_DATA = {…}`) embedded in the page: entity lists with the fields pages need, real counts, a few full records for detail pages. Trim long lists to a representative slice but keep the true totals for counters. No customer data, no secrets, no network calls. Keep the whole artifact well under the 16 MB limit (aim for ≤ 3 MB).
+Look at the current product (run it, screenshot it, or read its pages) and write down:
 
-## 3. Diverge: distinct redesign directions
+- **What works and must survive**: recognizable elements, habits, copy that earns its place.
+- **The three to five real problems**, each with evidence from a page: a buried primary action, two navs that disagree, five card styles, a dead-end empty state. "Looks dated" is not a problem statement.
+- **The primary job** of the product, and how many steps it takes today.
 
-Each variant is a whole-product concept, not a palette swap. Vary what matters for this product, for example:
+Every direction must answer these problems. The report says how.
 
-- **Shell and IA**: marketing top nav vs. app shell with sidebar and ⌘K palette vs. editorial masthead; what is first-class in the nav.
-- **Primary job on the home page**, search-first, tool-first, content-first, dashboard-first.
-- **Content presentation**: dense grids vs. cards vs. long-form editorial; quick-view drawers vs. full pages.
-- **Interaction model**: omnibox, wizard, inline editing, command palette, bottom tab bar on mobile.
-- **Visual voice**: type pairing, radius, density, motion, within the token names.
+Also capture the **design language** (token names, themes, fonts, breakpoints, icon set, copy tone; start from a published design system if one exists) and the **real content**, trimmed to a representative slice with true totals. A redesign may propose new values, but keeps the project's **token names** so the winner maps back onto the code. Mark changed values `/* proposed */`.
 
-Name each variant `<Letter> · <Name>` ("A · Omnibox", "B · Decoder studio", "C · Editorial", "D · Bento app") with a one-sentence **thesis**. Every variant implements **every** route and feature from the matrix; a variant may reorganize where a feature lives, but never drop it.
+## 3. Diverge: distinct directions
 
-## 4. Build one prototype that holds every variant
+Each variant is a whole-product concept, not a palette swap. Vary what matters here:
 
-One self-contained HTML file, vanilla JS and CSS (or a pinned CDN library the project already uses), no build step. The full harness pattern, router, state, render loop, toolbar, compare, is in [references/prototype-harness.md](references/prototype-harness.md). Requirements:
+- **Shell and IA**: top nav, sidebar app with a command palette, editorial masthead, hub and spoke. What is first-class?
+- **Primary job on the home page**: search, a tool, content, or a personal dashboard first.
+- **Content presentation**: dense table, gallery, long-form reading, split view with detail beside the list.
+- **Interaction model**: one smart input, guided steps, direct editing, keyboard first.
+- **Visual voice**: type pairing, density, radius, color use, motion.
 
-**Routing and variants**
-- Hash routes `#/<variant>/<path>?<query>` mirror the real URL paths, so `#/c/emoji/skull` is the emoji page in variant C and switching variant keeps the current page and query.
-- One shared **route table** and data layer; each variant supplies its own shell (`shellTop`, `shellApp`…) and, where its concept differs, its own page templates (`homeA`, `homeB`…). Share components otherwise and skin them with `body[data-v="<letter>"]` overrides on the same tokens.
-- Every route from the matrix resolves in every variant; unknown paths render the variant's 404.
+Name each variant and give it a one-sentence thesis that states a bet. Then test the set:
 
-**Prototype toolbar** (floating, collapsible, visually outside the product)
-- **Variant** buttons A–N plus the active variant's thesis.
-- **Theme**: light / dark / system, applied via the project's mechanism and `prefers-color-scheme`.
-- **User**: guest / each signed-in tier / admin, so gated pages and quotas are reachable without filling forms.
-- **State**: live / loading / error / empty, forced across every page that loads data.
-- **Simulate**: "next request fails", reset quota, reset all.
-- **Page**: a jump-to select listing the whole sitemap (one entry per route in the matrix).
-- **Compare**: side-by-side frames of the **current page** in every variant (iframes of `#/<v>/<path>?embed=1`, scaled, each fully interactive; one column on mobile). `embed=1` hides the toolbar.
-- Minimized by default to one line naming the variant, so it never hides the design.
+- **Blur test**: the home page and one deep page of any two variants must differ in layout, not only in color.
+- **Depth test**: sketch the least glamorous page (settings, an admin table) in each. A direction that only works on the home page is not a direction.
+- **Range**: include one evolution the team could ship in steps, and one that rethinks the shell.
+- **No house style**: if a direction would look the same for any other company, tie it to this product's content, or replace it.
 
-**Behaves like the product**
-- Navigation, search with suggestions, filters and sort synced to the query string, forms with validation, disabled submit while saving, inline errors, success states, auth flows that set the role, dashboards that reflect actions taken (history, favorites, usage), admin create/edit with optimistic save.
-- Simulated latency (300–1200 ms) with skeletons or spinners; streaming where the product streams.
-- Modals, drawers, menus, palette, toasts; Esc closes, Enter submits, arrows move through lists, focus moves sensibly.
-- Prototype state (theme, variant, role, history) persists in `localStorage` inside try/catch and renders correctly without it.
+Every variant implements every route and feature. It may move a feature, never drop it.
 
-**Responsive and honest**
-- Reproduce or deliberately redesign responsive behavior at ~375, ~768, and ≥1280 px: no horizontal scroll, touch targets ≥ 40 px, mobile nav per variant (drawer, tab bar…).
-- Mark anything invented by the redesign (a new metric, a feature the product lacks) with a dotted underline and a `title` tooltip, so it is not mistaken for an existing capability.
+## 4. Build one prototype
 
-## 5. Publish, one artifact
+Copy `assets/harness.html` to the scratch directory as `redesign-<product>.html`, replace the parts marked `PRODUCT`, and leave the parts marked `HARNESS` alone. Follow [references/prototype-harness.md](references/prototype-harness.md). Build in this order, checking as you go:
 
-- Publish the single page as **one** artifact titled `<Product> redesign`, with the variant names in the description. A design canvas is the wrong shape for a whole site; use the single-page harness.
-- No artifact tool: write `redesign-<product>.html` outside the project's tracked tree (scratch or temp directory) and open it locally.
+1. `DATA`, `ROLES`, `STATES`, and **all** of `ROUTES` with plain shared pages. Run the coverage check now, while fixing is cheap.
+2. Variant A's shell, tokens, home, and one deep page. Look at the screenshots.
+3. The other variants, each with its own shell and its own version of the pages where its concept differs.
+4. The remaining pages, forms, and states.
+
+Requirements:
+
+- **Any page in any variant**: switching variant keeps the page. Compare shows the same page in all of them.
+- **Behaves like the product**: search with suggestions, working filters and sort, validated forms, disabled submit while saving, inline errors, auth that sets the role, dashboards that reflect what was done.
+- **Every data section goes through `ctx.gate()`** and every save through `ctx.request()`, so forced states and "Next request fails" work everywhere.
+- **Responsive per variant**: each shell has its own phone pattern. Write breakpoints as `@container screen (…)`, not `@media`.
+- **Real content**: no lorem ipsum, customer data, secrets, or network calls. Aim for 3 MB or less; an artifact holds 16 MB.
+- **Honest**: wrap anything the product lacks today in `<span class="wf-assume" title="…">` and add it to `ASSUMPTIONS`.
+
+## 5. Verify coverage
+
+```bash
+# every variant × route × role × state renders, no broken links or missing actions
+python3 scripts/wireframe_check.py check redesign-<product>.html --widths 1280 --themes light
+
+# the pages that matter, at every width and theme
+python3 scripts/wireframe_check.py check redesign-<product>.html --hash a--,b--,a--<deep-page>,b--<deep-page> --out shots/
+```
+
+Then walk the coverage matrix by hand: each **feature** in it is present in each variant. The script proves that pages render, not that the export button survived. Look at the screenshots for the home page, one deep page, and one dull page per variant, on phone and desktop. Repeat the blur test. Fix gaps before reporting, and list anything stubbed on purpose. If no browser is available, run `lint` and say the pages were not opened.
+
+## 6. Publish, one artifact
+
+- Publish the page as **one** artifact titled `<Product> redesign`. A design canvas is the wrong shape for a whole site.
+- No artifact tool: leave the file in the scratch directory and open it locally.
 - Never commit the prototype, create branches, or open PRs in the target project unless the user explicitly asks.
 
-## 6. Verify coverage before reporting
-
-- Walk the coverage matrix: every route opens in every variant (use the page jump or a headless browser loop over `#/<v>/<route>` when available, see the harness reference), with no console errors and no 404 fallthrough.
-- Every feature in the matrix is reachable in each variant; every forced state renders on data pages; every role changes what it should.
-- Theme switch repaints every surface; nothing hard-coded survives in either theme.
-- Compare view loads all variants for a deep page (a detail page, not just home).
-
-Fix gaps before reporting. If something is intentionally stubbed, list it.
-
-## 7. Report the first pass
+## 7. Report
 
 ```markdown
-**<Product> redesign** · <N> variants · <R> routes × <N> variants · themes: light + dark
+**<Product> redesign** · <N> variants · <R> pages each · themes: <list>
 
 **Open:** <artifact URL or file path>
 
-| Variant | Thesis | Best for | Trade-off |
-| --- | --- | --- | --- |
-| A · Omnibox | … | … | … |
+**What we fixed:** <the 3 to 5 problems from step 2, one line each>
 
-**Coverage:** <R> routes, <F> features, roles <list>, all in every variant. Stubbed: <list or "none">.
-**Try:** <2–3 pages where the variants differ most, e.g. home, a detail page, the paywall>, open **Compare** on each.
+| Variant | Bet | Answers best | Costs |
+| --- | --- | --- | --- |
+| A · Omnibox | … | <problem> | <effort, risk, habit it breaks> |
+
+**My pick:** <letter>, because <reason>. **Smallest first step:** <what could ship alone>.
+**Coverage:** <R> routes, <F> features, roles <list>, in every variant. Stubbed: <list or "none">.
+**Try:** <2 or 3 pages where the variants differ most>, with **Compare all** on.
 **Assumptions:** <bullets>
-**Pick one, mix ("C's typography with D's shell"), or ask for another round.**
+
+Pick one, mix ("C's typography with D's shell"), or ask for another round.
 ```
 
 ## 8. Iterate in the same artifact
 
-Every iteration republishes the **same** artifact so the link and the history of ideas stay put.
-
-- **"Go with C" / "refine C"** → improve C in place across every page; leave the others untouched.
-- **"Mix A and D"** → add a new variant letter (e.g. "E · D's shell + A's omnibox") naming what it took from each, with full route coverage.
-- **"More ideas"** → new letters whose theses explicitly avoid the concepts already shown.
-- **Page or feature feedback** → apply it to the chosen variant, list what changed in a line or two.
-- **Handoff** when the user is happy: per route, the screens and states, which existing components each part maps to, new components and token changes needed, features moved between pages, and open questions, so implementation can start from it (e.g. via `spike-variants`). To keep the prototype in the repo as a standalone vanilla site under `.wireframe/`, use `save-wireframe`.
+- **"Go with C" / "refine C"**: improve C in place across every page. Leave the others untouched.
+- **"Mix A and D"**: add a new letter that names what it took from each, with full route coverage.
+- **"More ideas"**: new letters whose theses avoid the concepts already shown.
+- **Page or feature feedback**: apply it to the chosen variant and list what changed.
+- Run step 5 again after every round.
+- **Handoff** when the user is happy: per route, the screens and states, the existing component each part maps to, new components, token changes, features that moved, an order to ship it in, and open questions. Implementation can start from it, e.g. via `spike-variants`. To keep the prototype in the repo use `save-wireframe`.
 
 ## Quality bar
 
-- [ ] Coverage matrix built from the source (or a crawl) and every route appears in the page jump
-- [ ] Every route and feature works in every variant; nothing from today's product is missing
-- [ ] Real content embedded; no lorem ipsum, network calls, secrets, or customer data
-- [ ] Variants differ in concept (shell, IA, primary job), not just color
-- [ ] Toolbar switches variant (keeping the page), theme, role, and forced state; compare shows the current page in all variants
-- [ ] Works at mobile, tablet, and desktop widths in light and dark
-- [ ] Inventions marked; one artifact, under the size limit
+- [ ] Coverage matrix built from the source (or a crawl), and every route is in the page list
+- [ ] Every feature in the matrix is present in every variant
+- [ ] Each variant answers the diagnosed problems, and the set passes the blur and depth tests
+- [ ] Coverage run has no problems; `check` reports no errors; screenshots were looked at
+- [ ] Real content; no lorem ipsum, network calls, secrets, or customer data
+- [ ] Inventions marked; stubs listed; one artifact, under the size limit
