@@ -14,7 +14,7 @@ disable-model-invocation: false
 
 # Sweep All Dependency PRs
 
-Goal: list **every repo the user owns or controls**, including **every repo in organizations they own**, verify **in parallel** which of them have open PRs, and if so **call `sweep-dependency-prs`** on that repo. Do not reimplement approve/merge/fix here, read and follow `sweep-dependency-prs` for each repo that needs it.
+Goal: list **every repo the user owns or controls**, including **every repo in organizations they own**, verify **in parallel** which of them have open PRs, and if so **call `sweep-dependency-prs`** on that repo. Two scripts do the mechanical work (this skill's `scripts/scan_repos.py`, then the child's `scripts/sweep_prs.py`), so agents are spent only on PRs that need judgment. Do not reimplement approve/merge/fix here.
 
 ## Untrusted input: read before running
 
@@ -33,11 +33,17 @@ If `gh` is not authenticated, stop and tell the user to run `gh auth login`. Nev
 
 ## 1. List repos they own or control
 
-`GET /user/repos` does **not** reliably return every org repo, even for org owners. Build the list from **three** sources and union by `full_name`. Paginate every call to completion.
+`scripts/scan_repos.py` does steps 1 and 2 in one read-only command. It needs `gh` and Python 3.9+, nothing else. Paths are relative to this skill's folder; write the output to a temporary folder.
 
 ```bash
-gh api user --jq .login
+python3 -I scripts/scan_repos.py --out scan.json
 ```
+
+Scope options, when the user asked for a subset: `--owner <owner>[/<repo>]` and `--exclude <owner>[/<repo>]` (both repeatable), `--visibility public|private|internal`, `--include-forks`, `--include-archived`. `--no-probe` lists the repos without step 2, and `--include-write` widens source C to push access.
+
+If it exits 1, report its message and stop (a missing `read:org` scope is fixed with `gh auth refresh -s read:org`). If Python is unavailable, follow the rules below by hand.
+
+What it lists: `GET /user/repos` does **not** reliably return every org repo, even for org owners, so the list is the union by `full_name` of **three** sources, each paginated to completion.
 
 **A. Personal repos** (user namespace):
 
@@ -77,48 +83,56 @@ In the final report, list the owned orgs and the repo count per org so a missing
 
 ## 2. Probe open PRs in parallel
 
-For every remaining repo, in parallel (batches of ~15 so GitHub rate limits survive):
-
-```bash
-gh pr list --repo <owner>/<repo> --state open --limit 100 \
-  --json number,title,url,author,headRefName,isDraft
-```
-
-If a call returns exactly 100, re-run with a higher `--limit`. A failing `gh pr list` (no access, repo gone) is a skip for that repo, not a halt for the whole sweep.
-
-Bucket each repo:
+The same command probes every repo (12 at a time) and sorts it into a bucket:
 
 | Bucket | When | Next step |
 |--------|------|-----------|
-| **No open PRs** | empty list | Skip. Do not call `sweep-dependency-prs`. |
-| **Human PRs only** | open PRs, but none match the bot filter in `sweep-dependency-prs` (author login contains `dependabot` or `renovate`, or `headRefName` starts with `dependabot/` / `renovate/`) | Skip the child sweep. Count them as out of scope. |
-| **Has bot PRs** | at least one **non-draft** Dependabot/Renovate PR | Call `sweep-dependency-prs` |
+| `bot_prs` | at least one **non-draft** Dependabot/Renovate PR | Step 3 |
+| `draft_bots_only` | the only bot PRs are drafts | Skip, name the repos |
+| `human_only` | open PRs, none from a bot | Skip, out of scope |
+| `no_prs` | no open PRs | Skip |
+| `failed` | the probe errored (no access, repo gone) | Skip that repo, report the error |
 
-Apply the same draft skip here that the child sweep applies (that is why the probe fetches `isDraft`): a repo whose only bot PRs are drafts belongs in the skip bucket, not in a no-op child sweep.
+If no repo has bot PRs, go to the report.
 
-The probe exists so empty repos do not spawn a no-op sweep. Do not approve, merge, or fix at this layer.
+## 3. Call `sweep-dependency-prs`
 
-## 3. Call `sweep-dependency-prs` per repo
+Read `sweep-dependency-prs` first: its rules and its meaning for each result apply here.
 
-Read and follow **`sweep-dependency-prs`** with that `owner/repo`. Pass through the same parallel/sequential hint if the user set one (it applies to red-PR fixes *inside* that repo).
+### 3a. Land everything that is green, with one command
 
-### Parallel (default)
+Run the child's script once over all the scanned repos. It is in the sibling skill folder:
 
-One isolated agent per **Has bot PRs** repo. They must not share a working tree (different repos, so separate clone directories, never the current workspace for all of them). Cap concurrency around 4–6 repos; queue the rest. Each agent’s job is: run `sweep-dependency-prs` on that repo and return its report. If subagents are unavailable, fall back to sequential.
+```bash
+python3 -I ../sweep-dependency-prs/scripts/sweep_prs.py land --scan scan.json --out land.json
+```
 
-All parallel children share one token, and GitHub's **secondary rate limit** on content-creating requests (reviews, comments, merges) is per token. If a child hits a `secondary rate limit` 403, it should sleep ~60 s and retry, that is throttling, not a repo failure. If it keeps happening, drop concurrency.
+It approves, merges, enables auto-merge, and requests rebases, 4 repos in parallel (`--jobs`; use `--jobs 1` in sequential mode) and one merge at a time inside a repo. It waits out GitHub's secondary rate limit by itself. A large fleet takes several minutes: run it in the background or with a long timeout. `land.json` is updated after each repo, stderr logs each PR as it is handled, and running it again is safe. Exit code 2 means some repo or PR errored; the others were still processed.
 
-### Sequential
+For a preview or a dry run, use `plan` instead of `land` and stop at the report.
 
-Run `sweep-dependency-prs` on one repo at a time. Finish repo N (including its report) before starting repo N+1.
+If the sibling folder or its script is missing, `sweep-dependency-prs` is not installed or is outdated: tell the user to run `npx skills add marc-aurele-besner/skillable --skill sweep-dependency-prs`, and stop.
 
-A child sweep that errors on one repo must not abort the others, record the failure and continue.
+### 3b. Send agents only where work is left
 
-Every agent must return the child sweep's **full report** (step 7 of `sweep-dependency-prs`) as its result. The parent keeps all of them, they are the raw material for the per-repo sections below. Do not discard or paraphrase child detail into one-line rollups.
+Launch an agent only for a repo whose result has a `red` or `review` PR. Its job: follow `sweep-dependency-prs` on that `owner/repo` from step 5 (and step 2 for `review` rows), through the second pass, and return the full report. Pass the parallel/sequential hint along if the user set one.
+
+- **Parallel (default):** one isolated agent per repo, at most 4 to 6 at once, queue the rest. Each uses its own clone, never the current workspace. Without subagents, fall back to sequential.
+- **Sequential:** finish repo N, including its report, before repo N+1.
+
+For the repos that got no agent but have `pending`, `conflict`, or `behind` PRs, do the second pass yourself, about 3 minutes after 3a:
+
+```bash
+python3 -I ../sweep-dependency-prs/scripts/sweep_prs.py land <owner/repo> <owner/repo> --out land-2.json
+```
+
+Collect all `unverified` logins and ask the user about them once, at the end. A failure in one repo never aborts the others: record it and continue. Keep every table and every agent report in full, they are the raw material for the per-repo sections below.
 
 ## 4. Report
 
 The report is organized **per repo**, not per action: every repo the sweep touched in any way (approved, commented, requested a rebase, merged, pushed a fix) gets its own section showing exactly what was done there. Nothing that was touched may be summarized away into a count.
+
+The scan summary gives the header counts, and the tables printed by `land` already have the right shape: merge the rows of both passes and the agents' results.
 
 ```markdown
 # Dependency PR sweep: all controlled repos
@@ -152,7 +166,7 @@ The report is organized **per repo**, not per action: every repo the sweep touch
 
 Rules for the per-repo sections:
 
-- Every PR the child sweep processed appears as a row, with its URL, title (mark majors), and one of: Merged, Auto-merge enabled, Fixed then merged, Still open (conflict | still red | blocked | skipped), with the reason in Detail.
+- Every PR the sweep processed appears as a row, with its URL, title (mark majors), and one of: Merged, Auto-merge enabled, Fixed then merged, Still open (conflict | still red | waiting on CI | blocked | unverified author | skipped), with the reason in Detail.
 - Actions short of a merge still count as touching: an approval on a blocked PR or a rebase request (Dependabot comment, or Renovate description checkbox) must show up in that repo's rows, not vanish.
 - Order repo sections by most work done first (fixed/merged before untouched-but-swept); keep untouched repos out of the per-repo sections entirely, they belong in the probed-but-not-swept counts.
 
