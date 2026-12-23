@@ -90,7 +90,7 @@ It applies when there is **evidence of real questions** and the site can **answe
 
 It does not apply when there is no question source and no data to answer from (questions would be invented), when the site is a single product whose few FAQs already fit one page, or when every recurring question is already answered by an existing page. Say which, and stop.
 
-**About FAQPage rich results.** Since August 2023 Google shows FAQ rich results only for well-known, authoritative government and health websites. For almost every other site, FAQPage markup produces no rich result in Google. That is not a reason to skip question pages: their value is ranking for the question and being quoted by answer engines. Mention this to the owner so nobody expects stars or accordions in results.
+**About FAQPage rich results.** Google limited FAQ rich results to well-known government and health sites in August 2023 and stopped showing them altogether on May 7, 2026 ([Search updates](https://developers.google.com/search/updates)). FAQPage markup produces no rich result in Google for any site. That is not a reason to skip question pages: their value is ranking for the question and being quoted by answer engines. Mention this to the owner so nobody expects stars or accordions in results.
 
 ## 3. Find the opportunities
 
@@ -141,7 +141,7 @@ git checkout -b feat/faq-pages origin/<default-branch>
 5. **Quality gate in code.** `shouldIndex(question)` requires: a grounded answer source, an answer body above a threshold (for example a direct answer plus at least two supporting facts or one data table), at least one linked entity or topic page, and no other URL in `intents.json` with the same normalized intent. Failing questions render `noindex` or are not built, and stay out of the sitemap.
 6. **A questions hub** at `/questions` grouped by topic, plus per-topic lists, so every question page has an inbound link. Add "Questions about <entity>" blocks to entity pages linking to their question pages.
 7. **Metadata.** Title: the question plus the brand; description: the direct answer, trimmed. Self canonical.
-8. **Structured data.** For a site-authored answer, a `FAQPage` whose `mainEntity` is one `Question` with an `acceptedAnswer` `Answer`, matching the visible text exactly, is valid Schema.org and describes the content for any consumer that reads it, even though Google will not show a rich result for most sites. Use `QAPage` only when users can post their own answers (a forum or community thread). Add `BreadcrumbList`. Never mark up questions that are not visible.
+8. **Structured data.** For a site-authored answer, a `FAQPage` whose `mainEntity` is one `Question` with an `acceptedAnswer` `Answer`, matching the visible text exactly, is valid Schema.org and describes the content for any consumer that reads it, even though Google shows no rich result for it. Use `QAPage` only when users can post their own answers (a forum or community thread). Add `BreadcrumbList`. Never mark up questions that are not visible.
 9. **Expansion.** New curated questions, new support clusters added to the source, and new entity rows that satisfy a templated rule all appear on the next build. Document the import step (for example a monthly ticket export run through the same clustering).
 
 Commit in steps: question source, route and template, gate, hub and entity links, metadata and JSON-LD, ledger.
