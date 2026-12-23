@@ -9,13 +9,13 @@ Rules for drawing the kit so variants are comparable, legible at thumbnail size,
 - **Opaque ground**: a solid background from the project's tokens. No transparency, since platforms fill it differently.
 - **Small size**: the avatar must read at 48 px and 32 px. If detail disappears, simplify the mark, thicken strokes, or use a monogram.
 - **Org vs user**: an org uses its logo or mark. A user uses a real photo the project already ships, or a monogram in the display font; never an invented face or stock photo.
-- **Contrast**: the mark against its ground at least 3:1.
+- **Contrast**: the mark against its ground at least 3:1. The avatar's ground should also differ from the banner behind it, or the avatar's edge disappears where they overlap.
 
 ## Banners
 
 - **Real size**: draw each banner as a fixed-size element at its platform pixel size. Scale for display with `transform: scale()` inside a wrapper, and label the real size.
 - **Safe zone first**: place all text, the logo, and key motifs in the zone that survives every crop for that platform (see [platform-specs.md](platform-specs.md)). Extend the ground and motif into the remaining area.
-- **Avatar overlap**: keep the lower-left area the avatar covers empty on LinkedIn, X, Facebook, and similar layouts. Show the overlap in the mock profile.
+- **Avatar overlap**: keep the lower-left area the avatar covers empty on LinkedIn, X, Facebook, and similar layouts. The avatar takes a larger share of the width on mobile, so judge the overlap in the mobile mock too.
 - **Content**: one short line (name, tagline, or URL) and at most one supporting element. Wide thin banners get one line only.
 - **Type**: the project's display family at a size that still reads when the banner is shown at 375 px wide on mobile.
 - **One system**: the banners in a variant share ground, type, and motif so they read as one kit. A shared motif scales by platform, it is not redrawn each time.
