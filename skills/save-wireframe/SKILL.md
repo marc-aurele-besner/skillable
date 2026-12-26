@@ -1,18 +1,18 @@
 ---
 name: save-wireframe
 description: >-
-  Take a wireframe or prototype, a published artifact link, a local HTML file,
-  or one just made with wireframe-feature or wireframe-redesign, and save it
-  into the project's .wireframe/ folder as a plain vanilla static website:
-  separate HTML, CSS, JavaScript, data, and asset files, with no framework,
-  bundler, or build step, that opens straight from disk or any static server
-  and behaves exactly like the original. Writes a manifest with the source and
-  version, and keeps an index page of every saved wireframe. Use whenever the
-  user wants to save, export, download, keep, check in, or vendor a wireframe,
-  mock-up, or prototype artifact into their repo, turn an artifact into a
-  standalone site, or update a previously saved wireframe from its artifact.
-  Also triggers on /save-wireframe with an artifact URL or file path and an
-  optional name.
+  Use whenever the user wants to save, export, download, keep, check in, or
+  vendor a wireframe, mock-up, or prototype artifact into their repo, turn an
+  artifact into a standalone site, or update a previously saved wireframe from
+  its artifact. Take a wireframe or prototype, a published artifact link, a
+  local HTML file, or one just made with wireframe-feature or
+  wireframe-redesign, and save it into the project's .wireframe/ folder as a
+  plain vanilla static website: separate HTML, CSS, JavaScript, data, and asset
+  files, with no framework, bundler, or build step, that opens straight from
+  disk or any static server and behaves exactly like the original. Writes a
+  manifest with the source and version, and keeps an index page of every saved
+  wireframe. Also triggers on /save-wireframe with an artifact URL or file path
+  and an optional name.
 argument-hint: "<artifact-url-or-html-path> [name]"
 ---
 

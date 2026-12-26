@@ -1,14 +1,13 @@
 ---
 name: sweep-dependency-prs
 description: >-
-  Sweep every open Dependabot and Renovate PR in a given GitHub repo: review
-  (approve) each one, merge it when every CI check is green and there is no
-  conflict, and if CI is red run fix-renovate-pr or fix-dependabot-pr on that
-  PR URL. Use whenever the user asks for a morning GitHub sweep, to review and
-  merge bot PRs, to process all Dependabot/Renovate PRs in a repo, or to
-  attack those PRs in parallel or one after the other. Also triggers on
-  /sweep-dependency-prs with an owner/repo (or repo URL) and optional
-  parallel|sequential.
+  Use whenever the user asks for a morning GitHub sweep, to review and merge bot
+  PRs, to process all Dependabot/Renovate PRs in a repo, or to attack those PRs
+  in parallel or one after the other. Sweep every open Dependabot and Renovate
+  PR in a given GitHub repo: review (approve) each one, merge it when every CI
+  check is green and there is no conflict, and if CI is red run fix-renovate-pr
+  or fix-dependabot-pr on that PR URL. Also triggers on /sweep-dependency-prs
+  with an owner/repo (or repo URL) and optional parallel|sequential.
 argument-hint: "<owner/repo-or-url> [parallel|sequential]"
 disable-model-invocation: false
 ---

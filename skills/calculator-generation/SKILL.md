@@ -1,18 +1,18 @@
 ---
 name: calculator-generation
 description: >-
-  Find the calculators and estimators a website's own data implies (battery
-  life from capacity and load, cost from unit price and quantity, dosage, area,
-  runtime, payback) and build each one as a server-rendered tool page such as
-  /tools/battery-life-calculator with the formula, cited constants,
-  assumptions, a worked example, shareable URL state, and unit tests with
-  known values. Reads the site and its data first, decides whether the skill
-  applies, sizes how many calculators and promoted presets pass the quality
-  gate, reuses existing data and components, canonicalizes result URLs to the
-  tool page, and registers each intent in the shared ledger. Use whenever the
-  user wants a calculator, estimator, cost or runtime tool, a reason for
-  visitors to come back even when an AI answers the question, or "tools" pages
-  for SEO. Part of the website-discoverability family. Also triggers on
+  Use whenever the user wants a calculator, estimator, cost or runtime tool, a
+  reason for visitors to come back even when an AI answers the question, or
+  "tools" pages for SEO. Find the calculators and estimators a website's own
+  data implies (battery life from capacity and load, cost from unit price and
+  quantity, dosage, area, runtime, payback) and build each one as a
+  server-rendered tool page such as /tools/battery-life-calculator with the
+  formula, cited constants, assumptions, a worked example, shareable URL state,
+  and unit tests with known values. Reads the site and its data first, decides
+  whether the skill applies, sizes how many calculators and promoted presets
+  pass the quality gate, reuses existing data and components, canonicalizes
+  result URLs to the tool page, and registers each intent in the shared ledger.
+  Part of the website-discoverability family. Also triggers on
   /calculator-generation with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [calculator idea]"
 ---

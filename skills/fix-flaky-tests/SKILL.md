@@ -1,16 +1,15 @@
 ---
 name: fix-flaky-tests
 description: >-
-  Diagnose and fix flaky tests: prove a test fails intermittently, find the
-  real cause (shared state, timing, environment, randomness, resource
-  exhaustion, unmocked externals), fix it at the source, and open a PR.
-  Quarantine is an explicit, tracked last resort, and blanket retries are
-  never the fix. Use when a test passes locally but fails in CI, fails only
-  sometimes, fails only in the full suite or on one runner, times out
-  intermittently, or when the user reports a "flaky test", an "intermittent
-  failure", "works on my machine", or a test that only passes when re-run.
-  Also triggers on /fix-flaky-tests with an optional test id, file, or CI run
-  URL.
+  Use when a test passes locally but fails in CI, fails only sometimes, fails
+  only in the full suite or on one runner, times out intermittently, or when the
+  user reports a "flaky test", an "intermittent failure", "works on my machine",
+  or a test that only passes when re-run. Diagnose and fix flaky tests: prove a
+  test fails intermittently, find the real cause (shared state, timing,
+  environment, randomness, resource exhaustion, unmocked externals), fix it at
+  the source, and open a PR. Quarantine is an explicit, tracked last resort, and
+  blanket retries are never the fix. Also triggers on /fix-flaky-tests with an
+  optional test id, file, or CI run URL.
 argument-hint: "[test-id-or-file] [ci-run-url]"
 ---
 

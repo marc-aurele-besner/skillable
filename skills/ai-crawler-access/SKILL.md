@@ -1,19 +1,18 @@
 ---
 name: ai-crawler-access
 description: >-
-  Audits whether AI crawlers and fetchers can reach a website, then fixes what
-  the repo controls: robots.txt groups for OpenAI, Anthropic, Perplexity,
-  Google-Extended, Applebot-Extended, bingbot, DuckAssistBot, Amazon, Meta,
-  and CCBot, code that blocks their user agents, and content that needs
-  JavaScript. Separates training crawlers from search and user-triggered
+  Use whenever the user asks whether ChatGPT, Claude, Perplexity, or Gemini can
+  see the site, wants AI bots allowed or blocked, or asks about GPTBot or
+  ClaudeBot rules. Audits whether AI crawlers and fetchers can reach a website,
+  then fixes what the repo controls: robots.txt groups for OpenAI, Anthropic,
+  Perplexity, Google-Extended, Applebot-Extended, bingbot, DuckAssistBot,
+  Amazon, Meta, and CCBot, code that blocks their user agents, and content that
+  needs JavaScript. Separates training crawlers from search and user-triggered
   fetchers, compares the served robots.txt with the repo, flags WAF and CDN
-  blocking (Cloudflare AI bot settings) that robots.txt does not show, and
-  asks the owner before changing any training-bot policy. Includes a read-only
-  checker script and a vendor table. Use whenever the user asks whether
-  ChatGPT, Claude, Perplexity, or Gemini can see the site, wants AI bots
-  allowed or blocked, or asks about GPTBot or ClaudeBot rules. Part of the
-  website-discoverability family. Also triggers on /ai-crawler-access with an
-  optional site URL and mode.
+  blocking (Cloudflare AI bot settings) that robots.txt does not show, and asks
+  the owner before changing any training-bot policy. Includes a read-only
+  checker script and a vendor table. Part of the website-discoverability family.
+  Also triggers on /ai-crawler-access with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [paths to test]"
 ---
 

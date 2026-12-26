@@ -1,19 +1,19 @@
 ---
 name: entity-disambiguation
 description: >-
-  Makes it unambiguous which real-world things a website is about, from its
-  own organization and products to the concepts, models, and places it covers.
-  Finds names that collide with other things, aliases that split one entity
-  across pages, and look-alikes people confuse, then adds a defining first
-  sentence, visible aliases, "not to be confused with" notes, consistent
-  naming, stable JSON-LD @id, alternateName, disambiguatingDescription, and
-  sameAs links to verified identifiers. Reads the site and its data first,
-  decides whether the skill applies, sizes the fixes, generates them from
-  data, never links an unverified identifier, and checks the shared intent
-  registry. Use whenever the user wants entity disambiguation, sameAs,
-  aliases, Knowledge Panel alignment, or AI assistants confusing the site with
-  something else. Part of the website-discoverability family. Also triggers on
-  /entity-disambiguation with an optional site URL and mode.
+  Use whenever the user wants entity disambiguation, sameAs, aliases, Knowledge
+  Panel alignment, or AI assistants confusing the site with something else.
+  Makes it unambiguous which real-world things a website is about, from its own
+  organization and products to the concepts, models, and places it covers. Finds
+  names that collide with other things, aliases that split one entity across
+  pages, and look-alikes people confuse, then adds a defining first sentence,
+  visible aliases, "not to be confused with" notes, consistent naming, stable
+  JSON-LD @id, alternateName, disambiguatingDescription, and sameAs links to
+  verified identifiers. Reads the site and its data first, decides whether the
+  skill applies, sizes the fixes, generates them from data, never links an
+  unverified identifier, and checks the shared intent registry. Part of the
+  website-discoverability family. Also triggers on /entity-disambiguation with
+  an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [entity type]"
 ---
 

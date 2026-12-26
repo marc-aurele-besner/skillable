@@ -1,18 +1,18 @@
 ---
 name: trust-signals
 description: >-
-  Audit and add the signals that show who stands behind a website's content and
-  how it is made: real author bylines and bio pages, Person and Organization
-  JSON-LD with sameAs, about, contact, and editorial policy pages, cited
-  sources, methodology notes, and published and last-reviewed dates that are
-  true. Relates the work to Google's E-E-A-T guidance accurately, never
-  fabricates credentials, authors, reviewers, or dates, and asks the owner for
-  every fact about real people. Reads the site first, decides whether the skill
-  applies, sizes the gaps, reuses existing author and content data, and records
-  findings in the shared ledger. Use whenever the user mentions E-E-A-T, trust,
-  credibility, author pages, bylines, editorial policy, sources, YMYL content,
-  or "who wrote this". Part of the website-discoverability family. Also triggers
-  on /trust-signals with an optional site URL and mode.
+  Use whenever the user mentions E-E-A-T, trust, credibility, author pages,
+  bylines, editorial policy, sources, YMYL content, or "who wrote this". Audit
+  and add the signals that show who stands behind a website's content and how it
+  is made: real author bylines and bio pages, Person and Organization JSON-LD
+  with sameAs, about, contact, and editorial policy pages, cited sources,
+  methodology notes, and published and last-reviewed dates that are true.
+  Relates the work to Google's E-E-A-T guidance accurately, never fabricates
+  credentials, authors, reviewers, or dates, and asks the owner for every fact
+  about real people. Reads the site first, decides whether the skill applies,
+  sizes the gaps, reuses existing author and content data, and records findings
+  in the shared ledger. Part of the website-discoverability family. Also
+  triggers on /trust-signals with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [focus: authors|organization|sources|dates]"
 ---
 

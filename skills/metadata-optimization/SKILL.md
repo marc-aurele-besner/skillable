@@ -1,20 +1,20 @@
 ---
 name: metadata-optimization
 description: >-
-  Improves a website's titles, meta descriptions, and page-specific metadata
-  (Open Graph and social tags, robots snippet controls, language, and
-  per-page head tags) by generating them from each page's real data and
-  intent with one helper per page type, so every indexable page has a unique,
-  specific title and description that match the query it owns. Finds
-  missing, duplicate, truncated, boilerplate, and mismatched metadata across
-  templates and content, reads the site and its data first, decides whether
-  the skill applies, sizes the fixes per template, implements with the
-  stack's native metadata API, and uses the shared intent registry so titles
-  never target another page's query. Use whenever the user wants better
-  titles or meta descriptions, finds duplicate titles, sees Google rewriting
-  titles, wants Open Graph or Twitter card tags, or asks to improve
-  click-through from search. Part of the website-discoverability family.
-  Also triggers on /metadata-optimization with an optional site URL and mode.
+  Use whenever the user wants better titles or meta descriptions, finds
+  duplicate titles, sees Google rewriting titles, wants Open Graph or Twitter
+  card tags, or asks to improve click-through from search. Improves a website's
+  titles, meta descriptions, and page-specific metadata (Open Graph and social
+  tags, robots snippet controls, language, and per-page head tags) by generating
+  them from each page's real data and intent with one helper per page type, so
+  every indexable page has a unique, specific title and description that match
+  the query it owns. Finds missing, duplicate, truncated, boilerplate, and
+  mismatched metadata across templates and content, reads the site and its data
+  first, decides whether the skill applies, sizes the fixes per template,
+  implements with the stack's native metadata API, and uses the shared intent
+  registry so titles never target another page's query. Part of the
+  website-discoverability family. Also triggers on /metadata-optimization with
+  an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [page type]"
 ---
 

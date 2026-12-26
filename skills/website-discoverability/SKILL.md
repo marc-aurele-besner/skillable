@@ -1,20 +1,20 @@
 ---
 name: website-discoverability
 description: >-
-  Orchestrate on-site discoverability optimization for a website: read the
-  site, its stack, and its database or content, write the shared profile and
-  intent registry, evaluate which of the 74 discoverability skills apply
-  (technical SEO, programmatic content pages, AEO and GEO, internal linking,
-  interactive tools, image, video, international and feed channels, and
-  continuous opportunity finding), estimate how many useful pages or fixes
-  each could produce, rank them by potential and effort, and run the chosen
-  skills in dependency order, then validate quality, guard against
-  cannibalization and thin pages, and plan how to measure and iterate. Use
-  whenever the user wants to make a site more discoverable by search engines,
-  AI assistants, AI agents, or image search, asks where to start with SEO,
-  AEO, GEO or programmatic SEO, wants a discoverability roadmap or audit, or
-  wants to grow traffic from existing data. Also triggers on
-  /website-discoverability with an optional site URL and mode.
+  Use whenever the user wants to make a site more discoverable by search
+  engines, AI assistants, AI agents, or image search, asks where to start with
+  SEO, AEO, GEO or programmatic SEO, wants a discoverability roadmap or audit,
+  or wants to grow traffic from existing data. Orchestrate on-site
+  discoverability optimization for a website: read the site, its stack, and its
+  database or content, write the shared profile and intent registry, evaluate
+  which of the 74 discoverability skills apply (technical SEO, programmatic
+  content pages, AEO and GEO, internal linking, interactive tools, image, video,
+  international and feed channels, and continuous opportunity finding), estimate
+  how many useful pages or fixes each could produce, rank them by potential and
+  effort, and run the chosen skills in dependency order, then validate quality,
+  guard against cannibalization and thin pages, and plan how to measure and
+  iterate. Also triggers on /website-discoverability with an optional site URL
+  and mode.
 argument-hint: "[site-url] [mode: plan|run|iterate] [focus: group or skill names]"
 ---
 

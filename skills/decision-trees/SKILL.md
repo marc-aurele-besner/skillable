@@ -1,18 +1,18 @@
 ---
 name: decision-trees
 description: >-
-  Turn the choices a website's visitors struggle with (which battery, plan,
-  material, or tool fits their situation) into interactive questionnaires that
-  recommend real entities or pages, built from a tree stored as data, rendered
-  on the server as a crawlable start page that explains the criteria and lists
-  every outcome, with step state in the URL and every path tested. Reads the
-  site and its data first, decides whether the skill applies, sizes which
-  trees and outcomes pass the quality gate, reuses existing entity and
-  category pages as answers, keeps step URLs out of the index, and registers
-  each intent in the shared ledger. Use whenever the user wants a product
-  finder, quiz, wizard, "which X should I choose" tool, guided selling, or a
-  recommendation flow. Part of the website-discoverability family. Also
-  triggers on /decision-trees with an optional site URL and mode.
+  Use whenever the user wants a product finder, quiz, wizard, "which X should I
+  choose" tool, guided selling, or a recommendation flow. Turn the choices a
+  website's visitors struggle with (which battery, plan, material, or tool fits
+  their situation) into interactive questionnaires that recommend real entities
+  or pages, built from a tree stored as data, rendered on the server as a
+  crawlable start page that explains the criteria and lists every outcome, with
+  step state in the URL and every path tested. Reads the site and its data
+  first, decides whether the skill applies, sizes which trees and outcomes pass
+  the quality gate, reuses existing entity and category pages as answers, keeps
+  step URLs out of the index, and registers each intent in the shared ledger.
+  Part of the website-discoverability family. Also triggers on /decision-trees
+  with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [decision]"
 ---
 

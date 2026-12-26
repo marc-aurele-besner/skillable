@@ -1,16 +1,16 @@
 ---
 name: wireframe-feature
 description: >-
-  Turn a complex feature idea into one or more interactive, responsive wireframes
-  published together in a single artifact (one artboard or tab per variant) that reuse the current
+  Use whenever the user wants to wireframe, mock up, prototype, or visualize a
+  feature before building it, explore several UX directions for an idea, or see
+  how a feature would look and feel inside their app. Turn a complex feature
+  idea into one or more interactive, responsive wireframes published together in
+  a single artifact (one artboard or tab per variant) that reuse the current
   project's layout shell, design tokens, typography, and light/dark themes, and
   behave like the real app, working navigation, forms, modals, and loading,
   empty, and error states. Generates several distinct variants on the first pass
-  so ideas can be compared, then iterates on the chosen one. Use whenever the
-  user wants to wireframe, mock up, prototype, or visualize a feature before
-  building it, explore several UX directions for an idea, or see how a feature
-  would look and feel inside their app. Also triggers on /wireframe-feature with
-  the feature idea and an optional variant count.
+  so ideas can be compared, then iterates on the chosen one. Also triggers on
+  /wireframe-feature with the feature idea and an optional variant count.
 argument-hint: "<feature-idea> [variants=3]"
 ---
 

@@ -1,18 +1,18 @@
 ---
 name: wireframe-og-design
 description: >-
-  Redesign a project's social media card (the og:image and twitter:image shown
-  when a link is shared) as several variants built from the project's own
-  colors, fonts, layout, and light/dark themes. Finds the current Open Graph and
-  Twitter Card tags and images, reads the site's design and page layout, then
-  draws each variant as a 1200 × 630 card and shows it inside realistic share
-  previews (X, LinkedIn, Slack, Discord, iMessage) next to the current card.
-  Publishes every variant together in one Design canvas (one artboard per
-  variant) or, without a canvas type, a single fallback page. Use whenever the
-  user wants to design, redesign, improve, mock up, or compare an og:image,
-  Open Graph image, Twitter card, link preview, social card, share image, or
-  unfurl for their site. Also triggers on /wireframe-og-design with an optional
-  variant count and focus.
+  Use whenever the user wants to design, redesign, improve, mock up, or compare
+  an og:image, Open Graph image, Twitter card, link preview, social card, share
+  image, or unfurl for their site. Redesign a project's social media card (the
+  og:image and twitter:image shown when a link is shared) as several variants
+  built from the project's own colors, fonts, layout, and light/dark themes.
+  Finds the current Open Graph and Twitter Card tags and images, reads the
+  site's design and page layout, then draws each variant as a 1200 × 630 card
+  and shows it inside realistic share previews (X, LinkedIn, Slack, Discord,
+  iMessage) next to the current card. Publishes every variant together in one
+  Design canvas (one artboard per variant) or, without a canvas type, a single
+  fallback page. Also triggers on /wireframe-og-design with an optional variant
+  count and focus.
 argument-hint: "[variants=3] [focus or page]"
 ---
 

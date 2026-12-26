@@ -1,16 +1,16 @@
 ---
 name: spike-variants
 description: >-
-  Implement the same feature N different ways at once, each variant built by
-  its own subagent in its own isolated git worktree from a shared acceptance
-  contract, then run every variant through the project's tests, lint,
-  typecheck, and optional benchmark, publish a side-by-side comparison (diff
-  size, new dependencies, test results, performance, trade-offs), and turn the
-  chosen variant into a clean branch and pull request while cleaning up the
-  rest. The code counterpart of wireframe-feature. Use whenever the user wants
-  to compare implementation approaches, prototype a feature several ways, spike
-  competing designs or libraries, pick an architecture with evidence instead of
-  debate, or build out a chosen wireframe. Also triggers on /spike-variants with
+  Use whenever the user wants to compare implementation approaches, prototype a
+  feature several ways, spike competing designs or libraries, pick an
+  architecture with evidence instead of debate, or build out a chosen wireframe.
+  Implement the same feature N different ways at once, each variant built by its
+  own subagent in its own isolated git worktree from a shared acceptance
+  contract, then run every variant through the project's tests, lint, typecheck,
+  and optional benchmark, publish a side-by-side comparison (diff size, new
+  dependencies, test results, performance, trade-offs), and turn the chosen
+  variant into a clean branch and pull request while cleaning up the rest. The
+  code counterpart of wireframe-feature. Also triggers on /spike-variants with
   the feature and an optional variant count and benchmark command.
 argument-hint: "<feature> [variants=3] [bench=\"<cmd>\"]"
 ---

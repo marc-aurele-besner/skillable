@@ -1,19 +1,19 @@
 ---
 name: content-gap-analysis
 description: >-
-  Find the topics a website should cover within its own subject matter but
-  does not: entities in its data with no page, questions and tasks its
-  audience has with no answer, comparisons, definitions, and troubleshooting
-  missing around its core objects, and queries it gets impressions for
-  without a page that owns them. Reads the site and its data first, builds a
-  topic map from its own entities and content, uses free exports (Search
-  Console, analytics, internal search, support questions) when they exist and
-  falls back to the site's own data when they do not, sizes each gap in pages
-  that would pass the quality gate, and records planned intents and routed
-  work in the shared ledger. Use whenever the user asks what content is
-  missing, what to write next, content gaps, topic ideas, or a content plan
-  grounded in the site's data. Part of the website-discoverability family.
-  Also triggers on /content-gap-analysis with an optional site URL and mode.
+  Use whenever the user asks what content is missing, what to write next,
+  content gaps, topic ideas, or a content plan grounded in the site's data. Find
+  the topics a website should cover within its own subject matter but does not:
+  entities in its data with no page, questions and tasks its audience has with
+  no answer, comparisons, definitions, and troubleshooting missing around its
+  core objects, and queries it gets impressions for without a page that owns
+  them. Reads the site and its data first, builds a topic map from its own
+  entities and content, uses free exports (Search Console, analytics, internal
+  search, support questions) when they exist and falls back to the site's own
+  data when they do not, sizes each gap in pages that would pass the quality
+  gate, and records planned intents and routed work in the shared ledger. Part
+  of the website-discoverability family. Also triggers on /content-gap-analysis
+  with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [topic or section]"
 ---
 

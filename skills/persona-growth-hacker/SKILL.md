@@ -1,17 +1,17 @@
 ---
 name: persona-growth-hacker
 description: >-
-  Reviews a website, web app, or dApp through the eyes of a growth marketer:
-  uses it as a first-time visitor would, thinks aloud, and reports in their
-  voice how clear the value prop is above the fold, how fast they reach the
-  aha moment, where signup and activation leak, how strong the CTAs, social
-  proof, share moments, and referral loops are, what they would A/B test
-  first, and whether anyone would share it unprompted. Points are tied to the
-  page and step, ranked by impact; dark patterns are flagged as risks, never
-  recommended. Read-only. Use whenever the user asks how a growth marketer
-  would see their site, wants a growth or funnel review, or asks "would anyone
-  share this" or "what should we A/B test". Also triggers on
-  /persona-growth-hacker with an optional URL or path.
+  Use whenever the user asks how a growth marketer would see their site, wants a
+  growth or funnel review, or asks "would anyone share this" or "what should we
+  A/B test". Reviews a website, web app, or dApp through the eyes of a growth
+  marketer: uses it as a first-time visitor would, thinks aloud, and reports in
+  their voice how clear the value prop is above the fold, how fast they reach
+  the aha moment, where signup and activation leak, how strong the CTAs, social
+  proof, share moments, and referral loops are, what they would A/B test first,
+  and whether anyone would share it unprompted. Points are tied to the page and
+  step, ranked by impact; dark patterns are flagged as risks, never recommended.
+  Read-only. Also triggers on /persona-growth-hacker with an optional URL or
+  path.
 argument-hint: "[url | path | route] [task: what the persona is trying to do]"
 ---
 

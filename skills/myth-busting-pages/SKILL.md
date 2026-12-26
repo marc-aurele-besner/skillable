@@ -1,19 +1,20 @@
 ---
 name: myth-busting-pages
 description: >-
+  Use whenever the user wants myth-busting content, misconception pages, "is it
+  true that" answers, common mistakes, or pages that clear up confused concepts.
   Build pages that correct real misconceptions and frequently confused concepts
-  in the site's field, such as /questions/are-all-coin-cell-batteries-interchangeable,
-  each stating the belief neutrally, giving a clear verdict first, and backing
-  the correction with the site's data or cited sources. Reads the site and its
-  data first, decides whether there is evidence people actually hold each
-  misconception (support tickets, search queries, returns, reviews), sizes how
-  many myths can be corrected with grounded evidence, enforces a quality gate
-  against strawman myths and unsupported verdicts, and checks the shared intent
-  registry so corrections never compete with FAQ or comparison pages. Use whenever the user wants myth-busting
-  content, misconception pages, "is it true that" answers, common mistakes, or
-  pages that clear up confused concepts. Part of the website-discoverability
-  family. Also triggers on /myth-busting-pages with an optional site URL and
-  mode.
+  in the site's field, such as
+  /questions/are-all-coin-cell-batteries-interchangeable, each stating the
+  belief neutrally, giving a clear verdict first, and backing the correction
+  with the site's data or cited sources. Reads the site and its data first,
+  decides whether there is evidence people actually hold each misconception
+  (support tickets, search queries, returns, reviews), sizes how many myths can
+  be corrected with grounded evidence, enforces a quality gate against strawman
+  myths and unsupported verdicts, and checks the shared intent registry so
+  corrections never compete with FAQ or comparison pages. Part of the
+  website-discoverability family. Also triggers on /myth-busting-pages with an
+  optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [topic]"
 ---
 

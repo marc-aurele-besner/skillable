@@ -1,13 +1,12 @@
 ---
 name: optimize-github-actions
 description: >-
-  Analyze a repository's GitHub Actions workflows and open a PR that cuts
-  wasted Actions minutes, duplicate push+PR runs, missing concurrency,
-  redundant workflows, bloated matrices, unnecessary macOS/Windows jobs,
-  without weakening security. Use whenever the user asks to optimize GitHub
-  Actions, reduce Actions minutes, cut CI cost, trim redundant workflows, or
-  speed up CI billing. Also triggers on /optimize-github-actions with an
-  optional owner/repo.
+  Use whenever the user asks to optimize GitHub Actions, reduce Actions minutes,
+  cut CI cost, trim redundant workflows, or speed up CI billing. Analyze a
+  repository's GitHub Actions workflows and open a PR that cuts wasted Actions
+  minutes, duplicate push+PR runs, missing concurrency, redundant workflows,
+  bloated matrices, unnecessary macOS/Windows jobs, without weakening security.
+  Also triggers on /optimize-github-actions with an optional owner/repo.
 argument-hint: "[owner/repo-or-url]"
 disable-model-invocation: false
 ---

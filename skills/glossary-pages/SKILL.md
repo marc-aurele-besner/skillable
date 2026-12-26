@@ -1,16 +1,16 @@
 ---
 name: glossary-pages
 description: >-
-  Builds a searchable glossary for a website's domain: an A to Z index plus
-  definition pages at stable URLs such as /glossary/mah, each with a plain
-  definition, how the term applies on this site with real examples from its
-  data, related terms, and DefinedTerm JSON-LD. Harvests terms from the data
-  schema, existing content, tooltips, docs, support questions, and search
-  logs, keeps thin terms as index anchors instead of pages, enforces a quality
-  gate, and registers each term in the shared intent ledger. Use whenever the
-  user wants a glossary, definition pages, jargon explained, "what is X" pages
-  for the domain's vocabulary, or tooltips that link to definitions. Part of
-  the website-discoverability family. Also triggers on /glossary-pages with an
+  Use whenever the user wants a glossary, definition pages, jargon explained,
+  "what is X" pages for the domain's vocabulary, or tooltips that link to
+  definitions. Builds a searchable glossary for a website's domain: an A to Z
+  index plus definition pages at stable URLs such as /glossary/mah, each with a
+  plain definition, how the term applies on this site with real examples from
+  its data, related terms, and DefinedTerm JSON-LD. Harvests terms from the data
+  schema, existing content, tooltips, docs, support questions, and search logs,
+  keeps thin terms as index anchors instead of pages, enforces a quality gate,
+  and registers each term in the shared intent ledger. Part of the
+  website-discoverability family. Also triggers on /glossary-pages with an
   optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [topic]"
 ---

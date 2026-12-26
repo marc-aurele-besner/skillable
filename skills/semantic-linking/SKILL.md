@@ -1,19 +1,19 @@
 ---
 name: semantic-linking
 description: >-
-  Connect a website's pages by meaning: turn the typed relationships already
-  in its data model, glossary, or taxonomy (is a, part of, has part,
-  alternative to, replaces, compatible with, used for, requires)
-  into labeled links and sections on each page, with matching Schema.org
-  properties where a real one exists. Reads the site first, decides whether
-  the skill applies, extracts and normalizes relationships from foreign
-  keys, join tables, frontmatter, and glossary entries, sizes how many pages
-  gain meaningful labeled links, renders them on the server from data so new
-  relations appear automatically, and checks the shared intent registry so
-  each concept links to the one page that owns it. Use whenever the user
-  wants semantic links, concept relationships, knowledge-graph style linking,
-  a linked glossary, or "see also" with meaning. Part of the website-discoverability family. Also triggers on
-  /semantic-linking with an optional site URL and mode.
+  Use whenever the user wants semantic links, concept relationships,
+  knowledge-graph style linking, a linked glossary, or "see also" with meaning.
+  Connect a website's pages by meaning: turn the typed relationships already in
+  its data model, glossary, or taxonomy (is a, part of, has part, alternative
+  to, replaces, compatible with, used for, requires) into labeled links and
+  sections on each page, with matching Schema.org properties where a real one
+  exists. Reads the site first, decides whether the skill applies, extracts and
+  normalizes relationships from foreign keys, join tables, frontmatter, and
+  glossary entries, sizes how many pages gain meaningful labeled links, renders
+  them on the server from data so new relations appear automatically, and checks
+  the shared intent registry so each concept links to the one page that owns it.
+  Part of the website-discoverability family. Also triggers on /semantic-linking
+  with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [relation or entity type]"
 ---
 

@@ -1,17 +1,17 @@
 ---
 name: panel-ui-design
 description: >-
-  Convenes a panel of three design experts (a senior product designer, a
-  design-systems lead, and a brand designer) to answer one question: does this
-  UI look polished and consistent enough to trust, and what should be fixed
-  first? Each expert reviews independently, then the panel records
-  disagreements and gives one joint verdict with fixes ranked by impact, each
-  tied to a file:line or URL. Read-only and advisory. Use whenever the user
-  wants several expert opinions or a second opinion, or asks for a UI review,
-  a design critique, to polish their UI, or asks "does this look good" or "is
-  this design ready to ship". Also triggers on /panel-ui-design with an
-  optional target (path, URL, or PR). For a single-expert deep pass on the
-  visual layer, use expert-ui instead.
+  Use whenever the user asks for a UI review, a design critique, to polish their
+  UI, or asks "does this look good" or "is this design ready to ship", or wants
+  several expert opinions or a second opinion. Convenes a panel of three design
+  experts (a senior product designer, a design-systems lead, and a brand
+  designer) to answer one question: does this UI look polished and consistent
+  enough to trust, and what should be fixed first? Each expert reviews
+  independently, then the panel records disagreements and gives one joint
+  verdict with fixes ranked by impact, each tied to a file:line or URL.
+  Read-only and advisory. Also triggers on /panel-ui-design with an optional
+  target (path, URL, or PR). For a single-expert deep pass on the visual layer,
+  use expert-ui instead.
 argument-hint: "[target: path | url | pr] [focus: hierarchy|system|brand|all]"
 ---
 

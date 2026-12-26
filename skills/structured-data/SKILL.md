@@ -1,20 +1,19 @@
 ---
 name: structured-data
 description: >-
-  Implements Schema.org JSON-LD across a website, one builder per page type
-  fed by the same data that renders the page: Organization and WebSite once,
-  then the most specific type each template supports (Article, Product,
-  SoftwareApplication, Event, Recipe, LocalBusiness, Course, Dataset,
+  Use whenever the user wants schema markup, JSON-LD, rich results, structured
+  data fixes, or asks why rich results disappeared or Search Console shows
+  structured data errors. Implements Schema.org JSON-LD across a website, one
+  builder per page type fed by the same data that renders the page: Organization
+  and WebSite once, then the most specific type each template supports (Article,
+  Product, SoftwareApplication, Event, Recipe, LocalBusiness, Course, Dataset,
   DefinedTerm, ProfilePage, VideoObject, BreadcrumbList, and others), with
-  stable @id links between entities and only properties that are visible on
-  the page. Reads the site and its data first, decides whether the skill
-  applies, maps templates to types and rich result eligibility, removes
-  invalid, duplicated, or misleading markup, implements with the stack's
-  native head APIs, and validates every block. Use whenever the user wants
-  schema markup, JSON-LD, rich results, structured data fixes, or asks why
-  rich results disappeared or Search Console shows structured data errors.
-  Part of the website-discoverability family. Also triggers on
-  /structured-data with an optional site URL and mode.
+  stable @id links between entities and only properties that are visible on the
+  page. Reads the site and its data first, decides whether the skill applies,
+  maps templates to types and rich result eligibility, removes invalid,
+  duplicated, or misleading markup, implements with the stack's native head
+  APIs, and validates every block. Part of the website-discoverability family.
+  Also triggers on /structured-data with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [page type or schema type]"
 ---
 

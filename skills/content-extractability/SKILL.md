@@ -1,18 +1,18 @@
 ---
 name: content-extractability
 description: >-
-  Audits and restructures a website's pages so each section still makes sense
-  when a search engine or AI assistant lifts it out alone: one topic per
+  Use whenever the user wants content extractability, chunking, passage-level
+  optimization, self-contained sections, RAG-friendly pages, or content AI can
+  quote. Audits and restructures a website's pages so each section still makes
+  sense when a search engine or AI assistant lifts it out alone: one topic per
   heading, the subject named instead of "it" or "as mentioned above",
   descriptive headings, lists and tables in real HTML, and stable anchor IDs.
   Includes a read-only script that splits a page at its headings and flags
-  sections that would not stand alone. Reads the site first, decides whether
-  the skill applies, sizes the fixes per template, fixes templates so new
-  pages are chunked well, keeps meaning intact, and checks the shared intent
-  registry. Use whenever the user wants content extractability, chunking,
-  passage-level optimization, self-contained sections, RAG-friendly pages, or
-  content AI can quote. Part of the website-discoverability family. Also
-  triggers on /content-extractability with an optional site URL and mode.
+  sections that would not stand alone. Reads the site first, decides whether the
+  skill applies, sizes the fixes per template, fixes templates so new pages are
+  chunked well, keeps meaning intact, and checks the shared intent registry.
+  Part of the website-discoverability family. Also triggers on
+  /content-extractability with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [section or page type]"
 ---
 

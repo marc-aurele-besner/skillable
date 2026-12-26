@@ -1,11 +1,11 @@
 ---
 name: upgrade-node-across-org
 description: >-
-  List every GitHub repo the authenticated user owns or controls, including
-  every repo in organizations they own, find repos that pin Node.js, and for
-  each eligible repo run upgrade-node-version on an isolated branch. Use
-  whenever the user wants to bump Node across an org, upgrade Node in every
-  repo they own, or roll out a new Node LTS fleet-wide. Also triggers on
+  Use whenever the user wants to bump Node across an org, upgrade Node in every
+  repo they own, or roll out a new Node LTS fleet-wide. List every GitHub repo
+  the authenticated user owns or controls, including every repo in organizations
+  they own, find repos that pin Node.js, and for each eligible repo run
+  upgrade-node-version on an isolated branch. Also triggers on
   /upgrade-node-across-org with an optional target version and
   parallel|sequential.
 argument-hint: "[target-node-version] [parallel|sequential]"

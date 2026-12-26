@@ -1,6 +1,6 @@
 ---
 name: fix-issue
-description: Pick an open GitHub issue from the current repo, implement it on a new branch, and open a PR. Use whenever the user asks to grab, pick, work on, or fix an issue and ship it as a PR, even if they paste an issues URL. Also triggers on "/fix-issue" with an optional issue number.
+description: Use whenever the user asks to grab, pick, work on, or fix an issue and ship it as a PR, even if they paste an issues URL. Pick an open GitHub issue from the current repo, implement it on a new branch, and open a PR. Also triggers on "/fix-issue" with an optional issue number.
 ---
 
 # Fix Issue

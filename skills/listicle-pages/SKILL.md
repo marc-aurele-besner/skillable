@@ -1,18 +1,18 @@
 ---
 name: listicle-pages
 description: >-
-  Build curated, ranked list pages for discovery searches such as "longest
-  lasting coin cell batteries", "best batteries for cold weather", or "most
-  compared smartwatch batteries", where every ranking follows a stated,
-  data-based criterion shown on the page, with ItemList JSON-LD. Reads the site
-  and its data first, decides whether the site has anything real to rank by,
-  sizes how many lists have enough qualifying items, reuses entity and table
-  templates, generates lists from data with the method written out, enforces a
-  quality gate against padded or arbitrary "top 10" lists, and checks the
-  shared intent registry so lists never cannibalize attribute or use-case
-  pages. Use whenever the user wants listicles, "best X" or "top N" pages,
-  rankings, roundups, or curated lists. Part of the website-discoverability
-  family. Also triggers on /listicle-pages with an optional site URL and mode.
+  Use whenever the user wants listicles, "best X" or "top N" pages, rankings,
+  roundups, or curated lists. Build curated, ranked list pages for discovery
+  searches such as "longest lasting coin cell batteries", "best batteries for
+  cold weather", or "most compared smartwatch batteries", where every ranking
+  follows a stated, data-based criterion shown on the page, with ItemList
+  JSON-LD. Reads the site and its data first, decides whether the site has
+  anything real to rank by, sizes how many lists have enough qualifying items,
+  reuses entity and table templates, generates lists from data with the method
+  written out, enforces a quality gate against padded or arbitrary "top 10"
+  lists, and checks the shared intent registry so lists never cannibalize
+  attribute or use-case pages. Part of the website-discoverability family. Also
+  triggers on /listicle-pages with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [entity type or list theme]"
 ---
 

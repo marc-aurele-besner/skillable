@@ -1,19 +1,19 @@
 ---
 name: crawl-depth-optimization
 description: >-
-  Measure how many clicks each indexable page sits from the home page, find
-  the structures that bury valuable pages (long next-only pagination,
-  infinite scroll, deep category chains, client-side filters, date archives),
-  and flatten them with crawlable index pages, numbered pagination, hub and
-  A to Z pages, and links from shallow pages, generated from data so new
-  pages stay shallow. Builds the internal link graph with a bundled stdlib
-  helper that runs a breadth-first search from the home page, decides whether
-  the skill applies, sizes the affected URLs by value, reuses existing list
-  templates, and records decisions in the shared ledger. Use whenever the
-  user mentions click depth, crawl depth, pages buried deep in pagination,
-  flat architecture, slow discovery or indexing of new pages, or too many
-  clicks to reach content. Part of the website-discoverability family. Also
-  triggers on /crawl-depth-optimization with an optional site URL and mode.
+  Use whenever the user mentions click depth, crawl depth, pages buried deep in
+  pagination, flat architecture, slow discovery or indexing of new pages, or too
+  many clicks to reach content. Measure how many clicks each indexable page sits
+  from the home page, find the structures that bury valuable pages (long
+  next-only pagination, infinite scroll, deep category chains, client-side
+  filters, date archives), and flatten them with crawlable index pages, numbered
+  pagination, hub and A to Z pages, and links from shallow pages, generated from
+  data so new pages stay shallow. Builds the internal link graph with a bundled
+  stdlib helper that runs a breadth-first search from the home page, decides
+  whether the skill applies, sizes the affected URLs by value, reuses existing
+  list templates, and records decisions in the shared ledger. Part of the
+  website-discoverability family. Also triggers on /crawl-depth-optimization
+  with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [section]"
 ---
 

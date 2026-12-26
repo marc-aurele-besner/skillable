@@ -1,17 +1,17 @@
 ---
 name: combination-pages
 description: >-
-  Build indexable pages only for the intersections of two attributes or
-  categories that people actually search for, such as /batteries/3-volt/coin-cell
-  or /recipes/vegan/gluten-free, and keep every other faceted filter URL out of
-  the index. Reads the site and its data first, enumerates facet pairs, requires
-  a minimum number of matching entities, caps depth at two facets, fixes one
-  canonical facet order so a single URL owns each set, drops combinations whose
-  set equals a parent page, reuses the attribute and category templates, and
-  noindexes or unlinks failing filter URLs to stop index bloat. Use whenever the
-  user wants faceted or filter pages indexed, programmatic pages for attribute
-  combinations, "X for Y" intersections, or to fix crawl waste from filter
-  URLs. Part of the website-discoverability family. Also triggers on
+  Use whenever the user wants faceted or filter pages indexed, programmatic
+  pages for attribute combinations, "X for Y" intersections, or to fix crawl
+  waste from filter URLs. Build indexable pages only for the intersections of
+  two attributes or categories that people actually search for, such as
+  /batteries/3-volt/coin-cell or /recipes/vegan/gluten-free, and keep every
+  other faceted filter URL out of the index. Reads the site and its data first,
+  enumerates facet pairs, requires a minimum number of matching entities, caps
+  depth at two facets, fixes one canonical facet order so a single URL owns each
+  set, drops combinations whose set equals a parent page, reuses the attribute
+  and category templates, and noindexes or unlinks failing filter URLs to stop
+  index bloat. Part of the website-discoverability family. Also triggers on
   /combination-pages with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [entity type or facet pair]"
 ---

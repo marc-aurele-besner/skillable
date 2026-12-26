@@ -1,18 +1,18 @@
 ---
 name: content-decay
 description: >-
-  Find website content that is outdated or losing search traffic and refresh
-  it: stale facts, prices, versions, and years corrected from the site's own
-  data, missing sections the queries ask for added, honest modified dates, and
-  each decline diagnosed (ranking loss, CTR loss, demand loss, cannibalization,
-  or a technical cause) before anything is rewritten. Reads the site first,
-  works from a Search Console or analytics export the owner provides and
-  falls back to the content and git history when no traffic data exists,
+  Use whenever the user mentions content decay, declining traffic, pages losing
+  rankings, outdated articles, content refresh, updating old posts, or stale
+  content. Find website content that is outdated or losing search traffic and
+  refresh it: stale facts, prices, versions, and years corrected from the site's
+  own data, missing sections the queries ask for added, honest modified dates,
+  and each decline diagnosed (ranking loss, CTR loss, demand loss,
+  cannibalization, or a technical cause) before anything is rewritten. Reads the
+  site first, works from a Search Console or analytics export the owner provides
+  and falls back to the content and git history when no traffic data exists,
   sizes the pages worth refreshing, and asks before retiring or redirecting
-  anything. Use whenever the user mentions content decay, declining traffic,
-  pages losing rankings, outdated articles, content refresh, updating old
-  posts, or stale content. Part of the website-discoverability family. Also
-  triggers on /content-decay with an optional site URL and mode.
+  anything. Part of the website-discoverability family. Also triggers on
+  /content-decay with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [search-console-export.csv]"
 ---
 

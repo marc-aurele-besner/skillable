@@ -1,17 +1,17 @@
 ---
 name: persona-accessibility-user
 description: >-
-  Reviews a website, web app, or dApp through the eyes of a user who relies on
-  assistive technology (a screen reader, keyboard-only navigation, 200% zoom,
-  reduced motion): actually tries to get the main tasks done with those tools,
-  thinks aloud, and reports in their own voice what they heard, where focus
-  went, where they got stuck, and whether they would come back. Each blocker is
-  tied to the page and step where it happened, ranked by impact, and names the
-  WCAG criterion when that helps the team. Read-only. Use whenever the user
-  asks how a screen reader or keyboard-only user would experience their site,
-  wants an assistive-technology user test, a lived accessibility walk-through,
-  or a gut check on whether disabled users can finish sign-up, checkout, or
-  another key flow. Also triggers on /persona-accessibility-user with an
+  Use whenever the user asks how a screen reader or keyboard-only user would
+  experience their site, wants an assistive-technology user test, a lived
+  accessibility walk-through, or a gut check on whether disabled users can
+  finish sign-up, checkout, or another key flow. Reviews a website, web app, or
+  dApp through the eyes of a user who relies on assistive technology (a screen
+  reader, keyboard-only navigation, 200% zoom, reduced motion): actually tries
+  to get the main tasks done with those tools, thinks aloud, and reports in
+  their own voice what they heard, where focus went, where they got stuck, and
+  whether they would come back. Each blocker is tied to the page and step where
+  it happened, ranked by impact, and names the WCAG criterion when that helps
+  the team. Read-only. Also triggers on /persona-accessibility-user with an
   optional URL or path.
 argument-hint: "[url | path | route] [task: what the persona is trying to do]"
 ---

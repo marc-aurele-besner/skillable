@@ -1,17 +1,17 @@
 ---
 name: converter-generation
 description: >-
-  Find the unit, format, and standard conversions a website's own data and
-  domain call for (mm to inches for sizes, mAh to Wh for batteries, AWG to
-  mm², brand cross-references) and build a server-rendered converter with exact
-  cited constants, assumptions, worked examples, shareable URL state, and unit
-  tests, plus static pages only for popular conversion pairs that pass a
-  quality gate. Reads the site and its data first, decides whether the skill
-  applies, sizes the pairs worth a page instead of generating every
-  combination, reuses existing units and components, canonicalizes result URLs,
-  and registers each intent in the shared ledger. Use whenever the user wants a
-  unit converter, conversion pages, size or standard conversion charts, or
-  /convert routes. Part of the website-discoverability family. Also triggers on
+  Use whenever the user wants a unit converter, conversion pages, size or
+  standard conversion charts, or /convert routes. Find the unit, format, and
+  standard conversions a website's own data and domain call for (mm to inches
+  for sizes, mAh to Wh for batteries, AWG to mm², brand cross-references) and
+  build a server-rendered converter with exact cited constants, assumptions,
+  worked examples, shareable URL state, and unit tests, plus static pages only
+  for popular conversion pairs that pass a quality gate. Reads the site and its
+  data first, decides whether the skill applies, sizes the pairs worth a page
+  instead of generating every combination, reuses existing units and components,
+  canonicalizes result URLs, and registers each intent in the shared ledger.
+  Part of the website-discoverability family. Also triggers on
   /converter-generation with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [dimension or unit pair]"
 ---

@@ -1,6 +1,6 @@
 ---
 name: dedupe-and-prune-deps
-description: Find duplicate, unused, and phantom dependencies, remove them safely, regenerate the lockfile, and verify CI. Use whenever the user asks to dedupe, prune unused packages, clean up package.json, remove phantom or undeclared imports, or slim the dependency tree. Also triggers on /dedupe-and-prune-deps.
+description: Use whenever the user asks to dedupe, prune unused packages, clean up package.json, remove phantom or undeclared imports, or slim the dependency tree. Find duplicate, unused, and phantom dependencies, remove them safely, regenerate the lockfile, and verify CI. Also triggers on /dedupe-and-prune-deps.
 disable-model-invocation: false
 ---
 

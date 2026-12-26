@@ -1,7 +1,9 @@
 ---
 name: original-research
 description: >-
-  Find proprietary data in a website's own database (aggregates, trends,
+  Use whenever the user wants original research, a data report, a state-of
+  report, benchmarks, linkable assets, or insights published from their own
+  data. Find proprietary data in a website's own database (aggregates, trends,
   rankings, distributions, benchmarks) that nobody else can publish, and turn it
   into original research pages with methodology, charts with text equivalents,
   downloadable CSV or JSON, Dataset JSON-LD, and stable dated URLs. Applies
@@ -9,9 +11,7 @@ description: >-
   data) and never invents a finding. Reads the site and its data first, decides
   whether the skill applies, sizes which findings survive the thresholds, reuses
   existing queries and charts, regenerates from data on a schedule, and
-  registers each page's intent in the shared ledger. Use whenever the user wants
-  original research, a data report, a state-of report, benchmarks, linkable
-  assets, or insights published from their own data. Part of the
+  registers each page's intent in the shared ledger. Part of the
   website-discoverability family. Also triggers on /original-research with an
   optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [dataset or table]"

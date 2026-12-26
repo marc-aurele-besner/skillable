@@ -1,20 +1,20 @@
 ---
 name: expert-tokenomics
 description: >-
-  Review a token or protocol design for economic soundness the way an
-  experienced tokenomics auditor would: reconcile what the whitepaper, docs,
-  and dashboards claim against what the contracts and on-chain state actually
-  implement, model circulating supply from the real vesting and emission
-  schedule, then check incentive alignment, value accrual, liquidity and
-  treasury policy, governance capture, and economic attack vectors (sybil
-  farming, mercenary liquidity, death spirals, oracle-driven liquidation
-  cascades). Produces a read-only report ranked by severity, each finding tied
-  to a file:line, contract address, or doc URL with a concrete fix, and says
-  plainly when the design is sound. Use whenever the user asks to review,
-  audit, sanity-check, or critique tokenomics, a token model, emissions,
-  vesting, an airdrop or points program, a ve/staking design, protocol fees,
-  or a whitepaper's economics. Not financial or legal advice. Also triggers on
-  /expert-tokenomics with an optional path, URL, or contract address.
+  Use whenever the user asks to review, audit, sanity-check, or critique
+  tokenomics, a token model, emissions, vesting, an airdrop or points program, a
+  ve/staking design, protocol fees, or a whitepaper's economics. Review a token
+  or protocol design for economic soundness the way an experienced tokenomics
+  auditor would: reconcile what the whitepaper, docs, and dashboards claim
+  against what the contracts and on-chain state actually implement, model
+  circulating supply from the real vesting and emission schedule, then check
+  incentive alignment, value accrual, liquidity and treasury policy, governance
+  capture, and economic attack vectors (sybil farming, mercenary liquidity,
+  death spirals, oracle-driven liquidation cascades). Produces a read-only
+  report ranked by severity, each finding tied to a file:line, contract address,
+  or doc URL with a concrete fix, and says plainly when the design is sound. Not
+  financial or legal advice. Also triggers on /expert-tokenomics with an
+  optional path, URL, or contract address.
 argument-hint: "[path|url|chain:address] [--focus supply|incentives|governance|attacks|all]"
 ---
 

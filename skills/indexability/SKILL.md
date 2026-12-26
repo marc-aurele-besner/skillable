@@ -1,20 +1,20 @@
 ---
 name: indexability
 description: >-
-  Finds every reason a website's valuable pages cannot be indexed and fixes
-  the ones in the repo: stray noindex in meta tags or X-Robots-Tag headers,
-  staging rules leaking into production, pages blocked by robots.txt that
-  need their noindex seen, soft 404s, wrong status codes, canonicals pointing
-  away, login or consent walls, and empty client-rendered shells. Also keeps
-  pages that should stay out of the index (search results, private areas,
-  thin generated pages) reliably out. Reads the site first, decides whether
-  the skill applies, sizes affected URLs per cause, fixes them with the
-  stack's own metadata and response APIs, asks before indexing private or
-  staging areas, and syncs status in the shared intent registry. Use whenever
-  the user asks why pages are not indexed, sees "Excluded by noindex" or
-  "Crawled, currently not indexed", or wants to audit noindex and status
-  codes. Part of the website-discoverability family. Also triggers on
-  /indexability with an optional site URL and mode.
+  Use whenever the user asks why pages are not indexed, sees "Excluded by
+  noindex" or "Crawled, currently not indexed", or wants to audit noindex and
+  status codes. Finds every reason a website's valuable pages cannot be indexed
+  and fixes the ones in the repo: stray noindex in meta tags or X-Robots-Tag
+  headers, staging rules leaking into production, pages blocked by robots.txt
+  that need their noindex seen, soft 404s, wrong status codes, canonicals
+  pointing away, login or consent walls, and empty client-rendered shells. Also
+  keeps pages that should stay out of the index (search results, private areas,
+  thin generated pages) reliably out. Reads the site first, decides whether the
+  skill applies, sizes affected URLs per cause, fixes them with the stack's own
+  metadata and response APIs, asks before indexing private or staging areas, and
+  syncs status in the shared intent registry. Part of the
+  website-discoverability family. Also triggers on /indexability with an
+  optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [url pattern]"
 ---
 

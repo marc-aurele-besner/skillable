@@ -1,18 +1,17 @@
 ---
 name: expert-smart-contract-security
 description: >-
-  Audits Solidity and EVM smart contracts the way a professional auditor does:
-  fixes scope and commit, builds a threat model of actors, assets, and trust
-  assumptions, runs installed analyzers and fuzzers (Slither, Aderyn, forge,
-  Echidna, Medusa), then reviews by hand for reentrancy, access control,
-  precision, oracle manipulation, flash loans, MEV, signature replay,
-  upgradeability, and token quirks. Every finding carries a Critical to
-  Informational severity, file:line, exploit scenario, and fix, optionally
-  proven with a Foundry PoC. Use whenever the user asks to audit,
-  security-review, or find bugs in a smart contract, DeFi protocol, vault,
-  bridge, or Solidity PR, or asks whether contracts are safe to deploy. Also
-  triggers on /expert-smart-contract-security with an optional path, commit,
-  or PR.
+  Use whenever the user asks to audit, security-review, or find bugs in a smart
+  contract, DeFi protocol, vault, bridge, or Solidity PR, or asks whether
+  contracts are safe to deploy. Audits Solidity and EVM smart contracts the way
+  a professional auditor does: fixes scope and commit, builds a threat model of
+  actors, assets, and trust assumptions, runs installed analyzers and fuzzers
+  (Slither, Aderyn, forge, Echidna, Medusa), then reviews by hand for
+  reentrancy, access control, precision, oracle manipulation, flash loans, MEV,
+  signature replay, upgradeability, and token quirks. Every finding carries a
+  Critical to Informational severity, file:line, exploit scenario, and fix,
+  optionally proven with a Foundry PoC. Also triggers on
+  /expert-smart-contract-security with an optional path, commit, or PR.
 argument-hint: "[path-or-pr] [--commit <sha>] [--focus <area>] [--poc] [--comment]"
 ---
 

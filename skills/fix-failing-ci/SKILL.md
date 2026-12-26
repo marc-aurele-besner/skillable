@@ -1,6 +1,6 @@
 ---
 name: fix-failing-ci
-description: Take a red GitHub Actions run URL (or a PR URL whose checks are failing), pull the failed job logs, diagnose the failure, fix it on the branch that was built, push, and watch until CI is green. Use whenever the user pastes an Actions run URL (github.com/<owner>/<repo>/actions/runs/<id>), a failed check link, or asks to fix failing CI, a red build, or a broken workflow. Also triggers on /fix-failing-ci with a run or PR URL.
+description: Use whenever the user pastes an Actions run URL (github.com/<owner>/<repo>/actions/runs/<id>), a failed check link, or asks to fix failing CI, a red build, or a broken workflow. Take a red GitHub Actions run URL (or a PR URL whose checks are failing), pull the failed job logs, diagnose the failure, fix it on the branch that was built, push, and watch until CI is green. Also triggers on /fix-failing-ci with a run or PR URL.
 argument-hint: "<github-actions-run-url-or-pr-url>"
 disable-model-invocation: false
 ---

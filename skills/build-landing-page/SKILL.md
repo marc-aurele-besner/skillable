@@ -1,10 +1,10 @@
 ---
 name: build-landing-page
 description: >-
+  Use whenever the user asks to build a landing page, marketing page, waitlist
+  page, or launch page, or wants to go from idea to a deployed URL in one shot.
   Scaffold, design, wire analytics, and deploy a production-grade landing page
-  from a product idea, then return the live URL. Use whenever the user asks to
-  build a landing page, marketing page, waitlist page, or launch page, or wants
-  to go from idea to a deployed URL in one shot. Also triggers on
+  from a product idea, then return the live URL. Also triggers on
   /build-landing-page with the idea or product name.
 argument-hint: "<product-idea>"
 disable-model-invocation: false

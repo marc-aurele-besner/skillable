@@ -1,19 +1,19 @@
 ---
 name: expert-frontend-performance
 description: >-
-  Reviews frontend code for performance at the source level, the way a senior
-  performance engineer would, and explains why the app is slow and exactly
-  what to change. Covers bundle size and code splitting, heavy, duplicate, or
-  unused dependencies, render and re-render cost, hydration and SSR/streaming
-  strategy, data-fetching waterfalls, caching headers and compression, fonts,
-  images, third-party scripts, and memory leaks. Detects React/Next.js,
-  Remix, Vue/Nuxt, Svelte/SvelteKit, Astro, Angular, Vite, and webpack, backs
-  findings with build output, bundle analyzers, and Lighthouse/DevTools traces
-  when the app runs, and ranks verified findings by severity with file:line
-  references. Read-only by default. Use whenever the user asks why a page or
-  app is slow, to review frontend performance, shrink the bundle, find
-  re-renders, hydration or waterfall problems, or audit a PR for performance
-  regressions. Also triggers on /expert-frontend-performance with an optional
+  Use whenever the user asks why a page or app is slow, to review frontend
+  performance, shrink the bundle, find re-renders, hydration or waterfall
+  problems, or audit a PR for performance regressions. Reviews frontend code for
+  performance at the source level, the way a senior performance engineer would,
+  and explains why the app is slow and exactly what to change. Covers bundle
+  size and code splitting, heavy, duplicate, or unused dependencies, render and
+  re-render cost, hydration and SSR/streaming strategy, data-fetching
+  waterfalls, caching headers and compression, fonts, images, third-party
+  scripts, and memory leaks. Detects React/Next.js, Remix, Vue/Nuxt,
+  Svelte/SvelteKit, Astro, Angular, Vite, and webpack, backs findings with build
+  output, bundle analyzers, and Lighthouse/DevTools traces when the app runs,
+  and ranks verified findings by severity with file:line references. Read-only
+  by default. Also triggers on /expert-frontend-performance with an optional
   path, PR, URL, or focus.
 argument-hint: "[path | pr-number-or-url | site-url] [focus: bundle|render|hydration|data|network|assets|third-party|memory|all] [--post]"
 ---

@@ -1,19 +1,18 @@
 ---
 name: persona-power-user
 description: >-
-  Reviews a website, web app, or dApp through the eyes of a tech-savvy power
-  user who lives in keyboard shortcuts, keeps ten tabs open, and has no
-  patience for slow or hand-holding UIs: actually uses it at speed, thinks
-  aloud, and reports in their own voice what felt fast, what wasted their
-  time, where they hit a wall, and what would make them switch to a
-  competitor. Covers responsiveness, information density, shortcuts and
-  command palettes, bulk actions, settings, deep links and URL state, undo,
-  edge-case input, and missing export or API. Read-only. Use whenever the
-  user asks how a power user would see their app, wants a power-user,
-  pro-user, or keyboard-first review, asks "is this fast enough for heavy
-  users" or "would a power user switch away", or wants a gut check on
-  efficiency and control. Also triggers on /persona-power-user with an
-  optional URL or path.
+  Use whenever the user asks how a power user would see their app, wants a
+  power-user, pro-user, or keyboard-first review, asks "is this fast enough for
+  heavy users" or "would a power user switch away", or wants a gut check on
+  efficiency and control. Reviews a website, web app, or dApp through the eyes
+  of a tech-savvy power user who lives in keyboard shortcuts, keeps ten tabs
+  open, and has no patience for slow or hand-holding UIs: actually uses it at
+  speed, thinks aloud, and reports in their own voice what felt fast, what
+  wasted their time, where they hit a wall, and what would make them switch to a
+  competitor. Covers responsiveness, information density, shortcuts and command
+  palettes, bulk actions, settings, deep links and URL state, undo, edge-case
+  input, and missing export or API. Read-only. Also triggers on
+  /persona-power-user with an optional URL or path.
 argument-hint: "[url | path | route] [task: what the persona is trying to do]"
 ---
 

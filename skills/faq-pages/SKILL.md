@@ -1,18 +1,18 @@
 ---
 name: faq-pages
 description: >-
-  Turns the questions real people ask about a website's subject into
-  dedicated, indexable question pages at stable URLs such as
-  /questions/how-long-does-a-cr2032-last, each with a direct answer first,
-  grounded detail from the site's data, and links to the entities it covers.
-  Mines support tickets, help center and FAQ content, internal search logs,
-  exported Search Console queries, and product data, clusters paraphrases into
-  one canonical question, and builds a standalone page only when the answer
+  Use whenever the user wants FAQ pages, question pages, a questions hub, or to
+  turn support questions into search content. Turns the questions real people
+  ask about a website's subject into dedicated, indexable question pages at
+  stable URLs such as /questions/how-long-does-a-cr2032-last, each with a direct
+  answer first, grounded detail from the site's data, and links to the entities
+  it covers. Mines support tickets, help center and FAQ content, internal search
+  logs, exported Search Console queries, and product data, clusters paraphrases
+  into one canonical question, and builds a standalone page only when the answer
   has depth. Enforces a quality gate, registers each question in the shared
-  intent ledger, and is accurate about FAQPage rich results. Use whenever the
-  user wants FAQ pages, question pages, a questions hub, or to turn support
-  questions into search content. Part of the website-discoverability family.
-  Also triggers on /faq-pages with an optional site URL and mode.
+  intent ledger, and is accurate about FAQPage rich results. Part of the
+  website-discoverability family. Also triggers on /faq-pages with an optional
+  site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [topic or entity type]"
 ---
 

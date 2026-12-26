@@ -1,16 +1,16 @@
 ---
 name: optimize-images
 description: >-
-  Audit and shrink the images a site ships, responsive sources, modern
-  formats (AVIF/WebP), explicit dimensions to kill layout shift, correct
-  loading priority for the LCP image, SVG for icons and logos, and a byte
-  budget enforced in CI. Detects the stack (Next.js Image, Astro Image,
-  Nuxt Image, SvelteKit, Vite plugins, plain HTML) and reuses the project's
-  own image component or build-time optimizer instead of hand-rolled markup.
-  Use whenever the user wants to optimize images, cut image weight or page
-  size, fix image CLS or layout shift, convert PNG or JPEG to WebP or AVIF,
-  add srcset and sizes, speed up image loading, or enforce an image budget.
-  Also triggers on /optimize-images with an optional path and focus.
+  Use whenever the user wants to optimize images, cut image weight or page size,
+  fix image CLS or layout shift, convert PNG or JPEG to WebP or AVIF, add srcset
+  and sizes, speed up image loading, or enforce an image budget. Audit and
+  shrink the images a site ships, responsive sources, modern formats
+  (AVIF/WebP), explicit dimensions to kill layout shift, correct loading
+  priority for the LCP image, SVG for icons and logos, and a byte budget
+  enforced in CI. Detects the stack (Next.js Image, Astro Image, Nuxt Image,
+  SvelteKit, Vite plugins, plain HTML) and reuses the project's own image
+  component or build-time optimizer instead of hand-rolled markup. Also triggers
+  on /optimize-images with an optional path and focus.
 argument-hint: "[path] [focus: formats|responsive|dimensions|budget|all]"
 ---
 

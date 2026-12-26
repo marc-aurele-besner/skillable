@@ -1,6 +1,8 @@
 ---
 name: discoverability-regression
 description: >-
+  Use whenever the user wants SEO regression tests, CI discoverability checks,
+  to stop accidental noindex or robots.txt deploys, or a pre-deploy SEO gate.
   Add CI checks that fail a pull request when a change would damage how a
   website is found: noindex on production routes, new robots.txt Disallow rules,
   a sitemap URL drop, changed canonicals, lost titles or descriptions, JSON-LD
@@ -9,11 +11,9 @@ description: >-
   that compares a build folder or running server against a committed baseline
   (.discoverability/baseline.json) and a GitHub Actions workflow. Reads the site
   first, decides whether the skill applies, sizes what to protect, reuses the
-  existing build and CI, and records findings in the shared ledger. Use whenever
-  the user wants SEO regression tests, CI discoverability checks, to stop
-  accidental noindex or robots.txt deploys, or a pre-deploy SEO gate. Part of
-  the website-discoverability family. Also triggers on
-  /discoverability-regression with an optional site URL and mode.
+  existing build and CI, and records findings in the shared ledger. Part of the
+  website-discoverability family. Also triggers on /discoverability-regression
+  with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [build dir or server command]"
 ---
 

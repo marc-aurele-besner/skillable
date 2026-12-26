@@ -1,19 +1,19 @@
 ---
 name: orphan-page-detection
 description: >-
-  Find indexable pages that no other page links to (orphans), pages reachable
-  only through navigation chrome or the sitemap, and database or CMS records
-  whose pages exist but are never linked, then reconnect each one from the
-  pages where it belongs, or, with the owner's approval, merge, redirect, or
-  noindex it. Builds the site's internal link graph with a bundled stdlib
-  helper, compares it with the sitemap, the route map, and the data, decides
-  whether the skill applies, sizes the affected URLs, fixes the link sources
-  in templates so future pages are never orphaned, and records every decision
-  in the shared intent registry. Use whenever the user mentions orphan pages,
-  pages with no internal links, pages only in the sitemap, unlinked content,
-  dead-end sections, or pages Google discovered but rarely crawls. Part of the
-  website-discoverability family. Also triggers on /orphan-page-detection
-  with an optional site URL and mode.
+  Use whenever the user mentions orphan pages, pages with no internal links,
+  pages only in the sitemap, unlinked content, dead-end sections, or pages
+  Google discovered but rarely crawls. Find indexable pages that no other page
+  links to (orphans), pages reachable only through navigation chrome or the
+  sitemap, and database or CMS records whose pages exist but are never linked,
+  then reconnect each one from the pages where it belongs, or, with the owner's
+  approval, merge, redirect, or noindex it. Builds the site's internal link
+  graph with a bundled stdlib helper, compares it with the sitemap, the route
+  map, and the data, decides whether the skill applies, sizes the affected URLs,
+  fixes the link sources in templates so future pages are never orphaned, and
+  records every decision in the shared intent registry. Part of the
+  website-discoverability family. Also triggers on /orphan-page-detection with
+  an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [section]"
 ---
 

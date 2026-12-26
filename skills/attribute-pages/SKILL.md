@@ -1,17 +1,17 @@
 ---
 name: attribute-pages
 description: >-
-  Build one indexable page per meaningful attribute value that people search
-  by, such as /batteries/3-volt, /bottles/stainless-steel, or /recipes/gluten-free,
+  Use whenever the user wants pages per attribute, per size, per material, per
+  spec value, indexable filters, or "all 3 volt batteries" style landing pages.
+  Build one indexable page per meaningful attribute value that people search by,
+  such as /batteries/3-volt, /bottles/stainless-steel, or /recipes/gluten-free,
   listing the matching entities with computed summaries, a comparison table, and
   CollectionPage JSON-LD. Reads the site and its data first, separates
   attributes people actually search by (voltage, size, material, license) from
   internal fields, sizes how many values have enough entities to deserve a page,
   reuses existing entity pages and filters, enforces a quality gate, and checks
   the shared intent registry so attribute pages never cannibalize categories or
-  entities. Use whenever the user wants pages per attribute, per size, per
-  material, per spec value, indexable filters, or "all 3 volt batteries" style
-  landing pages. Part of the website-discoverability family. Also triggers on
+  entities. Part of the website-discoverability family. Also triggers on
   /attribute-pages with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [entity type or attribute]"
 ---

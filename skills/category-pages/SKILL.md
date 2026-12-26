@@ -1,19 +1,18 @@
 ---
 name: category-pages
 description: >-
-  Turns a website's existing categories, collections, sections, and tags into
-  valuable landing pages at stable URLs such as /batteries/coin-cell: a
-  data-driven introduction, how to choose within the category, subcategories,
-  a crawlable item list with real pagination, and CollectionPage, ItemList,
-  and BreadcrumbList JSON-LD. Finds categories in taxonomy tables, CMS
-  collections, tags, and navigation, fixes thin or duplicate tag archives,
-  client-only listings, and uncontrolled faceted filter URLs, and indexes only
-  categories with enough items and their own content. Enforces a quality gate
-  and registers each category in the shared intent ledger. Use whenever the
-  user wants better category or collection pages, product listing SEO, tag
-  archive cleanup, or faceted navigation fixes. Part of the
-  website-discoverability family. Also triggers on /category-pages with an
-  optional site URL and mode.
+  Use whenever the user wants better category or collection pages, product
+  listing SEO, tag archive cleanup, or faceted navigation fixes. Turns a
+  website's existing categories, collections, sections, and tags into valuable
+  landing pages at stable URLs such as /batteries/coin-cell: a data-driven
+  introduction, how to choose within the category, subcategories, a crawlable
+  item list with real pagination, and CollectionPage, ItemList, and
+  BreadcrumbList JSON-LD. Finds categories in taxonomy tables, CMS collections,
+  tags, and navigation, fixes thin or duplicate tag archives, client-only
+  listings, and uncontrolled faceted filter URLs, and indexes only categories
+  with enough items and their own content. Enforces a quality gate and registers
+  each category in the shared intent ledger. Part of the website-discoverability
+  family. Also triggers on /category-pages with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [taxonomy]"
 ---
 

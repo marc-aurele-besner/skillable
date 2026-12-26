@@ -1,19 +1,19 @@
 ---
 name: expert-ui
 description: >-
-  Act as a senior UI and visual design reviewer for a web app, site, component
-  library, PR, or screenshot: critique visual hierarchy, spacing and alignment
-  rhythm, typography scale, color and contrast (computed, never guessed),
-  consistent use of design tokens and components, responsive breakpoints,
-  light/dark theme parity, iconography, and purposeful motion. Read-only and
-  advisory: every finding is verified against the rendered screen or the
-  source, ranked by severity, tied to an exact file:line or URL and screen,
-  and paired with a concrete fix; when the UI is sound it says so and offers
-  few or no suggestions. Use whenever the user asks for a UI review, visual
-  design critique, design QA, polish pass, "does this look right", spacing or
-  typography audit, contrast check, dark mode check, or a design review of a
-  PR before merge. Also triggers on /expert-ui with an optional URL, path, PR,
-  or focus.
+  Use whenever the user asks for a UI review, visual design critique, design QA,
+  polish pass, "does this look right", spacing or typography audit, contrast
+  check, dark mode check, or a design review of a PR before merge. Act as a
+  senior UI and visual design reviewer for a web app, site, component library,
+  PR, or screenshot: critique visual hierarchy, spacing and alignment rhythm,
+  typography scale, color and contrast (computed, never guessed), consistent use
+  of design tokens and components, responsive breakpoints, light/dark theme
+  parity, iconography, and purposeful motion. Read-only and advisory: every
+  finding is verified against the rendered screen or the source, ranked by
+  severity, tied to an exact file:line or URL and screen, and paired with a
+  concrete fix; when the UI is sound it says so and offers few or no
+  suggestions. Also triggers on /expert-ui with an optional URL, path, PR, or
+  focus.
 argument-hint: "[url | path | pr-number] [focus: hierarchy|spacing|type|color|tokens|responsive|themes|icons|motion|all] [--comment]"
 ---
 

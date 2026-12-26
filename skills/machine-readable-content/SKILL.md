@@ -1,19 +1,18 @@
 ---
 name: machine-readable-content
 description: >-
-  Publishes clean machine-readable versions of a website's content for AI
-  agents and developer tools: a Markdown alternate per content page
-  (/docs/install.md) and JSON for the site's entities
+  Use whenever the user wants Markdown or JSON versions of pages, .md URLs,
+  LLM-friendly docs, or agent-friendly content. Publishes clean machine-readable
+  versions of a website's content for AI agents and developer tools: a Markdown
+  alternate per content page (/docs/install.md) and JSON for the site's entities
   (/batteries/cr2032.json), discovered through rel="alternate" links, with a
   canonical Link header back to the HTML so search engines do not index
-  duplicates, and content negotiation only where the stack supports it
-  cleanly. Reads the site and its data first, decides whether the skill
-  applies, sizes which content types benefit, generates every representation
-  from the same source as the HTML so they never drift, and checks the shared
-  intent registry. Use whenever the user wants Markdown or JSON versions of
-  pages, .md URLs, LLM-friendly docs, or agent-friendly content. Part of the
-  website-discoverability family. Also triggers on /machine-readable-content
-  with an optional site URL and mode.
+  duplicates, and content negotiation only where the stack supports it cleanly.
+  Reads the site and its data first, decides whether the skill applies, sizes
+  which content types benefit, generates every representation from the same
+  source as the HTML so they never drift, and checks the shared intent registry.
+  Part of the website-discoverability family. Also triggers on
+  /machine-readable-content with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [content type]"
 ---
 

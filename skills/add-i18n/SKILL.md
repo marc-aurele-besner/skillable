@@ -1,6 +1,8 @@
 ---
 name: add-i18n
 description: >-
+  Use whenever the user wants to add translations, support a new language or
+  locale, localize a site, set up hreflang, or fix a right-to-left layout.
   Internationalize a site or app in one PR, locale routing (path prefix,
   subdomain, or domain), message catalogs with extraction and a missing-key CI
   check, localized page metadata and `<html lang>`/`dir`, reciprocal hreflang
@@ -8,9 +10,7 @@ description: >-
   properties, locale-aware dates, numbers, currency and plurals, and 301
   redirects from the old URLs. Detects the stack (Next.js App Router, Astro,
   Nuxt, SvelteKit, Remix, React Router, plain HTML, and more) and uses its own
-  native i18n mechanism before adding any dependency. Use whenever the user
-  wants to add translations, support a new language or locale, localize a site,
-  set up hreflang, or fix a right-to-left layout. Also triggers on /add-i18n
+  native i18n mechanism before adding any dependency. Also triggers on /add-i18n
   with an optional locale list and target URLs.
 argument-hint: "[locales] [target-url]"
 ---

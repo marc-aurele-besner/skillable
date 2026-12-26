@@ -1,19 +1,18 @@
 ---
 name: llms-txt
 description: >-
-  Generates and maintains a curated /llms.txt for a website (plus scoped files
-  such as /docs/llms.txt on large sites) following the llmstxt.org proposal: a
-  name, a short summary, key notes, and sections of annotated links to the
-  pages an AI agent most needs, ideally their Markdown versions. Built at
-  build time from the same source as the navigation so it never drifts, and
-  discoverable through rel="describedby". States plainly that llms.txt is an
-  experimental community proposal that Google Search does not use, so it stays
-  a low-cost addition, never a substitute for crawlable HTML. Reads the site
-  first, decides whether the skill applies, and checks the shared intent
-  registry. Use whenever the user wants llms.txt, llms-full.txt, an
-  AI-readable site index, or docs coding assistants can load. Part of the
-  website-discoverability family. Also triggers on /llms-txt with an optional
-  site URL and mode.
+  Use whenever the user wants llms.txt, llms-full.txt, an AI-readable site
+  index, or docs coding assistants can load. Generates and maintains a curated
+  /llms.txt for a website (plus scoped files such as /docs/llms.txt on large
+  sites) following the llmstxt.org proposal: a name, a short summary, key notes,
+  and sections of annotated links to the pages an AI agent most needs, ideally
+  their Markdown versions. Built at build time from the same source as the
+  navigation so it never drifts, and discoverable through rel="describedby".
+  States plainly that llms.txt is an experimental community proposal that Google
+  Search does not use, so it stays a low-cost addition, never a substitute for
+  crawlable HTML. Reads the site first, decides whether the skill applies, and
+  checks the shared intent registry. Part of the website-discoverability family.
+  Also triggers on /llms-txt with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [scope such as /docs]"
 ---
 

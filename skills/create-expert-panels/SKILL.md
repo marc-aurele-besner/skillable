@@ -1,19 +1,19 @@
 ---
 name: create-expert-panels
 description: >-
-  Reads the project it runs in, works out who it is for and which fields
-  matter to it (for example fintech, developer tools, e-commerce, games,
-  healthcare, a Solidity protocol), and then creates a set of diverse expert
-  panels for those fields. Each panel is three named experts with distinct
-  lenses, written to a reusable file that can later be convened to review the
-  project (a score from 0 to 10 and feedback per expert, plus one joint
-  verdict), advise on a decision, or do work on it as engineers or workers.
-  Takes an optional skillsCount (default 3) for how many panels to make. Use
-  whenever the user asks to create, generate, or design expert panels, a jury,
-  advisors, or reviewers for their project, or asks "who should review this
-  project" or "set up experts for this repo". Also triggers on
-  /create-expert-panels with an optional skillsCount=N. To run an existing
-  review panel instead, use the matching panel-* skill.
+  Use whenever the user asks to create, generate, or design expert panels, a
+  jury, advisors, or reviewers for their project, or asks "who should review
+  this project" or "set up experts for this repo". Reads the project it runs in,
+  works out who it is for and which fields matter to it (for example fintech,
+  developer tools, e-commerce, games, healthcare, a Solidity protocol), and then
+  creates a set of diverse expert panels for those fields. Each panel is three
+  named experts with distinct lenses, written to a reusable file that can later
+  be convened to review the project (a score from 0 to 10 and feedback per
+  expert, plus one joint verdict), advise on a decision, or do work on it as
+  engineers or workers. Takes an optional skillsCount (default 3) for how many
+  panels to make. Also triggers on /create-expert-panels with an optional
+  skillsCount=N. To run an existing review panel instead, use the matching
+  panel-* skill.
 argument-hint: "[skillsCount=3] [focus: review|advise|work|all] [field: optional hint]"
 ---
 

@@ -1,19 +1,19 @@
 ---
 name: wireframe-social-profile-design
 description: >-
-  Design a project's or person's social profile kit (avatars, logos, and
-  banners) as several variants built from the project's own colors, fonts,
-  logo, and light/dark themes. Covers LinkedIn (personal and company page),
-  X, Instagram, YouTube, Facebook, GitHub, Discord, Twitch, TikTok, and Product
-  Hunt, plus extras such as a Slack workspace icon, a newsletter header, and a
-  link-in-bio card. Draws each asset at its real pixel size, shows it inside a
-  mock profile with the platform's crop, overlap, and circle masks, and checks
-  the mobile and desktop safe zones. Publishes every variant together in one
-  Design canvas (one artboard per variant) or, without a canvas type, a single
-  fallback page. Use whenever the user wants to design, redesign, or mock up a
-  social banner, cover image, header, profile picture, avatar, or channel art
-  for a user or an organization. Also triggers on /wireframe-social-profile-design
-  with an optional variant count, platforms, and subject (user or org).
+  Use whenever the user wants to design, redesign, or mock up a social banner,
+  cover image, header, profile picture, avatar, or channel art for a user or an
+  organization. Design a project's or person's social profile kit (avatars,
+  logos, and banners) as several variants built from the project's own colors,
+  fonts, logo, and light/dark themes. Covers LinkedIn (personal and company
+  page), X, Instagram, YouTube, Facebook, GitHub, Discord, Twitch, TikTok, and
+  Product Hunt, plus extras such as a Slack workspace icon, a newsletter header,
+  and a link-in-bio card. Draws each asset at its real pixel size, shows it
+  inside a mock profile with the platform's crop, overlap, and circle masks, and
+  checks the mobile and desktop safe zones. Publishes every variant together in
+  one Design canvas (one artboard per variant) or, without a canvas type, a
+  single fallback page. Also triggers on /wireframe-social-profile-design with
+  an optional variant count, platforms, and subject (user or org).
 argument-hint: "[variants=3] [platforms=linkedin,x,instagram,youtube] [user|org]"
 ---
 

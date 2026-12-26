@@ -1,18 +1,17 @@
 ---
 name: persona-designer
 description: >-
+  Use whenever the user asks how a designer would see their site, wants a design
+  critique, a designer's gut check or first impression, asks "does this feel
+  polished", "does this look finished", or "would a designer wince at this".
   Review a website, web app, or dApp through the eyes of a senior product
-  designer giving a design critique: actually use it, think aloud, and report
-  in their own voice what feels crafted and what feels unfinished, visual
+  designer giving a design critique: actually use it, think aloud, and report in
+  their own voice what feels crafted and what feels unfinished, visual
   hierarchy, type, spacing rhythm, color and contrast, component consistency,
   hover/focus/loading/empty/error states, dark mode, icons, motion, alignment,
   and the one-off, generic, or off-brand details a trained eye catches, every
   point tied to the page and step where it happened, ranked by impact.
-  Read-only. Use whenever the user asks how a designer would see their site,
-  wants a design critique, a designer's gut check or first impression, asks
-  "does this feel polished", "does this look finished", or "would a designer
-  wince at this". Also triggers on /persona-designer with an optional URL or
-  path.
+  Read-only. Also triggers on /persona-designer with an optional URL or path.
 argument-hint: "[url | path | route] [task: what the persona is trying to do]"
 ---
 

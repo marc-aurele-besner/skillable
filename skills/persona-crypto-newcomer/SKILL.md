@@ -1,18 +1,18 @@
 ---
 name: persona-crypto-newcomer
 description: >-
-  Reviews a dApp, wallet, exchange, or crypto website through the eyes of a
-  curious newcomer who owns a little crypto on an exchange but has never used
-  a self-custody wallet or a dApp: actually uses it as they would, thinks
-  aloud, and reports in their own voice where they got stuck, where they felt
-  they could lose money, which words they did not understand (gas, bridge,
-  slippage, L2, seed phrase), how custody and recovery were explained, what
-  each signature prompt seemed to ask, and what explanation would have helped,
-  every point tied to the page and step, ranked by impact. Read-only; never
-  signs. Use whenever the user asks how a crypto beginner, first-time wallet
-  user, or normie would see their dApp, wants a newcomer review, onboarding
-  gut check, or first-transaction test, or asks "would a beginner get this".
-  Also triggers on /persona-crypto-newcomer with an optional URL or path.
+  Use whenever the user asks how a crypto beginner, first-time wallet user, or
+  normie would see their dApp, wants a newcomer review, onboarding gut check, or
+  first-transaction test, or asks "would a beginner get this". Reviews a dApp,
+  wallet, exchange, or crypto website through the eyes of a curious newcomer who
+  owns a little crypto on an exchange but has never used a self-custody wallet
+  or a dApp: actually uses it as they would, thinks aloud, and reports in their
+  own voice where they got stuck, where they felt they could lose money, which
+  words they did not understand (gas, bridge, slippage, L2, seed phrase), how
+  custody and recovery were explained, what each signature prompt seemed to ask,
+  and what explanation would have helped, every point tied to the page and step,
+  ranked by impact. Read-only; never signs. Also triggers on
+  /persona-crypto-newcomer with an optional URL or path.
 argument-hint: "[url | path | route] [task: what the newcomer is trying to do]"
 ---
 

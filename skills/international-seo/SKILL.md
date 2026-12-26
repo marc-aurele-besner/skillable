@@ -1,20 +1,19 @@
 ---
 name: international-seo
 description: >-
-  Audit and fix how a multilingual or multi-region website is found in each
-  market: one URL structure per locale, reciprocal hreflang with x-default,
-  per-locale self canonicals and sitemaps, html lang and translated metadata,
-  no IP or browser-language auto-redirects that hide locales from crawlers,
-  and hreflang only for content that is genuinely translated. Reads the site
-  first, decides whether international search applies, sizes the affected
-  URLs per locale, reuses the stack's i18n routing and metadata APIs,
-  generates alternates from one locale map so new pages and locales are
-  covered automatically, and asks before any URL structure change. Use
-  whenever the user mentions hreflang, international SEO, multilingual or
-  multi-region SEO, wrong language in search results, country sites,
-  x-default, or translated pages not ranking. Part of the
-  website-discoverability family. Also triggers on /international-seo with an
-  optional site URL and mode.
+  Use whenever the user mentions hreflang, international SEO, multilingual or
+  multi-region SEO, wrong language in search results, country sites, x-default,
+  or translated pages not ranking. Audit and fix how a multilingual or
+  multi-region website is found in each market: one URL structure per locale,
+  reciprocal hreflang with x-default, per-locale self canonicals and sitemaps,
+  html lang and translated metadata, no IP or browser-language auto-redirects
+  that hide locales from crawlers, and hreflang only for content that is
+  genuinely translated. Reads the site first, decides whether international
+  search applies, sizes the affected URLs per locale, reuses the stack's i18n
+  routing and metadata APIs, generates alternates from one locale map so new
+  pages and locales are covered automatically, and asks before any URL structure
+  change. Part of the website-discoverability family. Also triggers on
+  /international-seo with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [locale]"
 ---
 

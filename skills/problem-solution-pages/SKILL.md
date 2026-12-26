@@ -1,18 +1,18 @@
 ---
 name: problem-solution-pages
 description: >-
-  Builds pages that each take one goal or pain stated in the user's own words,
-  such as "make my key fob battery last longer", and lay out its causes, the
-  real approaches from quick fixes to structural changes, their trade-offs,
-  how to choose, and which of the site's products, guides, or tools help.
-  Finds problems in support tickets, community and sales questions, reviews,
-  search logs, and exported "how to reduce" or "best way to" queries, routes
-  symptoms and errors to troubleshooting instead, and requires at least two
-  grounded approaches per page. Enforces a quality gate and registers each
-  page in the shared intent ledger. Use whenever the user wants
-  problem-solution pages, pain-point content, solution guides, or
-  jobs-to-be-done content. Part of the website-discoverability family. Also
-  triggers on /problem-solution-pages with an optional site URL and mode.
+  Use whenever the user wants problem-solution pages, pain-point content,
+  solution guides, or jobs-to-be-done content. Builds pages that each take one
+  goal or pain stated in the user's own words, such as "make my key fob battery
+  last longer", and lay out its causes, the real approaches from quick fixes to
+  structural changes, their trade-offs, how to choose, and which of the site's
+  products, guides, or tools help. Finds problems in support tickets, community
+  and sales questions, reviews, search logs, and exported "how to reduce" or
+  "best way to" queries, routes symptoms and errors to troubleshooting instead,
+  and requires at least two grounded approaches per page. Enforces a quality
+  gate and registers each page in the shared intent ledger. Part of the
+  website-discoverability family. Also triggers on /problem-solution-pages with
+  an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [problem area]"
 ---
 

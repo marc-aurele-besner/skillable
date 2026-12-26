@@ -1,16 +1,16 @@
 ---
 name: setup-seo
 description: >-
-  Set up a site's search-indexing channels in one PR, an IndexNow key file at
-  the site root, an automated post-deploy ping that tells Bing, Yandex,
-  Seznam, Naver, Yep, Amazonbot and the Internet Archive about changed URLs,
-  plus the Google and Bing channels IndexNow does not cover: sitemap.xml,
-  robots.txt with a Sitemap directive, Search Console and Bing Webmaster
-  verification tags, sitemap submission, and (only where eligible) the Google
-  Indexing API. Use whenever the user wants to set up IndexNow, get pages
-  indexed faster after a deploy, notify search engines of new or changed
-  content, or wire up Google/Bing webmaster submission. Also triggers on
-  /setup-seo with an optional site URL and focus.
+  Use whenever the user wants to set up IndexNow, get pages indexed faster after
+  a deploy, notify search engines of new or changed content, or wire up
+  Google/Bing webmaster submission. Set up a site's search-indexing channels in
+  one PR, an IndexNow key file at the site root, an automated post-deploy ping
+  that tells Bing, Yandex, Seznam, Naver, Yep, Amazonbot and the Internet
+  Archive about changed URLs, plus the Google and Bing channels IndexNow does
+  not cover: sitemap.xml, robots.txt with a Sitemap directive, Search Console
+  and Bing Webmaster verification tags, sitemap submission, and (only where
+  eligible) the Google Indexing API. Also triggers on /setup-seo with an
+  optional site URL and focus.
 argument-hint: "[site-url] [focus: indexnow|google|bing|all]"
 ---
 

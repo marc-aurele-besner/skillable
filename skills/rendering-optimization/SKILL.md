@@ -1,21 +1,20 @@
 ---
 name: rendering-optimization
 description: >-
-  Ensures a website's important content, links, and metadata are in the HTML
-  the server sends, so search engines that render JavaScript late and AI
-  crawlers that do not render it at all can read every indexable page.
-  Compares raw and rendered HTML per template, finds client-only content
-  (data fetched in effects, SPA shells, hash routers, tabs that mount on
-  click, head tags set in the browser), and moves it to static generation,
-  server rendering, or prerendering with the framework's own mechanism,
-  never bot-only versions. Reads the site first, decides whether the
-  skill applies, sizes templates and pages affected, and checks the shared
-  intent registry so every page that owns an intent is readable without
-  JavaScript. Use whenever the user has a React, Vue, or Angular SPA with SEO
-  problems, asks whether Google or ChatGPT can see the content, or wants SSR
-  or prerendering for crawlers. Part of the website-discoverability
-  family. Also triggers on /rendering-optimization with an optional site URL
-  and mode.
+  Use whenever the user has a React, Vue, or Angular SPA with SEO problems, asks
+  whether Google or ChatGPT can see the content, or wants SSR or prerendering
+  for crawlers. Ensures a website's important content, links, and metadata are
+  in the HTML the server sends, so search engines that render JavaScript late
+  and AI crawlers that do not render it at all can read every indexable page.
+  Compares raw and rendered HTML per template, finds client-only content (data
+  fetched in effects, SPA shells, hash routers, tabs that mount on click, head
+  tags set in the browser), and moves it to static generation, server rendering,
+  or prerendering with the framework's own mechanism, never bot-only versions.
+  Reads the site first, decides whether the skill applies, sizes templates and
+  pages affected, and checks the shared intent registry so every page that owns
+  an intent is readable without JavaScript. Part of the website-discoverability
+  family. Also triggers on /rendering-optimization with an optional site URL and
+  mode.
 argument-hint: "[site-url] [mode: audit|implement] [template]"
 ---
 

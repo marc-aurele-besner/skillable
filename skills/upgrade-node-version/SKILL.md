@@ -1,6 +1,6 @@
 ---
 name: upgrade-node-version
-description: Bump the Node.js version across .nvmrc, package.json engines, GitHub Actions workflows, Dockerfiles, and any other version pins, then fix breakage from the upgrade. Use whenever the user asks to upgrade Node, bump Node, move to a new Node LTS, or update the runtime version in CI/Docker. Also triggers on /upgrade-node-version with an optional target version (e.g. 22 or 24).
+description: Use whenever the user asks to upgrade Node, bump Node, move to a new Node LTS, or update the runtime version in CI/Docker. Bump the Node.js version across .nvmrc, package.json engines, GitHub Actions workflows, Dockerfiles, and any other version pins, then fix breakage from the upgrade. Also triggers on /upgrade-node-version with an optional target version (e.g. 22 or 24).
 argument-hint: "[target-node-version]"
 disable-model-invocation: false
 ---

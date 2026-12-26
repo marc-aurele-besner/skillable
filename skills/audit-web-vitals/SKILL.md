@@ -1,14 +1,14 @@
 ---
 name: audit-web-vitals
 description: >-
-  Measure Core Web Vitals (LCP, INP, CLS, TTFB) with field data (Chrome UX
+  Use whenever the user wants to audit web performance, track Core Web Vitals,
+  set up Lighthouse CI or a performance budget, speed up a slow site, or find
+  out why a page feels sluggish, and when a release needs a perf regression
+  gate. Measure Core Web Vitals (LCP, INP, CLS, TTFB) with field data (Chrome UX
   Report API, PageSpeed Insights, or the site's existing RUM) and lab data
-  (Lighthouse), turn them into a CI budget that blocks regressions, and open
-  one PR with the biggest offenders fixed. Use whenever the user wants to audit
-  web performance, track Core Web Vitals, set up Lighthouse CI or a performance
-  budget, speed up a slow site, or find out why a page feels sluggish, and
-  when a release needs a perf regression gate. Also triggers on
-  /audit-web-vitals with an optional site URL and focus.
+  (Lighthouse), turn them into a CI budget that blocks regressions, and open one
+  PR with the biggest offenders fixed. Also triggers on /audit-web-vitals with
+  an optional site URL and focus.
 argument-hint: "[site-url] [focus: lcp|inp|cls|ttfb|all]"
 ---
 

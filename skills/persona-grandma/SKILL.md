@@ -1,16 +1,16 @@
 ---
 name: persona-grandma
 description: >-
-  Reviews a website, web app, or dApp through the eyes of a non-technical
-  grandmother who uses the web for email, photos, and video calls: uses it as
-  she would, thinks aloud, and reports in her voice whether she could tell
-  what it is and what to do first, which words or steps lost her, whether the
-  text was big enough, what felt like it could break her computer or take her
-  money, and whether she finished or called a grandchild. Points are tied to
-  the page and step, ranked by impact. Read-only. Use whenever the user asks
-  how a grandma, senior, or older non-technical user would see their site,
-  wants a grandma test or plain-language check, or asks "would my grandmother
-  get this". Also triggers on /persona-grandma with an optional URL or path.
+  Use whenever the user asks how a grandma, senior, or older non-technical user
+  would see their site, wants a grandma test or plain-language check, or asks
+  "would my grandmother get this". Reviews a website, web app, or dApp through
+  the eyes of a non-technical grandmother who uses the web for email, photos,
+  and video calls: uses it as she would, thinks aloud, and reports in her voice
+  whether she could tell what it is and what to do first, which words or steps
+  lost her, whether the text was big enough, what felt like it could break her
+  computer or take her money, and whether she finished or called a grandchild.
+  Points are tied to the page and step, ranked by impact. Read-only. Also
+  triggers on /persona-grandma with an optional URL or path.
 argument-hint: "[url | path | route] [task: what the persona is trying to do]"
 ---
 

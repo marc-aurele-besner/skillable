@@ -1,18 +1,18 @@
 ---
 name: historical-pages
 description: >-
-  Build pages about origins, timelines, and changes over time, such as
+  Use whenever the user wants history pages, timelines, "when was X introduced"
+  answers, origins, evolution of a product line, or "what changed" pages. Build
+  pages about origins, timelines, and changes over time, such as
   /history/lithium-coin-cell-batteries, a model's generation history, or a
-  version-by-version changelog page, where every date comes from the site's
-  data or a cited source. Reads the site and its data first, decides whether it
-  holds enough dated facts (release years, revisions, changelogs, standards
-  versions, discontinued dates) to tell a real history, sizes how many topics
-  have enough events, chooses between a history section on the entity page and
-  a separate page so the two never compete, marks uncertain dates honestly,
-  and checks the shared intent registry. Use whenever the user wants history pages,
-  timelines, "when was X introduced" answers, origins, evolution of a product
-  line, or "what changed" pages. Part of the website-discoverability family.
-  Also triggers on /historical-pages with an optional site URL and mode.
+  version-by-version changelog page, where every date comes from the site's data
+  or a cited source. Reads the site and its data first, decides whether it holds
+  enough dated facts (release years, revisions, changelogs, standards versions,
+  discontinued dates) to tell a real history, sizes how many topics have enough
+  events, chooses between a history section on the entity page and a separate
+  page so the two never compete, marks uncertain dates honestly, and checks the
+  shared intent registry. Part of the website-discoverability family. Also
+  triggers on /historical-pages with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [topic or entity type]"
 ---
 

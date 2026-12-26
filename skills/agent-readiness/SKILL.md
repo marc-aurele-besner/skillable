@@ -1,6 +1,8 @@
 ---
 name: agent-readiness
 description: >-
+  Use whenever the user mentions AI agents, agentic browsing, browser agents,
+  computer use, agent-friendly forms, MCP for a website, or agentic commerce.
   Make a website's functionality usable by autonomous and browser AI agents:
   semantic forms with labels, accessible names (agents read the accessibility
   tree), stable URLs for searches, filters, and results, clear errors, no
@@ -9,9 +11,7 @@ description: >-
   where the site already has a public API, and labels NLWeb, WebMCP, and
   /.well-known proposals as experimental. Reads the site first, decides whether
   the skill applies, sizes the fixes per task, reuses shared components, and
-  records findings in the shared ledger. Use whenever the user mentions AI
-  agents, agentic browsing, browser agents, computer use, agent-friendly forms,
-  MCP for a website, or agentic commerce. Part of the website-discoverability
+  records findings in the shared ledger. Part of the website-discoverability
   family. Also triggers on /agent-readiness with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [focus: forms|urls|data|access|protocols]"
 ---

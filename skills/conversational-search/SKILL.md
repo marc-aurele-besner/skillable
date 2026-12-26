@@ -1,19 +1,18 @@
 ---
 name: conversational-search
 description: >-
-  Maps the long, natural-language questions people ask search engines and AI
-  assistants ("what battery does a 2019 Honda key fob take") and the
-  follow-ups they ask next, then makes the website cover that chain: the
-  qualifiers and situations pages lack, conditional sections where a situation
-  changes the answer, and "next question" links to the page owning each
-  follow-up. Reads the site and its data first, decides whether the skill
-  applies, sizes the conversational intents it can answer, reuses existing
+  Use whenever the user wants conversational search, voice search,
+  natural-language or long queries, follow-up questions, People Also Ask
+  coverage, or AI Mode visibility. Maps the long, natural-language questions
+  people ask search engines and AI assistants ("what battery does a 2019 Honda
+  key fob take") and the follow-ups they ask next, then makes the website cover
+  that chain: the qualifiers and situations pages lack, conditional sections
+  where a situation changes the answer, and "next question" links to the page
+  owning each follow-up. Reads the site and its data first, decides whether the
+  skill applies, sizes the conversational intents it can answer, reuses existing
   pages before adding any, and checks the shared intent registry so it never
-  cannibalizes another page. Use whenever the user wants conversational
-  search, voice search, natural-language or long queries, follow-up questions,
-  People Also Ask coverage, or AI Mode visibility. Part of the
-  website-discoverability family. Also triggers on /conversational-search with
-  an optional site URL and mode.
+  cannibalizes another page. Part of the website-discoverability family. Also
+  triggers on /conversational-search with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [topic]"
 ---
 
