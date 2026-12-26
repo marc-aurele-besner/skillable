@@ -1,17 +1,16 @@
 ---
 name: panel-web-performance
 description: >-
-  Use whenever the user asks to make a site faster, for a performance review,
-  why an app is slow, or "is this fast enough to ship?", or wants several expert
-  opinions or a second opinion. Convenes a panel of three experts (a frontend
-  performance engineer, a bundle and build specialist, and an edge and caching
-  engineer) to answer one question: does the site feel fast on a mid-range phone
-  over a slow network, and which fixes win most? Each expert reviews
-  independently, then the panel records disagreements and gives one joint
-  verdict with fixes ranked by impact, each tied to a file:line or URL.
-  Read-only and advisory. Also triggers on /panel-web-performance with an
-  optional target (path, URL, or PR). For a quick single-lens pass on the
-  source, use expert-frontend-performance instead.
+  Use whenever the user asks for a performance review or a faster site, wants
+  several expert opinions on speed, or asks why an app is slow or "is this fast
+  enough to ship?". Convenes a panel of three experts (a frontend performance
+  engineer, a bundle and build specialist, and an edge and caching engineer) to
+  answer one question: does the site feel fast on a mid-range phone over a slow
+  network, and which fixes win most? Each expert reviews independently, then the
+  panel records disagreements and gives one joint verdict with fixes ranked by
+  impact, each tied to a file:line or URL. Read-only and advisory. Also triggers
+  on /panel-web-performance with an optional target (path, URL, or PR). For a
+  quick single-lens pass on the source, use expert-frontend-performance instead.
 argument-hint: "[target: path | url | pr] [focus: rendering|bundle|edge|all]"
 ---
 

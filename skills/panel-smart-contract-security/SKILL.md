@@ -1,10 +1,10 @@
 ---
 name: panel-smart-contract-security
 description: >-
-  Use whenever the user asks to audit a contract, asks "is this contract safe",
-  wants a pre-audit check or a second opinion before mainnet, or wants several
-  expert opinions on a vault, token, bridge, or DeFi protocol. Convenes a panel
-  of three experts (a smart contract auditor, a DeFi exploit researcher, and a
+  Use whenever the user asks for a contract audit or a pre-audit check, wants
+  several expert opinions or a second opinion on a vault, token, bridge, or DeFi
+  protocol before mainnet, or asks "is this contract safe". Convenes a panel of
+  three experts (a smart contract auditor, a DeFi exploit researcher, and a
   protocol engineer focused on invariants and testing) to answer one question:
   are these Solidity, Vyper, or Move contracts safe to deploy with real value,
   and what must change first? Each expert reviews independently, then the panel

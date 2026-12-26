@@ -325,8 +325,7 @@ def validate_description(description: object, skill_md: Path, *, is_new: bool) -
             Issue(
                 skill_md,
                 f"description trigger ('{trigger.group(0)}') starts at character "
-                f"{trigger.start()}; move it to the front, before character "
-                f"{MAX_TRIGGER_OFFSET}, so agents that shorten descriptions keep it",
+                f"{trigger.start()}; move it to the front",
                 line=1,
             )
         )

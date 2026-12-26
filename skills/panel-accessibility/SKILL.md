@@ -2,8 +2,8 @@
 name: panel-accessibility
 description: >-
   Use whenever the user asks for an accessibility audit, a11y review, WCAG
-  check, or screen reader support review, or asks "is this accessible enough to
-  ship?", or wants several expert opinions or a second opinion. Convenes a panel
+  check, or screen reader support review, wants several expert opinions on
+  accessibility, or asks "is this accessible enough to ship?". Convenes a panel
   of three experts (a WCAG 2.2 and ARIA specialist, a screen-reader and keyboard
   power user, and an inclusive designer) to answer one question: can people with
   disabilities complete the core flows, and which blockers must be fixed before

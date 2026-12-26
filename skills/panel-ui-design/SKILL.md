@@ -1,10 +1,10 @@
 ---
 name: panel-ui-design
 description: >-
-  Use whenever the user asks for a UI review, a design critique, to polish their
-  UI, or asks "does this look good" or "is this design ready to ship", or wants
-  several expert opinions or a second opinion. Convenes a panel of three design
-  experts (a senior product designer, a design-systems lead, and a brand
+  Use whenever the user asks for a UI review, a design critique, or help
+  polishing their UI, wants several expert opinions on a design, or asks "does
+  this look good" or "is this design ready to ship". Convenes a panel of three
+  design experts (a senior product designer, a design-systems lead, and a brand
   designer) to answer one question: does this UI look polished and consistent
   enough to trust, and what should be fixed first? Each expert reviews
   independently, then the panel records disagreements and gives one joint

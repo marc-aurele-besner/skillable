@@ -1,9 +1,9 @@
 ---
 name: panel-qa-release-readiness
 description: >-
-  Use whenever the user asks for a QA review, a release check, a go or no-go, or
-  asks "is this ready to ship" or "what could break", or wants several expert
-  opinions or a second opinion. Convenes a panel of three experts (a QA lead, a
+  Use whenever the user asks for a QA review, a release check, or a go or no-go,
+  wants several expert opinions before a release, or asks "is this ready to
+  ship" or "what could break". Convenes a panel of three experts (a QA lead, a
   test automation engineer, and an exploratory tester) to answer one question:
   is this feature, PR, branch, or release safe to ship, and what is the smallest
   set of tests and checks that would make it so? Each expert reviews

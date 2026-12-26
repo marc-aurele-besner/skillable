@@ -2,9 +2,9 @@
 name: panel-architecture-scalability
 description: >-
   Use whenever the user asks for an architecture, system design, scalability, or
-  capacity review, asks "will this scale" or "what breaks at 10x", wants to cut
-  cloud cost, or wants several expert opinions or a second opinion on a backend
-  design. Convenes a panel of three experts (a staff backend engineer, a site
+  capacity review, wants to cut cloud cost, wants several expert opinions or a
+  second opinion on a backend design, or asks "will this scale" or "what breaks
+  at 10x". Convenes a panel of three experts (a staff backend engineer, a site
   reliability engineer, and a cloud cost and FinOps engineer) to answer one
   question: does this architecture survive 10x traffic without a rewrite or a
   runaway bill, and what should change now versus later? Each expert reviews

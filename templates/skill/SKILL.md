@@ -2,8 +2,7 @@
 name: your-skill-name
 description: >-
   Use when <the request that should trigger this skill, in the words a user
-  would type>. <What the skill does, in third person.> Keep the trigger first:
-  some tools shorten long descriptions from the end.
+  would type>. <What the skill does, in third person.>
 ---
 
 # Your Skill Name

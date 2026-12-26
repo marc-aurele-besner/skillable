@@ -1,18 +1,18 @@
 ---
 name: panel-web3-integration
 description: >-
-  Use whenever the user asks to review their web3 integration, RPC setup,
+  Use whenever the user asks for a review of their web3 integration, RPC setup,
   provider fallbacks, indexer, reorg or nonce handling, or multi-chain support,
-  or asks "will this survive an RPC outage or a reorg?", or wants several expert
-  opinions or a second opinion. Convenes a panel of three experts (a protocol
-  and RPC infrastructure engineer, an indexing engineer, and a senior web3
-  frontend developer) to answer one question: does the chain integration stay
-  correct and fast under reorgs, RPC outages, and many chains, and what is
-  fragile? Each expert reviews independently, then the panel records
-  disagreements and gives one joint verdict with fixes ranked by impact, each
-  tied to a file:line or URL. Read-only and advisory. Also triggers on
-  /panel-web3-integration with an optional target (path, URL, or PR). For a deep
-  dApp frontend pass, use expert-web3-dapp instead.
+  wants several expert opinions on it, or asks "will this survive an RPC outage
+  or a reorg?". Convenes a panel of three experts (a protocol and RPC
+  infrastructure engineer, an indexing engineer, and a senior web3 frontend
+  developer) to answer one question: does the chain integration stay correct and
+  fast under reorgs, RPC outages, and many chains, and what is fragile? Each
+  expert reviews independently, then the panel records disagreements and gives
+  one joint verdict with fixes ranked by impact, each tied to a file:line or
+  URL. Read-only and advisory. Also triggers on /panel-web3-integration with an
+  optional target (path, URL, or PR). For a deep dApp frontend pass, use
+  expert-web3-dapp instead.
 argument-hint: "[target: path | url | pr] [focus: rpc|indexing|frontend|all]"
 ---
 

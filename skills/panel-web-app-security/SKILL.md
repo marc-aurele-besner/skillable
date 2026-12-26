@@ -1,10 +1,10 @@
 ---
 name: panel-web-app-security
 description: >-
-  Use whenever the user asks to security review their app, wants an OWASP check,
-  an auth review, or a pentest-style review, or asks "is my app safe to ship?",
-  or wants several expert opinions or a second opinion. Convenes a panel of
-  three security experts (an application security engineer, an identity and auth
+  Use whenever the user asks for a security review of their app, an OWASP check,
+  an auth review, or a pentest-style review, wants several expert opinions on
+  app security, or asks "is my app safe to ship?". Convenes a panel of three
+  security experts (an application security engineer, an identity and auth
   specialist, and a cloud and supply-chain security engineer) to answer one
   question: could an attacker reach user data or accounts, and what should be
   fixed first? Covers the OWASP Top 10, auth and sessions, access control,
