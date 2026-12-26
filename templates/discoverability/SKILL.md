@@ -1,14 +1,14 @@
 ---
 name: your-discoverability-skill
 description: >-
-  <What it finds and builds, in one sentence, naming the concrete outputs (pages,
-  files, markup, tools).> Reads the site and its data first, decides whether the
-  skill applies at all, sizes the opportunity in pages, reuses existing data and
-  templates, implements with the stack's own APIs, enforces a quality gate so
-  every indexable page has independent value, and checks the shared intent
-  registry so it never cannibalizes another page. Use whenever the user wants
-  <trigger phrases>. Part of the website-discoverability family. Also triggers
-  on /your-discoverability-skill with an optional site URL and mode.
+  Use whenever the user wants <trigger phrases>. <What it finds and builds, in
+  one sentence, naming the concrete outputs (pages, files, markup, tools).>
+  Reads the site and its data first, decides whether the skill applies at all,
+  sizes the opportunity in pages, reuses existing data and templates, implements
+  with the stack's own APIs, enforces a quality gate so every indexable page has
+  independent value, and checks the shared intent registry so it never
+  cannibalizes another page. Part of the website-discoverability family. Also
+  triggers on /your-discoverability-skill with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [focus]"
 ---
 

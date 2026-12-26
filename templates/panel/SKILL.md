@@ -1,15 +1,15 @@
 ---
 name: panel-your-panel
 description: >-
-  Convene a panel of three experts (<seat 1>, <seat 2>, <seat 3>) to review
-  <what the panel looks at> and answer one question: <the central question>.
-  Each expert reviews independently through their own lens, then the panel
-  compares notes, settles or records its disagreements, and gives one joint
-  verdict with fixes ranked by impact, every finding tied to an exact
-  file:line or URL. Read-only and advisory. Use whenever the user asks for
-  <trigger phrases>, wants several expert opinions or a second opinion on
-  <topic>, or asks "<a question the user would type>". Also triggers on
-  /panel-your-panel with an optional target (path, URL, or PR).
+  Use whenever the user asks for <trigger phrases>, wants several expert
+  opinions or a second opinion on <topic>, or asks "<a question the user would
+  type>". Convene a panel of three experts (<seat 1>, <seat 2>, <seat 3>) to
+  review <what the panel looks at> and answer one question: <the central
+  question>. Each expert reviews independently through their own lens, then the
+  panel compares notes, settles or records its disagreements, and gives one
+  joint verdict with fixes ranked by impact, every finding tied to an exact
+  file:line or URL. Read-only and advisory. Also triggers on /panel-your-panel
+  with an optional target (path, URL, or PR).
 argument-hint: "[target: path | url | pr] [focus: <seat-1-word>|<seat-2-word>|<seat-3-word>|all]"
 ---
 
