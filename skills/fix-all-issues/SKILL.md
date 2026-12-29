@@ -42,48 +42,36 @@ If `gh` is not authenticated, stop and tell the user to run `gh auth login`. If 
 
 ## 1. Build the work list
 
-```bash
-git fetch origin
-DEFAULT=$(gh repo view --json defaultBranchRef -q .defaultBranchRef.name)
-```
-
-**Explicit list:** for each issue run `gh issue view <n> --repo <owner/repo> --json number,title,state,assignees,labels,url`. Skip (and report) issues that are closed, are pull requests, or do not exist. Issues assigned to someone else or with a linked open PR are **kept** because the user named them, but flagged in the report.
-
-**All mode:**
+`scripts/issue_batch.py` does the mechanical parts of steps 1, 2, and 4. It needs `gh`, `git`, and Python 3.9+. Paths are relative to this skill's folder, but run it **from the user's clone** and write `batch.json` to a temporary folder.
 
 ```bash
-gh issue list --state open --limit 500 --json number,title,labels,assignees,url,createdAt
+python3 -I <skill-dir>/scripts/issue_batch.py select --out batch.json                  # all mode
+python3 -I <skill-dir>/scripts/issue_batch.py select --label bug --max 5 --out batch.json
+python3 -I <skill-dir>/scripts/issue_batch.py select 42 '#43' <issue-url> --out batch.json
 ```
 
-Then drop, and count in the report:
+- **Explicit list:** closed issues, pull requests, issues that do not exist, and invalid input are skipped with a reason. Issues assigned to someone else or with an open PR are **kept**, because the user named them, with a note for the report.
+- **All mode:** drops issues that are assigned to someone else, have a linked open PR, were opened by a dependency bot, or carry a "not actionable" label (`wontfix`, `duplicate`, `invalid`, `question`, `discussion`, `blocked`, `needs-design`, `needs-info`, `epic`). The rest is ordered bugs, `good first issue`, features, everything else, oldest first, and capped by `--max` (default 10).
 
-- issues assigned to anyone other than the authenticated user (`gh api user -q .login`);
-- issues with a linked open PR (`gh issue develop --list <n>`, or an open PR whose body says `Fixes/Closes/Resolves #<n>`; one `gh pr list --state open --json number,body,headRefName` call covers all of them);
-- labels that mean "not actionable": `wontfix`, `duplicate`, `invalid`, `question`, `discussion`, `blocked`, `needs-design`, `needs-info`, `epic` (case-insensitive);
-- issues the user's label filter excludes.
+Then read the selected issues (`gh issue view <n> --comments`) and correct `batch.json` where the labels misled the script: `type` is `fix` for a bug, `feat` for a feature, `chore` otherwise, and it defaults to `chore` when there is no label. Remove an issue that turns out not to be actionable, and say so in the report.
 
-Order what remains: `bug` → `good first issue` → small features → everything else, oldest first within a group. Apply the cap.
-
-Print the work list (number, title, why it is in or out) in one message, then **proceed without waiting**, unless all mode found more than 10 candidates and the user set no cap, or any issue looks like an epic or a security report. Then ask once, listing them.
+Show the user the list the command printed, then **proceed without waiting**, unless all mode queued issues beyond the cap and the user set no cap, or an issue looks like an epic or a security report (the script marks the labelled ones `ask first`). Then ask once, listing them.
 
 ### Overlap check
 
-Two children editing the same files produce conflicting PRs. Before dispatch, skim each issue's title and body and mark obvious pairs that touch the same feature or file (same error, same component name, one issue says "same as #n"). Overlapping issues go into one **sequential chain**, the second child starts after the first finishes and branches from the default branch as usual; note the overlap in both PR bodies. Unrelated issues run in parallel.
+Two children editing the same files produce conflicting PRs. Before dispatch, compare the issues you just read and mark obvious pairs that touch the same feature or file (same error, same component name, one issue says "same as #n"). Overlapping issues go into one **sequential chain** (give them the same `chain` name in `batch.json`), the second child starts after the first finishes and branches from the default branch as usual; note the overlap in both PR bodies. Unrelated issues run in parallel.
 
 ## 2. Create one worktree per issue
 
 The parent creates every worktree before dispatching, so each child has a clean, isolated checkout and never touches the user's working tree:
 
 ```bash
-ROOT=$(git rev-parse --show-toplevel)
-WT_BASE="$ROOT/../$(basename "$ROOT")-fix-issues"
-git worktree add -b "<type>/<n>-<slug>" "$WT_BASE/issue-<n>" "origin/$DEFAULT"
+python3 -I <skill-dir>/scripts/issue_batch.py prepare batch.json
 ```
 
-- `<type>` is `fix` for bugs, `feat` for features, `chore` otherwise, same rule as `fix-issue` step 2. Example branch: `fix/42-null-deploy-config`.
-- If the branch already exists locally or on `origin`, an earlier run started this issue: skip it and report the existing branch, unless the user asked to retry.
-- For an issue in another repo, `gh repo clone <owner/repo> "$WT_BASE/<repo>"` once, then add worktrees from that clone.
-- If the agent harness offers its own isolated-worktree option for subagents (for example `isolation: "worktree"`), that is acceptable instead of manual `git worktree add`, as long as each child gets its own worktree and branches from `origin/<default>`.
+- Each issue gets the branch `<type>/<n>-<slug>` from a fresh `origin/<default>`, in `../<repo>-fix-issues/`. An issue in another repo gets its own clone there first. Branch and path are written back to `batch.json`.
+- An issue whose branch already exists, locally or on `origin`, is skipped with the branch name: an earlier run started it. Report it, unless the user asked to retry.
+- Use these worktrees rather than an isolation option of the agent harness: `verify` finds each PR by the branch name.
 - Install dependencies per worktree only if the project needs them to run tests (each worktree is a separate checkout).
 
 ## 3. Dispatch one subagent per issue
@@ -118,12 +106,15 @@ Rules:
 
 ## 4. Verify and clean up
 
-For each child that reports `PR_OPENED`:
+Do not rely on the children's word. When all of them have reported:
 
-- Confirm the PR exists and links the issue: `gh pr view <url> --json number,state,headRefName,body`, body contains `Fixes #<n>` (or `Fixes <owner/repo>#<n>`) and `headRefName` matches the branch you created. If not, report it as `FAILED (PR mismatch)`.
-- Note CI state (`gh pr checks <url>`); a pending run is fine, do not wait for it unless the user asked.
+```bash
+python3 -I <skill-dir>/scripts/issue_batch.py verify batch.json --clean
+```
 
-Then remove worktrees whose branch was pushed: `git worktree remove "$WT_BASE/issue-<n>"`. Keep worktrees of `BLOCKED`/`FAILED` issues that have local changes, and list their paths. Run `git worktree prune` at the end. Never delete a remote branch.
+It finds the PR of each branch, checks that it targets the default branch and says `Fixes #<n>`, reads its CI state, and prints the rows of the report. A child that claimed `PR_OPENED` with a `No PR` or `PR mismatch` row is a failure: fix the PR body if that is all that is wrong, otherwise report it. Pending CI is fine, do not wait for it unless the user asked.
+
+`--clean` removes only worktrees whose commits are all pushed and whose PR is right. It keeps the others and prints their path: list them in the report. It never deletes a branch.
 
 ## 5. Report
 
@@ -136,7 +127,7 @@ Then remove worktrees whose branch was pushed: `git worktree remove "$WT_BASE/is
 | Issue | Title | Result | PR | CI | Notes |
 |-------|-------|--------|----|----|-------|
 | [#42](https://github.com/o/r/issues/42) | Null deploy config | PR opened | [#57](https://github.com/o/r/pull/57) | pending | added regression test |
-| [#43](https://github.com/o/r/issues/43) | Redesign settings | Blocked |, |, | needs a design decision |
+| [#43](https://github.com/o/r/issues/43) | Redesign settings | Blocked | none | n/a | needs a design decision |
 
 ## Skipped
 - assigned to others: #…

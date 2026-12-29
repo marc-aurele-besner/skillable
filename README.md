@@ -60,7 +60,7 @@ agent:  Listing every repo you own (and your orgs') …
 
 `sweep-all` fans out to `sweep`, which delegates red builds to `fix-renovate-pr` / `fix-dependabot-pr`. Composable playbooks, not one mega-prompt.
 
-The repetitive part is scripted: listing repos, classifying PRs, approving, and merging run as two commands (Python standard library and `gh`), so the agent only spends time on the PRs that need judgment.
+The repetitive part is scripted: listing repos, classifying PRs, approving, and merging run as two commands (Python standard library and `gh`), so the agent only spends time on the PRs that need judgment. The other fleet skills work the same way: one read-only scan finds the repos with alerts, stale or unclaimed PRs, workflows, or old Node pins, and subagents start only where there is work.
 
 ## 🚀 Quick start
 

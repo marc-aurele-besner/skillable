@@ -63,14 +63,13 @@ If the project has only one theme, document only that one. If it has no real tok
 
 ## 3. Detect drift
 
-Search for values that bypass the system and count them per file:
+Count the values that bypass the system, per file, on the folders that hold components and styles (Python 3.9+, read-only):
 
 ```bash
-# Hard-coded colors in components and styles (adjust globs per stack)
-rg -n -g '!node_modules' -g '!*.svg' -g '!**/tokens*' -e '#[0-9a-fA-F]{3,8}\b' -e 'rgba?\(' -e 'hsla?\(' src app components packages 2>/dev/null
-# Arbitrary Tailwind values
-rg -n -g '!node_modules' -e '\[(#|[0-9]+px)' src app components 2>/dev/null
+python3 -I <skill-dir>/scripts/ui_scan.py scan src app components --top 20
 ```
+
+It reports hard-coded colors, pixel font sizes and spacing, raw z-index values, arbitrary Tailwind values, inline styles, and `!important`, plus the most common literal values. Leave the token files themselves out of the findings: that is where raw values belong. `ui_scan.py contrast <fg> <bg>` gives the WCAG ratio of a token pair.
 
 Report the top offenders (file, count, nearest token) and near-duplicate tokens (two grays within a few ΔE, spacing values off the scale). Do **not** fix them in this skill, list them so the user can decide.
 
