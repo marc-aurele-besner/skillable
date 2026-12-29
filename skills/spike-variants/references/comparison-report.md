@@ -1,6 +1,6 @@
 # Comparison report: metrics and scoring
 
-Measure every variant with the same commands, from its own worktree, after all variants are done. Record raw values first; score second.
+Measure every variant with the same commands, from its own worktree, after all variants are done. `scripts/spike.py measure` covers every hard metric except license, install size, and bundle or binary delta. Record raw values first; score second.
 
 ## Hard metrics
 

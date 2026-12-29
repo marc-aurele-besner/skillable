@@ -62,26 +62,44 @@ Name each one (`A · Server actions`, `B · Client store`, `C · Queue + worker`
 
 ## 3. Build in parallel, isolated
 
-Each variant gets its own worktree and branch `spike/<feature>-<letter>` from `spike/<feature>`.
+`scripts/spike.py` creates the worktrees, measures them, and removes them. It needs `git` and Python 3.9+. Run it from the repo.
 
-- **Claude Code:** launch one subagent per variant **in a single message** so they run concurrently, each with `isolation: "worktree"`. Give each a self-contained brief: the feature, the acceptance criteria, the path to the shared tests, its approach and thesis, the constraints, the project's commands, and "commit on your branch; do not push; do not edit the shared acceptance tests; report back in the format below".
-- **Other agents:** create worktrees with `git worktree add ../<repo>-spike-<letter> -b spike/<feature>-<letter> spike/<feature>` and build them one after another.
+```bash
+python3 -I <skill-dir>/scripts/spike.py setup <feature> --variants 3
+```
+
+Each variant gets the branch `spike/<feature>-<letter>`, cut from `spike/<feature>`, in its own worktree next to the repo. The command prints the paths.
+
+- **With subagents** (e.g. Claude Code): launch one per variant **in a single message** so they run concurrently. Do not use `isolation: "worktree"`: it makes a checkout that does not start from `spike/<feature>`, so the shared tests would be missing. Give each a self-contained brief: its worktree path ("work only there"), the feature, the acceptance criteria, the path to the shared tests, its approach and thesis, the constraints, the project's commands, and "commit on your branch; do not push; do not edit the shared acceptance tests; report back in the format below".
+- **Without subagents:** build them one after another in those worktrees.
 - Each variant must: install, implement, make the shared tests pass, keep the existing suite green, and add any tests specific to its approach. Small, honest commits.
 
-Each subagent reports, as structured data:
+Each subagent reports only what a script cannot measure:
 
 ```text
-variant, branch, worktree path, commit sha
-acceptance: passed/total; existing suite: passed/failed vs. baseline
-lint: ok/errors; typecheck: ok/errors; build: ok/failed
-diff: files changed, +lines/-lines (excluding lockfiles and the shared tests)
-new dependencies: name@version (and install size if known)
-notes: what was hard, what was skipped, known gaps
+variant, commit sha, done or failed
+approach as built: where it differs from the thesis, and why
+what was hard, what was skipped, known gaps
+license of each new dependency
 ```
 
 ## 4. Measure the same way
 
-After all variants return, re-run the checks yourself in each worktree, do not trust self-reports blindly. See [references/comparison-report.md](references/comparison-report.md) for the metric list and scoring rubric. At minimum: acceptance and suite results, lint/typecheck/build, diff size, new dependencies, bundle or binary size delta when the project builds one, the bench command (median of 5 runs) when given, and a short **code-fit** review (follows existing patterns, readability, extensibility, risk).
+After all variants return, measure them yourself, with one command and nothing else running:
+
+```bash
+python3 -I <skill-dir>/scripts/spike.py measure <feature> --contract <shared tests path> \
+  --check acceptance="<cmd>" --check suite="<cmd>" --check lint="<cmd>" \
+  --check typecheck="<cmd>" --check build="<cmd>" --bench "<cmd>" --out spike.json
+```
+
+It runs every check in each worktree and on the base branch, one after another, and prints a scorecard: results and durations, diff size without lockfiles and shared tests, new dependencies, and the bench median of 5 runs after a warm-up. Pass only the project's own commands, they run in a shell. If the base has no installed dependencies, add `--install "<cmd>"`. `spike.json` keeps the last lines of each output.
+
+- A check that fails on the baseline too is not the variant's fault: compare the outputs.
+- **`contract edited`** means the variant changed the shared tests. Its acceptance result does not count: restore the tests and measure again.
+- `uncommitted changes` means the numbers do not describe the branch. Commit or drop them first.
+
+Then add what needs judgment, per [references/comparison-report.md](references/comparison-report.md): bundle or binary size when the project builds one, and a short **code-fit** review (follows existing patterns, readability, extensibility, risk).
 
 A variant that cannot pass its acceptance tests stays in the report as **failed**, with the reason, that is a finding, not something to hide.
 
@@ -111,7 +129,13 @@ Then report:
 
 ## 7. Clean up
 
-After the PR is open (or the user abandons the spike): remove every spike worktree (`git worktree remove`), delete the local `spike/*` branches, and `git worktree prune`. Never push losing variants unless the user asks to keep them; if they ask, push them as draft branches and list the URLs.
+After the PR is open (or the user abandons the spike): remove the spike's worktrees and local branches. Look at the list first, then add `--yes`:
+
+```bash
+python3 -I <skill-dir>/scripts/spike.py clean <feature>
+```
+
+It keeps a worktree with uncommitted changes and prints the commit of every branch it deletes, so a variant can still be recovered with `git branch <name> <sha>`. Never push losing variants unless the user asks to keep them; if they ask, push them as draft branches and list the URLs.
 
 ## Guardrails
 
