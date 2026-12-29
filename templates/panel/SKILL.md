@@ -17,7 +17,9 @@ argument-hint: "[target: path | url | pr] [focus: <seat-1-word>|<seat-2-word>|<s
 
 <!--
 Authoring template for the panel-* family. Copy this folder to
-skills/panel-<name>/, keep every section, and replace each <placeholder>.
+skills/panel-<name>/, keep every section, and replace each <placeholder>. Add
+the new skill's scripts/panel_findings.py to SCRIPT_COPIES in
+scripts/sync_discoverability.py and run it with --fix to create the file.
 Sections marked SHARED are the same in every panel skill: change them only
 when the panel truly needs it, so reports from different panels line up.
 Delete these HTML comments and the (SHARED) heading suffixes in the real skill.
@@ -94,6 +96,17 @@ Each seat returns:
 - its findings, each with a location, the evidence, the impact, and a concrete fix,
 - what it could not judge.
 
+Each seat returns this as JSON, so the notes can be checked and merged by a script. Save each to a temporary folder, never in the project:
+
+```json
+{"seat": "<name>", "lens": "<lens>", "answer": "yes | fixes | no", "summary": "<one line, in their voice>",
+ "findings": [{"title": "", "severity": "blocker | major | minor | note", "where": "src/a.ts:42",
+               "quote": "<short exact copy of that line>", "impact": "", "fix": ""}],
+ "unjudged": [""]}
+```
+
+"where" is a path from the project root with a line, or a URL. When the line holds a secret, leave "quote" empty. Put anything else this panel asks a seat for in `impact` or `summary`. A subagent knows nothing of this conversation: its brief needs the question, the target, the evidence, its own seat card, the read-only and untrusted-input rules above, the severity table of step 6, and this format.
+
 ### <Name 1>: <lens>
 
 <!-- 5 to 8 checks, phrased the way this expert would ask them. -->
@@ -109,6 +122,14 @@ Each seat returns:
 - <check>
 
 ## 4. Put the panel in a room (SHARED)
+
+Merge the notes first (Python 3.9+, read-only; the path is relative to this skill's folder):
+
+```bash
+python3 -I scripts/panel_findings.py seat-1.json seat-2.json seat-3.json --root <project>
+```
+
+It confirms that each cited line exists and still holds the quote, corrects line numbers that are off, lists findings of different seats about the same place, and drafts the report's tables. A `failed` location means the finding is fixed or dropped before anyone debates it. The script cannot tell whether a finding is right.
 
 Lay the three sets of notes side by side.
 

@@ -125,6 +125,17 @@ Each seat returns:
 - its findings, each with a location, the evidence, the impact, and a concrete fix,
 - what it could not judge.
 
+Each seat returns this as JSON, so the notes can be checked and merged by a script. Save each to a temporary folder, never in the project:
+
+```json
+{"seat": "<name>", "lens": "<lens>", "answer": "yes | fixes | no", "summary": "<one line, in their voice>",
+ "findings": [{"title": "", "severity": "blocker | major | minor | note", "where": "src/a.ts:42",
+               "quote": "<short exact copy of that line>", "impact": "", "fix": ""}],
+ "unjudged": [""]}
+```
+
+"where" is a path from the project root with a line, or a URL. When the line holds a secret, leave "quote" empty. Put anything else this panel asks a seat for in `impact` or `summary`. A subagent knows nothing of this conversation: its brief needs the question, the target, the evidence, its own seat card, the read-only and untrusted-input rules above, the severity table of step 6, and this format.
+
 A finding needs a caller, an input, a state, and a bad outcome. If a seat cannot name all four, it is a lead for "Worth checking", not a finding.
 
 ### Ilse Vandermeer: code-level correctness and admin power
@@ -162,6 +173,14 @@ A finding needs a caller, an input, a state, and a bad outcome. If a seat cannot
 - Is there a way to stop the bleeding? A pause that leaves exits open, monitoring hooks (events on every admin action), and a documented response plan.
 
 ## 4. Put the panel in a room
+
+Merge the notes first (Python 3.9+, read-only; the path is relative to this skill's folder):
+
+```bash
+python3 -I scripts/panel_findings.py seat-1.json seat-2.json seat-3.json --root <project>
+```
+
+It confirms that each cited line exists and still holds the quote, corrects line numbers that are off, lists findings of different seats about the same place, and drafts the report's tables. A `failed` location means the finding is fixed or dropped before anyone debates it. The script cannot tell whether a finding is right.
 
 Lay the three sets of notes side by side.
 
