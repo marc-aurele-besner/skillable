@@ -46,16 +46,17 @@ If `gh` is not authenticated, stop and tell the user to run `gh auth login`. If 
 
 ## 1. List open PRs
 
+`scripts/scan_repos.py` does steps 1 and 2, and `scripts/claim_prs.py` does step 3. Both need only `gh` and Python 3.9+. Paths are relative to this skill's folder; write the output to a temporary folder.
+
 ```bash
-gh pr list --repo <owner>/<repo> --state open --limit 100 \
-  --json number,title,url,author,isDraft,createdAt,assignees,reviewRequests,latestReviews
+python3 -I scripts/scan_repos.py --probe unassigned --repo <owner/repo> --out scan.json
 ```
 
-If exactly 100 come back, re-run with a higher `--limit`, never silently truncate. A 404 / no access is a stop with that error for this repo.
+Add `--include-drafts`, `--skip-bots`, or `--me <login>` when they apply. If it exits 1, or the repo is in the `failed` bucket, stop with that error. If the bucket is `nothing_to_claim` or `no_prs`, stop and report the counts in `skipped_prs`.
 
 ## 2. Pick the unassigned PRs
 
-A PR is a **candidate** only when every check holds:
+The scan keeps a PR as a **candidate** only when every check holds:
 
 | Check | Keep when |
 |-------|-----------|
@@ -68,42 +69,26 @@ A PR is a **candidate** only when every check holds:
 
 A PR with any assignee, any requested reviewer, or any outside review already has an owner, leave it alone even if that owner is not `ME`. Do not "re-route" someone else's PR.
 
-If there are no candidates, stop and report the counts per skip reason.
-
 ## 3. Request the review
 
-For each candidate, **sequentially** (same repo, one token, avoids secondary rate limits):
-
 ```bash
-gh api -X POST "repos/<owner>/<repo>/pulls/<number>/requested_reviewers" \
-  -f "reviewers[]=<ME>" --jq '[.requested_reviewers[].login]'
+python3 -I scripts/claim_prs.py --scan scan.json
 ```
 
-Use the REST call rather than `gh pr edit --add-reviewer`: it fails loudly per PR and does not trip over Projects (classic) deprecation errors in older `gh` versions.
+Add `--also-assign` to add the user as assignee too, or `--dry-run` to see the plan without writing. For each candidate, one at a time, it re-reads the PR, skips it when it gained an owner in the meantime, requests the review, and confirms that GitHub really added the user. What its results mean:
 
-Confirm `ME` is in the returned `requested_reviewers`. Handle failures per PR, never halt the repo:
-
-| Response | Meaning | Action |
-|----------|---------|--------|
-| **422** "Review cannot be requested from pull request author" | `ME` is the author after all (case or rename mismatch) | Skip; record as own PR |
-| **422** "Reviews may only be requested from collaborators" | `ME` lacks access to review in this repo | Skip the rest of the repo; record it |
-| **403** `secondary rate limit` | Throttling | Sleep ~60 s, retry once |
-| **403 / 404** other | No write or triage access | Skip the rest of the repo; record it |
-
-With `also-assign`, then:
-
-```bash
-gh api -X POST "repos/<owner>/<repo>/issues/<number>/assignees" \
-  -f "assignees[]=<ME>" --jq '[.assignees[].login]'
-```
-
-GitHub silently drops assignees who cannot be assigned (the call returns 201 without them), check that `ME` is in the result and report "assign dropped" if not.
+| Result | Meaning |
+|--------|---------|
+| `Review requested`, `... + assigned` | Done |
+| `Review requested, assign dropped` | GitHub silently drops people who cannot be assigned in this repo |
+| `Skipped, already owned` / `already reviewed` / `no longer open` / `own PR` | Nothing to do |
+| `Failed, not a collaborator (422)` | The user cannot review in this repo; its other PRs are not tried |
+| `Failed, no access: ...` | No write or triage access; its other PRs are not tried |
 
 Rules:
 
 - Only ever add `ME`. Never request or assign anyone else, never remove existing reviewers or assignees.
 - Do not approve, comment, label, merge, close, or push. No cloning, this skill is API-only.
-- Re-read `assignees` / `reviewRequests` right before each request if another agent may be claiming the same repo; skip a PR that gained an owner in the meantime.
 
 ## 4. Report
 
