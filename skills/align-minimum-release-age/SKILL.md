@@ -42,34 +42,31 @@ Parse `$ARGUMENTS` / the user message:
 | `parallel` / `sequential` | How **repos** are processed in fleet mode. Default `parallel`. Ignored for a single repo. |
 | an explicit duration ("14 days") | Target value for **every** repo in the run, if longer than what a repo already has |
 
-Honor allow/deny lists ("only public", "skip work orgs"). If `gh` is not authenticated, stop and say to run `gh auth login` (and `gh auth refresh -s read:org` if org listing 403s). Never ask the user to paste a repo list.
+Honor allow/deny lists ("only public", "skip work orgs"). If `gh` is not authenticated, stop and say to run `gh auth login`. Never ask the user to paste a repo list.
 
 ## 1. Resolve the repo list
 
 **Single repo:** that one `owner/repo`. Use the current workspace if it is already a clone; otherwise clone it. Go to step 2.
 
-**Fleet:** build the repo list with the **same three-source union as `sweep-all-dependency-prs`**, read that skill's step 1 and follow it exactly (personal repos; every repo in orgs where membership is `state == "active"` and `role == "admin"`; collaborator/member repos with admin or maintain). Union by `full_name`, paginate to completion, skip forks and archived/disabled repos. Report owned orgs and repo counts per org.
-
-**Cheap probe before cloning**: contents-API checks in parallel batches of ~15; a 404 means absent, a probe failure is skip-with-error for that repo, never a halt for the fleet:
+**Fleet:** one read-only command lists the repos and reads every cooldown it finds, 12 repos at a time. It needs `gh` and Python 3.9+. Paths are relative to this skill's folder; write the output to a temporary folder.
 
 ```bash
-gh api repos/<owner>/<repo>/contents/<path> --jq .name   # 404 = absent
+python3 -I scripts/scan_repos.py --probe cooldown --out scan.json
 ```
 
-A repo is **eligible** if its default branch has any of:
-
-- A package-manager cooldown location: `pnpm-workspace.yaml`, `.npmrc`, or `package.json` mentioning `minimumReleaseAge` / `minimum-release-age` / `min-release-age`
-- A bot config: `renovate.json`, `renovate.json5`, `.renovaterc`, `.github/renovate.json`, or a `"renovate"` key in `package.json`
-- Both sides *could* exist: a lockfile (`pnpm-lock.yaml`, `package-lock.json`, `poetry.lock`) **and** a Renovate config file, even if the cooldown lives only in a preset; the per-repo pass resolves `extends`
+The list is the union of the user's own repos, every repo in organizations where they are an active owner, and other repos where they have admin or maintain, without forks and archived repos. Narrow it with `--owner <owner>[/<repo>]`, `--exclude <owner>[/<repo>]` (both repeatable), and `--visibility public|private|internal`. If it exits 1, report its message and stop. The summary has the counts per owned org for the report.
 
 | Bucket | When | Next step |
 |--------|------|-----------|
-| **Not applicable** | no JS/Python lockfile or manifest and no bot config | Skip (a count in the report) |
-| **Eligible** | PM cooldown and/or Renovate (or similar) present | Run steps 2–5 |
+| `eligible` | a cooldown on some side, or a Renovate config | Run steps 2 to 5 |
+| `aligned` | every tool in use states a cooldown and they are all equal | Skip; count as already aligned |
+| `no_cooldown` | a lockfile or a Dependabot config, but no explicit cooldown | Skip, unless the user gave a duration: then run steps 2 to 5 |
+| `not_applicable` | no lockfile and no bot config | Skip |
+| `failed` | the probe errored | Skip that repo, report the error |
 
-Do **not** skip a repo just because its cooldown might live only in a Renovate preset, if a Renovate config exists, it is eligible.
+`cooldowns` in `scan.json` lists each value with its file, key, and length in days; `renovate`, `dependabot`, and `lockfiles` list the files present. An eligible repo with a Renovate config and no Renovate value may get one from a preset: step 2 resolves `extends`. The same command with `--repo <owner/repo>` gives these facts for a single repo.
 
-**Fleet dispatch:** one isolated clone/worktree and one child per repo, never share the current workspace across repos. Parallel (default): cap ~4–6 concurrent children, queue the rest; fall back to sequential if subagents are unavailable. Children share one token: on a `secondary rate limit` 403, sleep ~60 s and retry; if it persists, drop concurrency. **One PR per repo, never a mega-PR.** A child that errors must not abort the fleet; record the failure and continue.
+**Fleet dispatch:** one isolated clone/worktree and one child per repo, never share the current workspace across repos. Parallel (default): cap ~4–6 concurrent children, queue the rest; fall back to sequential if subagents are unavailable. Children share one token: on a `secondary rate limit` 403, sleep ~60 s and retry; if it persists, drop concurrency. **One PR per repo, never a mega-PR.** Give each child a self-contained brief: this skill's steps 2 to 5, its `owner/repo`, its own clone folder, its entry from `scan.json`, and the duration if the user gave one. It returns the single-repo report of step 6. A child that errors must not abort the fleet; record the failure and continue.
 
 ## 2. Find the cooldown on both sides
 
@@ -89,7 +86,7 @@ Also collect exclude lists (`minimumReleaseAgeExclude` for pnpm, `min-release-ag
 **Bot side.** Detect Renovate (or similar) from `renovate.json`, `renovate.json5`, `.renovaterc`, `.renovaterc.json`, `renovate-config.js`, `.github/renovate.json`, `.github/renovate.json5`, or a `"renovate"` field in `package.json`. Renovate's key is `minimumReleaseAge`, a duration string (`"7 days"`; formerly `stabilityDays`), global or inside `packageRules`.
 
 - **Resolve `extends` before concluding the bot has no cooldown.** Fetch each preset (`gh api` on the preset repo, or the Renovate docs for built-ins like `config:best-practices`, which sets `minimumReleaseAge`) and note which preset supplied the value.
-- **Dependabot has no first-class minimum-release-age today.** If the repo is Dependabot-only, report that; only write the package-manager side, and only if a cooldown exists somewhere (or the user supplied one). Do not pretend Dependabot can be aligned.
+- **Dependabot** has `cooldown` per entry of `updates` in `.github/dependabot.yml`: `default-days`, plus `semver-major-days`, `semver-minor-days`, and `semver-patch-days` where the ecosystem supports SemVer, and `include` / `exclude` lists. All are in **days**. Without the key it still waits 3 days by default, so treat a missing `cooldown` as an implicit 3 days: never a winner, but shorter than a longer package-manager value. It applies to version updates only, never to security updates. Check the [current reference](https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference) if a key looks off.
 
 If the repo has neither a supported package-manager cooldown nor a bot cooldown, skip it (fleet) or stop and say so (single repo).
 
@@ -107,6 +104,7 @@ In fleet mode, each repo keeps its own winner, repo A at 7 days and repo B at 14
 
 - **Package manager:** set the cooldown in the file the repo already uses (do not invent a second source of truth). Prefer `pnpm-workspace.yaml` for pnpm workspaces when other pnpm settings live there; otherwise `.npmrc`. Write each tool's native unit, pnpm minutes, npm/Poetry days, Renovate duration string.
 - **Renovate:** set `minimumReleaseAge` at the scope the repo already uses (root config vs a catch-all `packageRules` entry). If the current value comes from an extended preset and the local file does not override it, add a local `minimumReleaseAge` **only when the winner is stricter than the preset**, never weaken a preset. Say in the PR that a preset was the source.
+- **Dependabot:** set `cooldown.default-days` on the `updates` entries of the ecosystem the package manager covers, rounded up to whole days. Raise a `semver-*-days` value that is below the winner; leave a longer one alone.
 - Keep `internalChecksFilter=strict` if present; do not remove it, and do not add it unless the local Renovate config is already being edited and current Renovate docs say it is required for the cooldown to block PR creation.
 - **Excludes:** do not blindly copy `minimumReleaseAgeExclude` ↔ Renovate `packageRules` with `minimumReleaseAge: 0`. If the two exclude lists disagree, call it out in the report and PR body; never silently drop or add a security-sensitive exclude. Reconciling them is an optional follow-up, not a blocker.
 - Do not change lockfiles, dependency versions, or bot schedules.
@@ -131,7 +129,7 @@ The PR body must state: the before values on each side (file + native unit, or p
 
 **Winner:** <duration in human units, e.g. 7 days>
 **Package manager:** <pnpm|npm|poetry|none>: <old> → <new> (<file>)
-**Bot:** <renovate|none>: <old> → <new> (<file or preset>)
+**Bot:** <renovate|dependabot|none>: <old> → <new> (<file or preset>)
 **Excludes:** in sync | differ (summarize; not changed)
 **PR:** <url> | already aligned, no PR
 **CI:** green / pending / red

@@ -50,7 +50,13 @@ If `gh` is not authenticated, stop and tell the user to run `gh auth login`. A 4
 
 ## 1. List repos they own or control
 
-Use the **same three-source union as `sweep-all-dependency-prs`**: personal repos (`gh repo list <user> --limit 1000 --no-archived --source`), every repo in orgs where the membership is `state == "active"` and `role == "admin"` (`/user/memberships/orgs`), and other repos with `permissions.admin` or `permissions.maintain` from `/user/repos?affiliation=collaborator,organization_member`. Paginate to completion, dedup by `full_name`, skip forks, archived, and disabled repos unless asked.
+```bash
+python3 -I scripts/scan_repos.py --probe none --out repos.json
+```
+
+One read-only command (needs `gh` and Python 3.9+; paths are relative to this skill's folder). It lists the user's own repos, every repo in organizations where they are an active owner, and other repos where they have admin or maintain, without forks and archived repos. Pass the scope filter as `--owner <owner>[/<repo>]`, `--exclude <owner>[/<repo>]`, or `--visibility public|private|internal`. If it exits 1, report its message and stop.
+
+The same script fills several cells of step 2, one probe per run: `--probe prs` (bot PRs), `alerts --severity low`, `unassigned`, and `node --target <LTS major>`. Use the queries in [references/data-model.md](references/data-model.md) for the rest: check status per PR, last activity, default-branch CI, and repo fields.
 
 ## 2. Collect signals in parallel
 
