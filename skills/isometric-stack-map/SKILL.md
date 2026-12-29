@@ -53,7 +53,7 @@ Establish the frame quickly. Use [references/discovery-signals.md](references/di
 
 **Given a model instead** (`from=docker-compose.yml`, a Mermaid or C4 file, `terraform graph` output, a k8s folder, or a pasted diagram): translate it directly. Then cross-check it against the repo when there is one, and mark anything the code contradicts in `desc`.
 
-For a large repo, **Claude Code** can launch one read-only exploring subagent per deployable (or per IaC stack) **in a single message**. Ask each for components, outbound links with protocol and port, and `path:line` evidence. Other agents survey sequentially.
+For a large repo, **Claude Code** can launch one read-only exploring subagent per deployable (or per IaC stack) **in a single message**. Ask each for components, outbound links with protocol and port, and `path:line` evidence, with paths from the repo root. Other agents survey sequentially.
 
 ## 2. Decide the stack and the network
 
@@ -74,7 +74,11 @@ Write `scene.json` per [references/scene-schema.md](references/scene-schema.md) 
 python3 <skill-dir>/scripts/build_scene.py scene.json <repo>-stack-map.html
 ```
 
-The script validates ids, layers, link references, flow steps, URL schemes, and secret patterns. It fails with a list of problems. Fix them and rerun. Warnings about missing `cite` mean the scene still needs evidence.
+The script validates ids, layers, link references, flow steps, URL schemes, and secret patterns. It fails with a list of problems. Fix them and rerun. Warnings about missing `cite` mean the scene still needs evidence. Then check that every citation points at a real line of the repo, and read the sample against the claims:
+
+```bash
+python3 -I <skill-dir>/scripts/check_cites.py scene.json --root <repo> --sample 8
+```
 
 ## 4. Look at it before shipping
 

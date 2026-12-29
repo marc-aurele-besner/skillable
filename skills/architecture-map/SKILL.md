@@ -30,19 +30,24 @@ Goal: give someone who has never seen this repo an accurate mental model in fift
 
 ## 1. Survey the repo
 
-Quickly establish the frame before splitting the work:
+Quickly establish the frame before splitting the work. Start with the facts a script can collect (needs `git` and Python 3.9+, reads tracked files only):
+
+```bash
+python3 -I <skill-dir>/scripts/map_repo.py survey --root <repo>
+```
+
+It prints files and lines per folder, languages, manifests, deploy files, likely entry points, and the hotspots used in step 3. Open those files to fill in:
 
 - Languages, frameworks, package manager, monorepo layout (`workspaces`, `packages/`, `apps/`, `go.work`, Cargo workspace).
 - Entry points: servers, CLIs, workers, cron jobs, serverless handlers, front-end routes, mobile app roots.
 - External systems: databases, queues, caches, third-party APIs, auth providers (from config, env var names in `.env.example`, IaC, `docker-compose`).
 - Deploy shape: Dockerfiles, IaC (Terraform, Pulumi, CDK), CI deploy jobs.
-- Size: files and lines per top-level directory (`git ls-files | …`) to decide how to split.
 
 Then pick **4–8 modules** of comparable weight that follow the repo's real boundaries (packages, bounded contexts, layers). With a focus, give the focus area finer modules and summarize the rest coarsely.
 
 ## 2. Explore modules in parallel
 
-**Claude Code:** launch one read-only exploring subagent per module **in a single message** so they run concurrently. Other agents: explore the modules one after another. Each brief is self-contained (repo summary from step 1, the module's paths, the focus if any) and asks for this structured result, conclusions with `path:line` citations, not file dumps:
+**Claude Code:** launch one read-only exploring subagent per module **in a single message** so they run concurrently. Other agents: explore the modules one after another. Each brief is self-contained (repo summary from step 1, the module's paths, the focus if any, "cite paths from the repo root") and asks for this structured result, conclusions with `path:line` citations, not file dumps:
 
 ```text
 module, paths, one-sentence purpose
@@ -59,15 +64,21 @@ open questions the code alone could not answer
 
 Subagents summarize; the orchestrator checks:
 
-- **Dependency graph from real imports**, not prose. Use the stack's tooling when present (`madge --json`, `depcruise`, `go list -deps`, `cargo metadata`, `pydeps`) or a targeted `rg` over import statements, aggregated to module level. Flag cycles.
-- **Hotspots from git history**: change frequency × size highlights where complexity and risk concentrate:
+- **Dependency graph from real imports**, not prose. One `--module` per module chosen in step 1:
 
 ```bash
-git log --since=12.months --name-only --pretty=format: | rg -v '^$' | sort | uniq -c | sort -rn | head -30
+python3 -I <skill-dir>/scripts/map_repo.py graph --root <repo> --module web=apps/web --module core=packages/core
 ```
 
-  Combine with file line counts and test presence; also note bus factor (`git shortlog -sn -- <path>`) for the top hotspots.
-- **Spot-check citations**: open a sample of cited lines from every module and fix any that do not say what the summary claims.
+  It reads JavaScript, TypeScript, Vue, Svelte, Astro, Python, and Go, and prints each edge with a count and an example `path:line`, then the **cycles**. Add `--json` for the data of the diagram. For other languages, or imports built at run time, use the stack's tool (`cargo metadata`, `madge --json`, `depcruise`, `pydeps`). An edge a subagent reported that is missing here must be HTTP, a queue, or a shared database: label it as such, or drop it.
+- **Hotspots** come from `survey`: commits times lines over 12 months, with the number of authors (one author is a bus-factor risk) and whether a test of the same name exists. Confirm "no test" by hand before writing it down.
+- **Citations:** save the subagents' notes to a temporary file and check them all, then read the sample against the claims:
+
+```bash
+python3 -I <skill-dir>/scripts/check_cites.py notes.md --root <repo> --sample 12
+```
+
+  Fix every `BROKEN` line, and any sampled line that does not say what the summary claims.
 
 ## 4. Synthesize the explainer
 
@@ -113,7 +124,7 @@ The page works in light and dark themes, at phone width, with a sticky section n
 
 ## Quality bar before reporting
 
-- [ ] Every module, edge, and flow step cites real code; a sample of citations was opened and checked
+- [ ] Every module, edge, and flow step cites real code; `check_cites.py` passes on the finished page, and a sample was read against the claims
 - [ ] The dependency graph comes from actual imports, with cycles marked
 - [ ] Diagrams are legible in both themes and at phone width
 - [ ] Hotspots come from git history, not guesses
