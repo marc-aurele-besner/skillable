@@ -1,18 +1,17 @@
 ---
 name: comparison-pages
 description: >-
-  Builds "X vs Y" comparison pages at canonical URLs such as
-  /compare/cr2032-vs-cr2025, only for entities people actually weigh against
-  each other: same category or substitutes, overlapping attributes, a real
-  difference, and demand evidence. Never generates all N squared pairs, orders
-  each pair canonically so /a-vs-b and /b-vs-a never both exist, renders a
-  side-by-side table from real data with a verdict on when to pick each, and
-  ships a read-only helper that selects candidate pairs from an entity export.
-  Enforces a quality gate and registers each pair in the shared intent ledger.
   Use whenever the user wants versus pages, head-to-head comparisons,
-  difference-between pages, or programmatic comparison SEO. Part of the
-  website-discoverability family. Also triggers on /comparison-pages with an
-  optional site URL and mode.
+  difference-between pages, or programmatic comparison SEO. Builds "X vs Y"
+  comparison pages at canonical URLs such as /compare/cr2032-vs-cr2025, only for
+  entities people actually weigh against each other: same category or
+  substitutes, overlapping attributes, a real difference, and demand evidence.
+  Never generates all N squared pairs, orders each pair canonically so /a-vs-b
+  and /b-vs-a never both exist, renders a side-by-side table from real data with
+  a verdict on when to pick each, and ships a read-only helper that selects
+  candidate pairs from an entity export. Enforces a quality gate and registers
+  each pair in the shared intent ledger. Part of the website-discoverability
+  family. Also triggers on /comparison-pages with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [entity type]"
 ---
 

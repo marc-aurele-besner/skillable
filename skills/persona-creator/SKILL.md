@@ -1,16 +1,15 @@
 ---
 name: persona-creator
 description: >-
-  Study the project it is run in, work out who it is really for, invent a
-  diverse set of fresh personas drawn from those targets (skillsCount=N,
-  default 3), and have each one review the project through their own
-  experience and eyes, giving a score out of 10 and honest feedback in their
-  own voice, then merge the reviews into one ranked report. Use whenever the
-  user wants personas made for their project, asks "who would use this and
-  what would they think", wants a custom user panel, a multi-perspective
-  gut check, or a review from users that no fixed persona-* skill covers.
-  Read-only. Also triggers on /persona-creator with optional
-  skillsCount=<n> and a URL or path.
+  Use whenever the user wants personas made for their project, asks "who would
+  use this and what would they think", wants a custom user panel, a
+  multi-perspective gut check, or a review from users that no fixed persona-*
+  skill covers. Study the project it is run in, work out who it is really for,
+  invent a diverse set of fresh personas drawn from those targets
+  (skillsCount=N, default 3), and have each one review the project through their
+  own experience and eyes, giving a score out of 10 and honest feedback in their
+  own voice, then merge the reviews into one ranked report. Read-only. Also
+  triggers on /persona-creator with optional skillsCount=<n> and a URL or path.
 argument-hint: "[skillsCount=3] [url | path | route] [task: what the personas try to do]"
 ---
 

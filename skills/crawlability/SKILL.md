@@ -1,20 +1,20 @@
 ---
 name: crawlability
 description: >-
-  Makes sure search engine and AI crawlers can discover and fetch every
-  relevant page of a website: real <a href> links instead of click handlers,
-  paginated and filtered lists that are reachable but do not explode into
-  infinite URL spaces, honest status codes, short redirect chains, fast and
-  stable server responses for bots, no WAF or rate limits blocking verified
-  crawlers, and no content reachable only through internal search or forms.
-  Reads the site and its server logs first, decides whether the skill
+  Use whenever the user asks whether Google or AI bots can crawl the site, sees
+  "Discovered, currently not indexed", has crawl budget or crawl trap problems,
+  or wants a crawl audit. Makes sure search engine and AI crawlers can discover
+  and fetch every relevant page of a website: real <a href> links instead of
+  click handlers, paginated and filtered lists that are reachable but do not
+  explode into infinite URL spaces, honest status codes, short redirect chains,
+  fast and stable server responses for bots, no WAF or rate limits blocking
+  verified crawlers, and no content reachable only through internal search or
+  forms. Reads the site and its server logs first, decides whether the skill
   applies, sizes the affected URLs, fixes link markup and URL spaces with the
-  stack's own router and response APIs, and checks the shared intent
-  registry so every page that owns an intent is reachable. Use whenever the
-  user asks whether Google or AI bots can crawl the site, sees "Discovered,
-  currently not indexed", has crawl budget or crawl trap problems, or wants a
-  crawl audit. Part of the website-discoverability family. Also triggers on
-  /crawlability with an optional site URL and mode.
+  stack's own router and response APIs, and checks the shared intent registry so
+  every page that owns an intent is reachable. Part of the
+  website-discoverability family. Also triggers on /crawlability with an
+  optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [section]"
 ---
 

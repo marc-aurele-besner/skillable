@@ -1,19 +1,19 @@
 ---
 name: robots-optimization
 description: >-
-  Audits and rewrites a website's robots.txt so search engine crawlers spend
-  their time on pages that should rank and skip crawl traps (internal search,
-  faceted filters, carts, endless calendars), without blocking rendering
-  resources, pages that need noindex to be seen, or AI search bots that cite
-  the site. Generates the file from the stack's native API with per-environment
-  rules, a Sitemap line, and RFC 9309 matching checked against real URLs.
-  Reads the site first, decides whether the skill applies, sizes the fixes,
-  asks before any policy change, and checks the shared intent registry so no
-  page that owns an intent gets blocked. Use whenever the user wants to fix or
-  write robots.txt, stop crawlers from wasting time on filters or search pages,
-  check what a Disallow rule blocks, or asks why a page is blocked by
-  robots.txt. Part of the website-discoverability family. Also triggers on
-  /robots-optimization with an optional site URL and mode.
+  Use whenever the user wants to fix or write robots.txt, stop crawlers from
+  wasting time on filters or search pages, check what a Disallow rule blocks, or
+  asks why a page is blocked by robots.txt. Audits and rewrites a website's
+  robots.txt so search engine crawlers spend their time on pages that should
+  rank and skip crawl traps (internal search, faceted filters, carts, endless
+  calendars), without blocking rendering resources, pages that need noindex to
+  be seen, or AI search bots that cite the site. Generates the file from the
+  stack's native API with per-environment rules, a Sitemap line, and RFC 9309
+  matching checked against real URLs. Reads the site first, decides whether the
+  skill applies, sizes the fixes, asks before any policy change, and checks the
+  shared intent registry so no page that owns an intent gets blocked. Part of
+  the website-discoverability family. Also triggers on /robots-optimization with
+  an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [crawler or path]"
 ---
 

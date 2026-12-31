@@ -1,15 +1,14 @@
 ---
 name: claim-unassigned-prs
 description: >-
-  Find every open pull request in a GitHub repo that nobody owns yet, no
-  assignee, no requested reviewer, no submitted review, and that was opened by
-  someone other than the authenticated user, then request a review from the
-  authenticated user on each one. Use whenever the user wants to pick up
-  orphaned PRs, assign unassigned PRs to themselves for review, make sure
-  nothing from teammates or contributors slips through, or claim review of
-  untriaged PRs in the current repo. Also triggers on /claim-unassigned-prs
-  with an optional owner/repo (or repo URL), include-drafts, skip-bots, and
-  also-assign.
+  Use whenever the user wants to pick up orphaned PRs, assign unassigned PRs to
+  themselves for review, make sure nothing from teammates or contributors slips
+  through, or claim review of untriaged PRs in the current repo. Find every open
+  pull request in a GitHub repo that nobody owns yet, no assignee, no requested
+  reviewer, no submitted review, and that was opened by someone other than the
+  authenticated user, then request a review from the authenticated user on each
+  one. Also triggers on /claim-unassigned-prs with an optional owner/repo (or
+  repo URL), include-drafts, skip-bots, and also-assign.
 argument-hint: "[owner/repo-or-url] [include-drafts] [skip-bots] [also-assign]"
 disable-model-invocation: false
 ---

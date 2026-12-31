@@ -1,19 +1,19 @@
 ---
 name: image-seo
 description: >-
-  Make a website's images discoverable in image search, rich results, social
-  previews, and AI answers: real img elements in server HTML, descriptive
-  filenames, accurate alt text, captions and surrounding text, stable image
-  URLs, ImageObject and image properties in structured data, image sitemaps,
-  max-image-preview, licensable-image metadata, and Open Graph images. Reads
-  the site and its data first, decides whether images are a real discovery
+  Use whenever the user mentions image SEO, Google Images, alt text, image
+  sitemaps, images not indexed, image search traffic, licensable badges, or
+  missing OG images. Make a website's images discoverable in image search, rich
+  results, social previews, and AI answers: real img elements in server HTML,
+  descriptive filenames, accurate alt text, captions and surrounding text,
+  stable image URLs, ImageObject and image properties in structured data, image
+  sitemaps, max-image-preview, licensable-image metadata, and Open Graph images.
+  Reads the site and its data first, decides whether images are a real discovery
   channel for it, sizes the images and pages worth fixing, reuses the
-  framework's image components and the data that says what each image shows,
-  and generates alt text and markup from data so new images are covered
-  automatically. Use whenever the user mentions image SEO, Google Images,
-  alt text, image sitemaps, images not indexed, image search traffic,
-  licensable badges, or missing OG images. Part of the website-discoverability
-  family. Also triggers on /image-seo with an optional site URL and mode.
+  framework's image components and the data that says what each image shows, and
+  generates alt text and markup from data so new images are covered
+  automatically. Part of the website-discoverability family. Also triggers on
+  /image-seo with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [section or image type]"
 ---
 

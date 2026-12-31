@@ -1,19 +1,18 @@
 ---
 name: content-consolidation
 description: >-
-  Merge redundant or weakly differentiated pages on a website into one
-  stronger page: picks the surviving URL from evidence, carries over every
-  unique fact, section, and example, adds permanent 301 redirects from the
-  merged URLs, rewrites internal links to point straight at the survivor, and
-  removes the old URLs from sitemaps and the intent registry. Reads the site
-  first, works from the site's content and free exports (Search Console,
-  analytics, links), proposes clusters with evidence, and asks the owner to
-  confirm every merge, redirect, and deletion before doing it. Use whenever
-  the user wants to merge pages, combine duplicate or overlapping articles,
-  prune thin content, reduce page count, fix near-duplicate programmatic
-  pages, or act on cannibalization findings. Part of the
-  website-discoverability family. Also triggers on /content-consolidation
-  with an optional site URL and mode.
+  Use whenever the user wants to merge pages, combine duplicate or overlapping
+  articles, prune thin content, reduce page count, fix near-duplicate
+  programmatic pages, or act on cannibalization findings. Merge redundant or
+  weakly differentiated pages on a website into one stronger page: picks the
+  surviving URL from evidence, carries over every unique fact, section, and
+  example, adds permanent 301 redirects from the merged URLs, rewrites internal
+  links to point straight at the survivor, and removes the old URLs from
+  sitemaps and the intent registry. Reads the site first, works from the site's
+  content and free exports (Search Console, analytics, links), proposes clusters
+  with evidence, and asks the owner to confirm every merge, redirect, and
+  deletion before doing it. Part of the website-discoverability family. Also
+  triggers on /content-consolidation with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [cluster or URL list]"
 ---
 

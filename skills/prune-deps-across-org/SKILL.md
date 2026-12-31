@@ -1,12 +1,12 @@
 ---
 name: prune-deps-across-org
 description: >-
-  List every GitHub repo the authenticated user owns or controls, including
-  every repo in organizations they own, find repos with a JS lockfile, and
-  for each eligible repo run dedupe-and-prune-deps on an isolated branch. Use
-  whenever the user wants to prune unused dependencies across an org, dedupe
-  lockfiles in every repo they own, or clean phantom imports fleet-wide. Also
-  triggers on /prune-deps-across-org with optional parallel|sequential.
+  Use whenever the user wants to prune unused dependencies across an org, dedupe
+  lockfiles in every repo they own, or clean phantom imports fleet-wide. List
+  every GitHub repo the authenticated user owns or controls, including every
+  repo in organizations they own, find repos with a JS lockfile, and for each
+  eligible repo run dedupe-and-prune-deps on an isolated branch. Also triggers
+  on /prune-deps-across-org with optional parallel|sequential.
 argument-hint: "[parallel|sequential]"
 disable-model-invocation: false
 ---

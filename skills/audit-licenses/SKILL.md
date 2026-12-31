@@ -1,18 +1,17 @@
 ---
 name: audit-licenses
 description: >-
-  Builds an accurate license inventory for every dependency in a project
-  (direct and transitive), checks it against an explicit committed policy,
-  generates the attribution artifacts the obligations require (NOTICE,
-  THIRD_PARTY_LICENSES), adds a CI check that fails on a forbidden license,
-  and opens one PR. Covers Node, Python, Rust, Go, Ruby, and PHP, normalizes
-  licenses to SPDX ids, and explains whether copyleft or AGPL is fatal or
-  merely needs a notice, based on whether the project ships a binary,
-  publishes a package, or runs as a hosted service. Use whenever the user
-  wants a license audit, an SPDX or third-party notice file, an open-source
-  compliance check, to answer "can we ship this dependency", or to clear an
-  AGPL or copyleft blocker. Also triggers on /audit-licenses with an optional
-  ecosystem and focus.
+  Use whenever the user wants a license audit, an SPDX or third-party notice
+  file, an open-source compliance check, to answer "can we ship this
+  dependency", or to clear an AGPL or copyleft blocker. Builds an accurate
+  license inventory for every dependency in a project (direct and transitive),
+  checks it against an explicit committed policy, generates the attribution
+  artifacts the obligations require (NOTICE, THIRD_PARTY_LICENSES), adds a CI
+  check that fails on a forbidden license, and opens one PR. Covers Node,
+  Python, Rust, Go, Ruby, and PHP, normalizes licenses to SPDX ids, and explains
+  whether copyleft or AGPL is fatal or merely needs a notice, based on whether
+  the project ships a binary, publishes a package, or runs as a hosted service.
+  Also triggers on /audit-licenses with an optional ecosystem and focus.
 argument-hint: "[ecosystem: node|python|rust|go] [focus: inventory|policy|notice|ci|all]"
 ---
 

@@ -1,19 +1,18 @@
 ---
 name: information-gain
 description: >-
-  Finds where a website's pages only repeat what every other source says
-  (manufacturer copy, stock definitions, generic advice) and adds information
-  only this site can provide, drawn from what it already holds: its own data
-  and aggregates, tests, first-hand experience, original photos, usage
-  patterns, and expert input on file. Reads the site and its data first,
-  decides whether the skill applies, sizes which pages can gain something
-  real, adds it through templates so new data keeps adding it, never
-  fabricates experience or numbers, and checks the shared intent registry. Use
-  whenever the user wants information gain, original or unique content, to
+  Use whenever the user wants information gain, original or unique content, to
   stand out from competitors or AI summaries, first-hand experience (E-E-A-T),
-  or to fix thin, commodity, or copied content. Part of the
-  website-discoverability family. Also triggers on /information-gain with an
-  optional site URL and mode.
+  or to fix thin, commodity, or copied content. Finds where a website's pages
+  only repeat what every other source says (manufacturer copy, stock
+  definitions, generic advice) and adds information only this site can provide,
+  drawn from what it already holds: its own data and aggregates, tests,
+  first-hand experience, original photos, usage patterns, and expert input on
+  file. Reads the site and its data first, decides whether the skill applies,
+  sizes which pages can gain something real, adds it through templates so new
+  data keeps adding it, never fabricates experience or numbers, and checks the
+  shared intent registry. Part of the website-discoverability family. Also
+  triggers on /information-gain with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [section or page type]"
 ---
 

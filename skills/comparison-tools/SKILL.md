@@ -1,19 +1,18 @@
 ---
 name: comparison-tools
 description: >-
-  Build a dynamic N-way comparison tool for a website's entities (pick two to
-  four batteries, plans, products, or libraries and see their real attributes
-  aligned, with differences highlighted), with shareable URLs canonicalized to
-  the sorted entity set, a server-rendered tool page that explains how to
-  compare, and curated popular comparisons published as static pages only
-  when they pass a quality gate. Reads the site and its data first, decides
-  whether the skill applies, sizes which sets deserve a page instead of every
-  combination, reuses entity data and comparison pages, and registers intents
-  in the shared ledger so comparisons never cannibalize each other. Use
-  whenever the user wants a compare feature, side-by-side tool, "add to
-  compare", comparison matrix, or shareable comparisons. Part of the
-  website-discoverability family. Also triggers on /comparison-tools with an
-  optional site URL and mode.
+  Use whenever the user wants a compare feature, side-by-side tool, "add to
+  compare", comparison matrix, or shareable comparisons. Build a dynamic N-way
+  comparison tool for a website's entities (pick two to four batteries, plans,
+  products, or libraries and see their real attributes aligned, with differences
+  highlighted), with shareable URLs canonicalized to the sorted entity set, a
+  server-rendered tool page that explains how to compare, and curated popular
+  comparisons published as static pages only when they pass a quality gate.
+  Reads the site and its data first, decides whether the skill applies, sizes
+  which sets deserve a page instead of every combination, reuses entity data and
+  comparison pages, and registers intents in the shared ledger so comparisons
+  never cannibalize each other. Part of the website-discoverability family. Also
+  triggers on /comparison-tools with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [entity type]"
 ---
 

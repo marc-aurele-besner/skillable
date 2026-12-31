@@ -10,7 +10,7 @@ Thank you for helping grow this collection of agent skills.
    - Discoverability skills (the family that `website-discoverability` orchestrates: technical SEO, programmatic content pages, AEO and GEO, internal linking, interactive tools, and discovery channels) start from `templates/discoverability/` instead, which keeps the shared `.discoverability/` ledger, the quality gate against thin or duplicate pages, and the report format every skill in the family uses. Add the new skill to `skills/website-discoverability/references/skill-map.md` too. The shared sections and the duplicated helper scripts are checked by `python3 scripts/sync_discoverability.py`; to change them, edit the template (or the first copy of the script) and run it with `--fix` before you commit.
 2. Edit `SKILL.md`:
    - Set a unique `name` (lowercase, hyphens, max 64 chars) that matches the directory name
-   - Write a specific third-person `description` that includes both **what** the skill does and **when** the agent should use it
+   - Write a specific third-person `description` that opens with **when** the agent should use the skill ("Use whenever the user..."), then says **what** it does
    - Replace the template body with your instructions
 3. Add optional supporting files (`scripts/`, `references/`, `assets/`) only if they add real value.
 4. Add a row to the **Available skills** table in `README.md` (alphabetical):
@@ -39,6 +39,7 @@ Before submitting, verify:
 - [ ] Skill is listed in the README **Available skills** table
 - [ ] `name` is lowercase with hyphens only and matches the directory
 - [ ] `description` is under 1024 characters and written in third person
+- [ ] `description` opens with the trigger ("Use when" or "Use whenever")
 - [ ] `SKILL.md` is under 500 lines
 - [ ] Instructions are actionable: steps, not essays
 - [ ] No secrets, API keys, or environment-specific paths hardcoded

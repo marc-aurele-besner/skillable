@@ -1,15 +1,15 @@
 ---
 name: align-minimum-release-age
 description: >-
-  Align minimum-release-age / dependency-cooldown settings between the package
-  manager (pnpm, npm, Poetry) and the dependency bot (Renovate or similar) to
-  the most conservative of the two, then open a PR. Works on one repo
-  (owner/repo or current origin) or across every repo the user owns or
-  controls. Use whenever the user asks to align minimum release date, sync
-  pnpm minimumReleaseAge with Renovate, match dependency cooldown across
-  tools, stop bot PRs failing because a package is too new, or do that across
-  an org / all their repos. Also triggers on /align-minimum-release-age with
-  an optional repo (or all) and parallel|sequential.
+  Use whenever the user asks to align minimum release date, sync pnpm
+  minimumReleaseAge with Renovate, match dependency cooldown across tools, stop
+  bot PRs failing because a package is too new, or do that across an org / all
+  their repos. Align minimum-release-age / dependency-cooldown settings between
+  the package manager (pnpm, npm, Poetry) and the dependency bot (Renovate or
+  similar) to the most conservative of the two, then open a PR. Works on one
+  repo (owner/repo or current origin) or across every repo the user owns or
+  controls. Also triggers on /align-minimum-release-age with an optional repo
+  (or all) and parallel|sequential.
 argument-hint: "[owner/repo-or-url|all] [parallel|sequential]"
 disable-model-invocation: false
 ---

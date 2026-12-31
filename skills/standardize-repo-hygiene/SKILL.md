@@ -1,20 +1,19 @@
 ---
 name: standardize-repo-hygiene
 description: >-
-  Bring a repository up to a professional standard for outside contributors and
-  for coding agents, governance files, templates, and agent-facing
-  instructions, every one of them filled from the repo's real facts rather
-  than placeholder text. Audits and fills LICENSE, README.md, CONTRIBUTING.md,
-  CODE_OF_CONDUCT.md, SECURITY.md, CODEOWNERS, issue templates (bug, feature,
-  config), a pull request template, .github/FUNDING.yml, .editorconfig,
-  .gitignore, .env.example, AGENTS.md or CLAUDE.md, Dependabot or Renovate
-  config, a release workflow, and a docs/ structure where the project warrants
-  one; then verifies that every command CONTRIBUTING references exists in the
-  manifest, every referenced path resolves, and every template parses. Use
-  whenever the user asks to set up or clean up repository hygiene, add
+  Use whenever the user asks to set up or clean up repository hygiene, add
   CONTRIBUTING/CODE_OF_CONDUCT/SECURITY/CODEOWNERS files, prepare a repo for
   outside contributors or for agents, or standardize governance docs across a
-  repo or an organization.
+  repo or an organization. Bring a repository up to a professional standard for
+  outside contributors and for coding agents, governance files, templates, and
+  agent-facing instructions, every one of them filled from the repo's real facts
+  rather than placeholder text. Audits and fills LICENSE, README.md,
+  CONTRIBUTING.md, CODE_OF_CONDUCT.md, SECURITY.md, CODEOWNERS, issue templates
+  (bug, feature, config), a pull request template, .github/FUNDING.yml,
+  .editorconfig, .gitignore, .env.example, AGENTS.md or CLAUDE.md, Dependabot or
+  Renovate config, a release workflow, and a docs/ structure where the project
+  warrants one; then verifies that every command CONTRIBUTING references exists
+  in the manifest, every referenced path resolves, and every template parses.
 argument-hint: "[repo-path] [scope: full|governance|agent|all]"
 ---
 

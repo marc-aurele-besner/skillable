@@ -1,19 +1,18 @@
 ---
 name: troubleshooting-pages
 description: >-
-  Builds one troubleshooting page per specific symptom or error at stable URLs
-  such as /problems/new-battery-not-working or /errors/e1042, quoting the
-  exact symptom or error text, ranking likely causes, and giving a diagnostic
-  check and a verified fix for each. Finds errors in the codebase itself
-  (error enums, message catalogs, API error types) and symptoms in support
-  tickets, GitHub issues, community threads, search logs, and exported
-  queries, and generates error pages from the code's error registry so new
-  codes get gated pages automatically. Enforces a quality gate and registers
-  each page in the shared intent ledger. Use whenever the user wants
-  troubleshooting pages, error code pages, "not working" pages, or a
-  searchable knowledge base of fixes. Part of the website-discoverability
-  family. Also triggers on /troubleshooting-pages with an optional site URL
-  and mode.
+  Use whenever the user wants troubleshooting pages, error code pages, "not
+  working" pages, or a searchable knowledge base of fixes. Builds one
+  troubleshooting page per specific symptom or error at stable URLs such as
+  /problems/new-battery-not-working or /errors/e1042, quoting the exact symptom
+  or error text, ranking likely causes, and giving a diagnostic check and a
+  verified fix for each. Finds errors in the codebase itself (error enums,
+  message catalogs, API error types) and symptoms in support tickets, GitHub
+  issues, community threads, search logs, and exported queries, and generates
+  error pages from the code's error registry so new codes get gated pages
+  automatically. Enforces a quality gate and registers each page in the shared
+  intent ledger. Part of the website-discoverability family. Also triggers on
+  /troubleshooting-pages with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [product area or error family]"
 ---
 

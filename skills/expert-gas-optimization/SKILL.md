@@ -1,18 +1,17 @@
 ---
 name: expert-gas-optimization
 description: >-
-  Reviews Solidity and EVM contracts for gas cost and onchain efficiency the
-  way a senior protocol engineer would: measures a baseline with forge
-  snapshot and gas reports, finds costs that matter on real call paths
-  (storage packing, repeated SLOAD and SSTORE, calldata, loops, events, custom
-  errors, transient storage, optimizer settings, contract size, L2 data
-  costs), proves each saving by re-measuring in a throwaway worktree, and
-  ranks findings by gas saved with file:line, fix, and trade-off. Security
-  always wins: it never proposes an optimization a security reviewer would
-  flag. Use whenever the user asks to optimize gas, cut transaction costs,
-  reduce deploy size, tune the optimizer, or make a contract cheaper on
-  mainnet or an L2. Also triggers on /expert-gas-optimization with an optional
-  path, contract, or PR.
+  Use whenever the user asks to optimize gas, cut transaction costs, reduce
+  deploy size, tune the optimizer, or make a contract cheaper on mainnet or an
+  L2. Reviews Solidity and EVM contracts for gas cost and onchain efficiency the
+  way a senior protocol engineer would: measures a baseline with forge snapshot
+  and gas reports, finds costs that matter on real call paths (storage packing,
+  repeated SLOAD and SSTORE, calldata, loops, events, custom errors, transient
+  storage, optimizer settings, contract size, L2 data costs), proves each saving
+  by re-measuring in a throwaway worktree, and ranks findings by gas saved with
+  file:line, fix, and trade-off. Security always wins: it never proposes an
+  optimization a security reviewer would flag. Also triggers on
+  /expert-gas-optimization with an optional path, contract, or PR.
 argument-hint: "[path|Contract|pr-url] [--chain mainnet|optimism|base|arbitrum|...] [--focus runtime|deploy|l2]"
 ---
 

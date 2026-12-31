@@ -1,17 +1,16 @@
 ---
 name: how-to-pages
 description: >-
-  Builds step-by-step guides at stable URLs such as
-  /guides/how-to-replace-a-cr2032, one per real task: prerequisites, tools,
-  numbered steps grounded in docs or verified procedures, warnings, the
-  expected result, and what to do if a step fails. Finds tasks in product
-  docs, manuals and instruction fields in the database, support tickets,
-  search logs, exported "how to" queries, and existing tutorials, gives each
-  task one guide, and templates per-entity guides only when the steps
-  genuinely differ. Enforces a quality gate, registers each guide in the
-  shared intent ledger, and is accurate that Google removed HowTo rich results
-  in 2023. Use whenever the user wants how-to guides, tutorials, setup or
-  installation guides, or "how to" SEO content. Part of the
+  Use whenever the user wants how-to guides, tutorials, setup or installation
+  guides, or "how to" SEO content. Builds step-by-step guides at stable URLs
+  such as /guides/how-to-replace-a-cr2032, one per real task: prerequisites,
+  tools, numbered steps grounded in docs or verified procedures, warnings, the
+  expected result, and what to do if a step fails. Finds tasks in product docs,
+  manuals and instruction fields in the database, support tickets, search logs,
+  exported "how to" queries, and existing tutorials, gives each task one guide,
+  and templates per-entity guides only when the steps genuinely differ. Enforces
+  a quality gate, registers each guide in the shared intent ledger, and is
+  accurate that Google removed HowTo rich results in 2023. Part of the
   website-discoverability family. Also triggers on /how-to-pages with an
   optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [task area]"

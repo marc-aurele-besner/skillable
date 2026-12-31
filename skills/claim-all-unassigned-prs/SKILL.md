@@ -1,14 +1,14 @@
 ---
 name: claim-all-unassigned-prs
 description: >-
-  List every GitHub repo the authenticated user can write to, personal repos,
-  every repo in organizations they own, and collaborator or org repos they can
-  push to, check in parallel which ones have open PRs nobody owns yet, and for
-  each of those run claim-unassigned-prs so the user is requested as reviewer on
-  every unassigned PR opened by someone else. Use whenever the user wants to
-  pick up orphaned PRs across all their repos and orgs, assign every unassigned
-  PR to themselves for review, or fan out claim-unassigned-prs. Also triggers on
-  /claim-all-unassigned-prs with optional include-drafts, skip-bots,
+  Use whenever the user wants to pick up orphaned PRs across all their repos and
+  orgs, assign every unassigned PR to themselves for review, or fan out
+  claim-unassigned-prs. List every GitHub repo the authenticated user can write
+  to, personal repos, every repo in organizations they own, and collaborator or
+  org repos they can push to, check in parallel which ones have open PRs nobody
+  owns yet, and for each of those run claim-unassigned-prs so the user is
+  requested as reviewer on every unassigned PR opened by someone else. Also
+  triggers on /claim-all-unassigned-prs with optional include-drafts, skip-bots,
   also-assign, and parallel|sequential.
 argument-hint: "[include-drafts] [skip-bots] [also-assign] [parallel|sequential]"
 disable-model-invocation: false

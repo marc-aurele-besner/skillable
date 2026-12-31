@@ -1,13 +1,13 @@
 ---
 name: fix-all-issues
 description: >-
-  Fix many GitHub issues at once by fanning out one subagent per issue, each in
-  its own isolated git worktree and branch, each running fix-issue and opening
-  its own PR. Takes a list of issue numbers or issue URLs; with no arguments it
-  lists every open, unassigned issue in the current repo without a linked PR and
-  works through all of them. Use whenever the user wants to clear the issue
-  backlog, fix all open issues, fix several issues in parallel, or batch-ship
-  one PR per issue. Also triggers on /fix-all-issues with optional issue
+  Use whenever the user wants to clear the issue backlog, fix all open issues,
+  fix several issues in parallel, or batch-ship one PR per issue. Fix many
+  GitHub issues at once by fanning out one subagent per issue, each in its own
+  isolated git worktree and branch, each running fix-issue and opening its own
+  PR. Takes a list of issue numbers or issue URLs; with no arguments it lists
+  every open, unassigned issue in the current repo without a linked PR and works
+  through all of them. Also triggers on /fix-all-issues with optional issue
   numbers or URLs and parallel|sequential.
 argument-hint: "[#42 43 https://github.com/owner/repo/issues/44 ...] [parallel|sequential]"
 disable-model-invocation: false

@@ -1,20 +1,20 @@
 ---
 name: core-web-vitals
 description: >-
-  Improves Core Web Vitals (LCP, INP, CLS) on the page templates that carry a
-  website's search traffic: maps indexable templates from the shared intent
-  registry, gets per-template field data from the Chrome UX Report, Search
-  Console groups, or the site's own RUM tagged by route, finds each slow
-  template's real cause (LCP image discovery and priority, render-blocking
-  CSS and fonts, slow server response, hydration and long tasks, layout
-  shifts from images, ads, embeds, and late content), and fixes it once in
-  the shared template so every page built from it improves. Reads the site
-  first, decides whether the skill applies, sizes fixes by search pages
-  affected, and adds per-template RUM so new pages are measured. Use
-  whenever the user wants faster search landing pages, sees poor URLs in the
+  Use whenever the user wants faster search landing pages, sees poor URLs in the
   Search Console Core Web Vitals report, or asks whether page speed hurts
-  rankings. Part of the website-discoverability family. Also triggers on
-  /core-web-vitals with an optional site URL and mode.
+  rankings. Improves Core Web Vitals (LCP, INP, CLS) on the page templates that
+  carry a website's search traffic: maps indexable templates from the shared
+  intent registry, gets per-template field data from the Chrome UX Report,
+  Search Console groups, or the site's own RUM tagged by route, finds each slow
+  template's real cause (LCP image discovery and priority, render-blocking CSS
+  and fonts, slow server response, hydration and long tasks, layout shifts from
+  images, ads, embeds, and late content), and fixes it once in the shared
+  template so every page built from it improves. Reads the site first, decides
+  whether the skill applies, sizes fixes by search pages affected, and adds
+  per-template RUM so new pages are measured. Part of the
+  website-discoverability family. Also triggers on /core-web-vitals with an
+  optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [template or metric: lcp|inp|cls]"
 ---
 

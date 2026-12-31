@@ -1,18 +1,18 @@
 ---
 name: zero-result-analysis
 description: >-
-  Find every place a website answers with nothing: empty filter and facet
-  combinations, internal searches with zero results, links and 404 logs pointing
-  at entities the site lacks, and questions no page answers, then decide per
-  case whether to fill the gap with a real page or entry, redirect it, or keep
-  the empty URL out of the index (404, noindex, unlinked). Reads the site and
-  its data first, decides whether the skill applies, sizes the gaps, reuses
-  existing routes and data, gates empty states in code so they never get
-  indexed, and records every decision in the shared intent registry. Use
-  whenever the user mentions empty filter pages, soft 404s, zero-result
+  Use whenever the user mentions empty filter pages, soft 404s, zero-result
   searches, "no results" pages in Google, faceted navigation bloat, or links to
-  items that do not exist. Part of the website-discoverability family. Also
-  triggers on /zero-result-analysis with an optional site URL and mode.
+  items that do not exist. Find every place a website answers with nothing:
+  empty filter and facet combinations, internal searches with zero results,
+  links and 404 logs pointing at entities the site lacks, and questions no page
+  answers, then decide per case whether to fill the gap with a real page or
+  entry, redirect it, or keep the empty URL out of the index (404, noindex,
+  unlinked). Reads the site and its data first, decides whether the skill
+  applies, sizes the gaps, reuses existing routes and data, gates empty states
+  in code so they never get indexed, and records every decision in the shared
+  intent registry. Part of the website-discoverability family. Also triggers on
+  /zero-result-analysis with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [focus: filters|search|missing-entities|questions]"
 ---
 

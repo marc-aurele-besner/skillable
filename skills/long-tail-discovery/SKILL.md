@@ -1,19 +1,18 @@
 ---
 name: long-tail-discovery
 description: >-
-  Find underserved long-tail search intents in the site's own data (Search
-  Console query exports, internal search logs, support tickets, product Q&A,
-  and query patterns repeated across many entities) and route each one to the
-  right page-building skill or to an existing page that should answer it.
-  Reads the site and its data first, clusters real queries with a bundled
+  Use whenever the user wants long-tail keywords, untapped search intents, query
+  mining, content ideas from Search Console or support tickets, or to know which
+  pages to build next. Find underserved long-tail search intents in the site's
+  own data (Search Console query exports, internal search logs, support tickets,
+  product Q&A, and query patterns repeated across many entities) and route each
+  one to the right page-building skill or to an existing page that should answer
+  it. Reads the site and its data first, clusters real queries with a bundled
   read-only script that drops personal data, matches them against the shared
   intent registry so covered intents improve their existing page instead of
-  spawning rivals, sizes each by evidence, and files the rest as planned
-  intents for the owning skill. Use whenever the user
-  wants long-tail keywords, untapped search intents, query mining, content
-  ideas from Search Console or support tickets, or to know which pages to build
-  next. Part of the website-discoverability family. Also triggers on
-  /long-tail-discovery with an optional site URL and mode.
+  spawning rivals, sizes each by evidence, and files the rest as planned intents
+  for the owning skill. Part of the website-discoverability family. Also
+  triggers on /long-tail-discovery with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [data source]"
 ---
 

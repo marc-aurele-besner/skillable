@@ -1,19 +1,19 @@
 ---
 name: expert-dx
 description: >-
-  Reviews a repository, library, SDK, CLI, or HTTP API from the point of view
-  of a developer adopting it for the first time, and reports ranked,
-  evidence-backed findings with exact file:line or URL references and a
-  concrete fix. Measures time-to-first-success by walking the README and
-  quickstart literally, then judges setup and scripts, error messages, API
-  naming and ergonomics, typing and editor support, examples, changelog and
-  migration notes, and the local dev loop. Read-only and advisory: it never
-  edits, pushes, or merges unless asked. Use whenever the user asks for a DX
-  review, developer experience audit, onboarding review, "is this easy to
-  adopt", "review my SDK/CLI/API ergonomics", "would a new contributor get
-  stuck", "check my README quickstart", or wants a second opinion before
-  publishing a package or API. Also triggers on /expert-dx with an optional
-  path, repo URL, or focus.
+  Use whenever the user asks for a DX review, developer experience audit,
+  onboarding review, "is this easy to adopt", "review my SDK/CLI/API
+  ergonomics", "would a new contributor get stuck", "check my README
+  quickstart", or wants a second opinion before publishing a package or API.
+  Reviews a repository, library, SDK, CLI, or HTTP API from the point of view of
+  a developer adopting it for the first time, and reports ranked,
+  evidence-backed findings with exact file:line or URL references and a concrete
+  fix. Measures time-to-first-success by walking the README and quickstart
+  literally, then judges setup and scripts, error messages, API naming and
+  ergonomics, typing and editor support, examples, changelog and migration
+  notes, and the local dev loop. Read-only and advisory: it never edits, pushes,
+  or merges unless asked. Also triggers on /expert-dx with an optional path,
+  repo URL, or focus.
 argument-hint: "[path-or-repo-url] [focus: quickstart|api|errors|types|docs|loop|all]"
 ---
 

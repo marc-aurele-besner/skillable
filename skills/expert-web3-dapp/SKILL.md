@@ -1,19 +1,19 @@
 ---
 name: expert-web3-dapp
 description: >-
-  Reviews the frontend and integration layer of an EVM dApp like a senior web3
-  engineer: wallet connection and account/chain switching, the transaction
-  lifecycle UX (estimate, sign, pending, confirmed, failed, replaced), readable
-  EIP-712 and SIWE signing, revert decoding, gas and fee display, token-amount
-  precision, RPC failover and rate limits, event indexing and reorgs, nonce
-  management, safe approval defaults, and ERC-4337 smart accounts. Detects
-  wagmi/viem, ethers v5/v6, RainbowKit, WalletConnect/Reown, and AA SDKs, then
-  reports verified findings by severity with file:line and a concrete fix.
-  Read-only by default. Use whenever the user asks to review, audit, or
-  sanity-check a dApp, wallet integration, connect button, transaction flow,
-  approval or permit flow, or web3 PR, or asks why transactions hang, show the
-  wrong state, or fail on another chain. Also triggers on /expert-web3-dapp
-  with an optional path, PR, or URL and a focus area.
+  Use whenever the user asks to review, audit, or sanity-check a dApp, wallet
+  integration, connect button, transaction flow, approval or permit flow, or
+  web3 PR, or asks why transactions hang, show the wrong state, or fail on
+  another chain. Reviews the frontend and integration layer of an EVM dApp like
+  a senior web3 engineer: wallet connection and account/chain switching, the
+  transaction lifecycle UX (estimate, sign, pending, confirmed, failed,
+  replaced), readable EIP-712 and SIWE signing, revert decoding, gas and fee
+  display, token-amount precision, RPC failover and rate limits, event indexing
+  and reorgs, nonce management, safe approval defaults, and ERC-4337 smart
+  accounts. Detects wagmi/viem, ethers v5/v6, RainbowKit, WalletConnect/Reown,
+  and AA SDKs, then reports verified findings by severity with file:line and a
+  concrete fix. Read-only by default. Also triggers on /expert-web3-dapp with an
+  optional path, PR, or URL and a focus area.
 argument-hint: "[path|pr-number|url] [focus: wallet|chain|tx|signing|errors|gas|rpc|events|nonce|approvals|aa|all] [--comment]"
 ---
 

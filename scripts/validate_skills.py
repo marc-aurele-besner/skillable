@@ -31,6 +31,8 @@ MAX_DESCRIPTION_LENGTH = 1024
 MAX_COMPATIBILITY_LENGTH = 500
 MAX_SKILL_MD_LINES = 500
 MIN_DESCRIPTION_LENGTH = 40
+# Agents shorten long descriptions from the end, so the trigger has to come early.
+MAX_TRIGGER_OFFSET = 250
 
 GENERIC_NAMES = frozenset({"helper", "utils", "tools", "tool", "misc", "other"})
 
@@ -90,6 +92,7 @@ SECRET_PATTERNS = (
     (re.compile(r"AKIA[0-9A-Z]{16}"), "possible AWS access key"),
 )
 
+TRIGGER_RE = re.compile(r"\buse when(?:ever)?\b", re.IGNORECASE)
 FIRST_PERSON_RE = re.compile(
     r"^(i|i'm|i'll|you|you'll|you can|we|we'll)\b", re.IGNORECASE
 )
@@ -306,12 +309,23 @@ def validate_description(description: object, skill_md: Path, *, is_new: bool) -
                 line=1,
             )
         )
-    if is_new and not re.search(r"\b(use|when|whenever)\b", text, re.IGNORECASE):
+    trigger = TRIGGER_RE.search(text)
+    if trigger is None:
+        if is_new:
+            issues.append(
+                Issue(
+                    skill_md,
+                    "description should include trigger language, preferably first "
+                    "('Use when ...' or 'Use whenever ...')",
+                    line=1,
+                )
+            )
+    elif trigger.start() > MAX_TRIGGER_OFFSET:
         issues.append(
             Issue(
                 skill_md,
-                "description should include trigger language (what the skill does and "
-                "when to use it)",
+                f"description trigger ('{trigger.group(0)}') starts at character "
+                f"{trigger.start()}; move it to the front",
                 line=1,
             )
         )

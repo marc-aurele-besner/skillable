@@ -1,17 +1,17 @@
 ---
 name: topic-clusters
 description: >-
-  Organize a website's existing pages into topic clusters: groups of pages
-  about one subject, each with a hub that links to every member and members
-  that link back to the hub and to their closest siblings. Finds clusters
-  from the site's own taxonomy, data relations, and intent registry, assigns
-  every page to one primary cluster, spots missing hubs and missing member
-  pages, and wires the hub-and-spoke links in templates from a cluster map
-  kept in the repo. Reads the site first, decides whether the skill applies,
-  sizes clusters by pages that pass the quality gate, and uses the shared intent registry so hubs and
-  members never compete for the same query. Use whenever the user wants topic
-  clusters, content hubs, hub and spoke structure, content silos, better
-  topical organization, or to group scattered articles. Part of the
+  Use whenever the user wants topic clusters, content hubs, hub and spoke
+  structure, content silos, better topical organization, or to group scattered
+  articles. Organize a website's existing pages into topic clusters: groups of
+  pages about one subject, each with a hub that links to every member and
+  members that link back to the hub and to their closest siblings. Finds
+  clusters from the site's own taxonomy, data relations, and intent registry,
+  assigns every page to one primary cluster, spots missing hubs and missing
+  member pages, and wires the hub-and-spoke links in templates from a cluster
+  map kept in the repo. Reads the site first, decides whether the skill applies,
+  sizes clusters by pages that pass the quality gate, and uses the shared intent
+  registry so hubs and members never compete for the same query. Part of the
   website-discoverability family. Also triggers on /topic-clusters with an
   optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [topic]"

@@ -1,18 +1,18 @@
 ---
 name: video-seo
 description: >-
-  Make a website's videos discoverable in video results, key moments, and AI
-  answers: a dedicated watch page per important video, VideoObject JSON-LD
-  with stable thumbnails and dates, video sitemaps, transcripts in the HTML,
-  key moments through Clip or SeekToAction markup, captions, and embeds
-  crawlers can detect behind lazy-loading facades. Reads the site and its data
-  first, decides whether video is a real channel for it, sizes the videos
-  worth a watch page, reuses existing players, CMS fields, and caption files,
-  generates pages and markup from the video data so new uploads are covered
-  automatically, and never publishes an unreviewed machine transcript. Use
-  whenever the user mentions video SEO, videos not showing in Google, video
-  rich results, key moments, video sitemaps, transcripts, or YouTube embeds
-  on their site. Part of the website-discoverability family. Also triggers on
+  Use whenever the user mentions video SEO, videos not showing in Google, video
+  rich results, key moments, video sitemaps, transcripts, or YouTube embeds on
+  their site. Make a website's videos discoverable in video results, key
+  moments, and AI answers: a dedicated watch page per important video,
+  VideoObject JSON-LD with stable thumbnails and dates, video sitemaps,
+  transcripts in the HTML, key moments through Clip or SeekToAction markup,
+  captions, and embeds crawlers can detect behind lazy-loading facades. Reads
+  the site and its data first, decides whether video is a real channel for it,
+  sizes the videos worth a watch page, reuses existing players, CMS fields, and
+  caption files, generates pages and markup from the video data so new uploads
+  are covered automatically, and never publishes an unreviewed machine
+  transcript. Part of the website-discoverability family. Also triggers on
   /video-seo with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [video section or playlist]"
 ---

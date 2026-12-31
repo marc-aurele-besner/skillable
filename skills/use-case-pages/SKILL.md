@@ -1,18 +1,17 @@
 ---
 name: use-case-pages
 description: >-
-  Builds pages for specific applications and scenarios at stable URLs such as
-  /uses/car-key-fobs, each explaining what the application needs, which of the
-  site's items fit and why, and what to avoid, all from real data. Finds use
-  cases in "used in" and compatibility relations, device or application
-  tables, tags, case studies, docs, support tickets, search logs, and exported
-  "for X" queries, and builds a page only when the use case has its own
-  requirements and enough matching items. Enforces a quality gate, keeps use
-  cases distinct from audiences and categories, and registers each page in the
-  shared intent ledger. Use whenever the user wants use case pages,
-  application pages, "best X for Y" pages, or solutions by scenario. Part of
-  the website-discoverability family. Also triggers on /use-case-pages with an
-  optional site URL and mode.
+  Use whenever the user wants use case pages, application pages, "best X for Y"
+  pages, or solutions by scenario. Builds pages for specific applications and
+  scenarios at stable URLs such as /uses/car-key-fobs, each explaining what the
+  application needs, which of the site's items fit and why, and what to avoid,
+  all from real data. Finds use cases in "used in" and compatibility relations,
+  device or application tables, tags, case studies, docs, support tickets,
+  search logs, and exported "for X" queries, and builds a page only when the use
+  case has its own requirements and enough matching items. Enforces a quality
+  gate, keeps use cases distinct from audiences and categories, and registers
+  each page in the shared intent ledger. Part of the website-discoverability
+  family. Also triggers on /use-case-pages with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [use case group]"
 ---
 

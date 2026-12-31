@@ -1,19 +1,19 @@
 ---
 name: statistics-pages
 description: >-
-  Build statistics pages computed from the site's own data, such as
-  /statistics/coin-cell-batteries or /statistics/most-compared-batteries, where
-  every number shows its method, population, sample size, and date, with a
+  Use whenever the user wants statistics pages, data-driven facts, numbers
+  people can cite, "how many" or "average" answers, or a stats hub built from
+  their database. Build statistics pages computed from the site's own data, such
+  as /statistics/coin-cell-batteries or /statistics/most-compared-batteries,
+  where every number shows its method, population, sample size, and date, with a
   downloadable table and Dataset JSON-LD. Reads the site and its data first,
   decides whether the data is large and representative enough to say anything,
   sizes which statistics pass a minimum sample threshold, reuses the data layer
   so numbers recompute on every build, never fabricates or rounds a claim beyond
   its data, suppresses small counts from usage logs, and checks the shared
-  intent registry so stats pages never cannibalize entity or list pages. Use
-  whenever the user wants statistics pages, data-driven facts, numbers people
-  can cite, "how many" or "average" answers, or a stats hub built from their
-  database. Part of the website-discoverability family. Also triggers on
-  /statistics-pages with an optional site URL and mode.
+  intent registry so stats pages never cannibalize entity or list pages. Part of
+  the website-discoverability family. Also triggers on /statistics-pages with an
+  optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [entity type or topic]"
 ---
 

@@ -1,18 +1,18 @@
 ---
 name: alternative-pages
 description: >-
-  Builds "alternatives to X" pages at stable URLs such as
-  /alternatives/cr2032, each listing the real substitutes for one product,
-  concept, or solution with why each fits, what changes by switching, and when
-  to stay with the original. Finds subjects and substitutes in explicit
-  database relations (replaces, equivalent to), shared attributes,
-  discontinued items, and "alternative to" or "replacement for" demand, and
-  covers competitors only when the owner agrees. Requires at least three
-  grounded alternatives per page, stays factual about third parties, enforces
-  a quality gate, and registers each page in the shared intent ledger. Use
-  whenever the user wants alternatives pages, replacement or equivalent pages,
-  or "X alternatives" SEO. Part of the website-discoverability family. Also
-  triggers on /alternative-pages with an optional site URL and mode.
+  Use whenever the user wants alternatives pages, replacement or equivalent
+  pages, or "X alternatives" SEO. Builds "alternatives to X" pages at stable
+  URLs such as /alternatives/cr2032, each listing the real substitutes for one
+  product, concept, or solution with why each fits, what changes by switching,
+  and when to stay with the original. Finds subjects and substitutes in explicit
+  database relations (replaces, equivalent to), shared attributes, discontinued
+  items, and "alternative to" or "replacement for" demand, and covers
+  competitors only when the owner agrees. Requires at least three grounded
+  alternatives per page, stays factual about third parties, enforces a quality
+  gate, and registers each page in the shared intent ledger. Part of the
+  website-discoverability family. Also triggers on /alternative-pages with an
+  optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [entity type]"
 ---
 

@@ -1,17 +1,17 @@
 ---
 name: extract-design-system
 description: >-
-  Read a project's design language from source, tokens, light/dark themes,
-  typography, spacing, layout shell, breakpoints, component idioms, icons,
-  motion, and copy tone, and publish it once as a living design-system
-  artifact (a browsable token and component gallery in every theme), plus a
-  short drift report of hard-coded values that bypass the tokens. Other skills
-  such as wireframe-feature can then reuse the published system instead of
-  re-extracting it. Use whenever the user wants to document,
-  extract, audit, or visualize their app's design system, build a style guide or
-  component gallery from the codebase, or prepare a reusable design reference
-  for wireframes, decks, or landing pages. Also triggers on
-  /extract-design-system with an optional focus.
+  Use whenever the user wants to document, extract, audit, or visualize their
+  app's design system, build a style guide or component gallery from the
+  codebase, or prepare a reusable design reference for wireframes, decks, or
+  landing pages. Read a project's design language from source, tokens,
+  light/dark themes, typography, spacing, layout shell, breakpoints, component
+  idioms, icons, motion, and copy tone, and publish it once as a living
+  design-system artifact (a browsable token and component gallery in every
+  theme), plus a short drift report of hard-coded values that bypass the tokens.
+  Other skills such as wireframe-feature can then reuse the published system
+  instead of re-extracting it. Also triggers on /extract-design-system with an
+  optional focus.
 argument-hint: "[focus=tokens|components|all]"
 ---
 

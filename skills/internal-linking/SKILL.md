@@ -1,19 +1,18 @@
 ---
 name: internal-linking
 description: >-
-  Find and add contextual internal links inside page content: in-body links
-  with descriptive anchor text from pages that mention a topic to the one page
-  that owns it, built from a crawl of the site's own link graph and from the
-  entity names, glossary terms, and intents the site already has. Reads the
-  site first, decides whether the skill applies, sizes how many pages and
-  links are worth changing, reuses the content pipeline (Markdown, MDX, CMS
-  rich text, templates), adds links through a rule-based auto-linker with
-  per-page caps or through reviewed edits, and checks the shared intent
-  registry so every anchor points at the page that owns its intent. Use
-  whenever the user wants more internal links, contextual links, better
-  anchor text, link equity spread to weak pages, or an auto-linker for
-  mentions. Part of the website-discoverability family. Also triggers on
-  /internal-linking with an optional site URL and mode.
+  Use whenever the user wants more internal links, contextual links, better
+  anchor text, link equity spread to weak pages, or an auto-linker for mentions.
+  Find and add contextual internal links inside page content: in-body links with
+  descriptive anchor text from pages that mention a topic to the one page that
+  owns it, built from a crawl of the site's own link graph and from the entity
+  names, glossary terms, and intents the site already has. Reads the site first,
+  decides whether the skill applies, sizes how many pages and links are worth
+  changing, reuses the content pipeline (Markdown, MDX, CMS rich text,
+  templates), adds links through a rule-based auto-linker with per-page caps or
+  through reviewed edits, and checks the shared intent registry so every anchor
+  points at the page that owns its intent. Part of the website-discoverability
+  family. Also triggers on /internal-linking with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [section or page type]"
 ---
 

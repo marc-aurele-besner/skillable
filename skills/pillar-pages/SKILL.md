@@ -1,20 +1,19 @@
 ---
 name: pillar-pages
 description: >-
-  Build pillar pages: one comprehensive, indexable entry page per broad topic
-  that answers the head question directly,
-  maps the subtopics with short summaries that link to the deeper pages,
-  includes overview tables and facts drawn from the site's own data, and
-  carries matching Schema.org markup. Reads the site and its clusters first,
-  decides whether the skill applies, sizes how many topics have enough
-  members and data to deserve a pillar, reuses existing layouts and data
-  access, generates the data-driven parts so the pillar grows as new pages
-  and rows arrive, enforces a quality gate, and registers the broad intent in
-  the shared ledger so the pillar never cannibalizes its own member pages.
   Use whenever the user wants pillar pages, cornerstone content, topic hubs,
-  ultimate guides to a subject, or a landing page for a broad topic. Part of
-  the website-discoverability family. Also triggers on /pillar-pages with an
-  optional site URL and mode.
+  ultimate guides to a subject, or a landing page for a broad topic. Build
+  pillar pages: one comprehensive, indexable entry page per broad topic that
+  answers the head question directly, maps the subtopics with short summaries
+  that link to the deeper pages, includes overview tables and facts drawn from
+  the site's own data, and carries matching Schema.org markup. Reads the site
+  and its clusters first, decides whether the skill applies, sizes how many
+  topics have enough members and data to deserve a pillar, reuses existing
+  layouts and data access, generates the data-driven parts so the pillar grows
+  as new pages and rows arrive, enforces a quality gate, and registers the broad
+  intent in the shared ledger so the pillar never cannibalizes its own member
+  pages. Part of the website-discoverability family. Also triggers on
+  /pillar-pages with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [topic]"
 ---
 

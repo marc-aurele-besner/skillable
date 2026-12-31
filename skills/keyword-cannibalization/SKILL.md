@@ -1,20 +1,19 @@
 ---
 name: keyword-cannibalization
 description: >-
-  Find pages on a website that compete for the same search intent and resolve
-  each conflict: one owner per intent, the others retargeted, canonicalized,
-  noindexed, or merged. Guards the family's intent registry, catching
-  duplicate intents in .discoverability/intents.json and on the live site
-  (one query ranking with several URLs in a Search Console export,
-  near-duplicate titles and H1s, overlapping tag and category pages). Reads
-  the site first, works from data the owner can export with no paid SEO APIs,
-  sizes the conflicts that matter, asks before any merge, redirect, or
-  noindex, and fixes the rest in one PR. Use whenever the user mentions
-  keyword cannibalization, pages competing with each other, two URLs ranking
-  for one query, rankings flipping between pages, duplicate intents, or wants
-  to check intents.json for collisions. Part of the website-discoverability
-  family. Also triggers on /keyword-cannibalization with an optional site URL
-  and mode.
+  Use whenever the user mentions keyword cannibalization, pages competing with
+  each other, two URLs ranking for one query, rankings flipping between pages,
+  duplicate intents, or wants to check intents.json for collisions. Find pages
+  on a website that compete for the same search intent and resolve each
+  conflict: one owner per intent, the others retargeted, canonicalized,
+  noindexed, or merged. Guards the family's intent registry, catching duplicate
+  intents in .discoverability/intents.json and on the live site (one query
+  ranking with several URLs in a Search Console export, near-duplicate titles
+  and H1s, overlapping tag and category pages). Reads the site first, works from
+  data the owner can export with no paid SEO APIs, sizes the conflicts that
+  matter, asks before any merge, redirect, or noindex, and fixes the rest in one
+  PR. Part of the website-discoverability family. Also triggers on
+  /keyword-cannibalization with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [search-console-export.csv]"
 ---
 

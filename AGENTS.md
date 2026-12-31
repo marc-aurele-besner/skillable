@@ -33,7 +33,7 @@ The two checks are the whole of CI (`.github/workflows/validate-skills.yml`). Ru
 ## Conventions
 
 - Folder name and frontmatter `name` are identical: lowercase words joined by hyphens, 64 characters at most.
-- `description` is third person, 1024 characters at most, and says both what the skill does and when to use it ("Use whenever...").
+- `description` is third person, 1024 characters at most, and says when to use the skill ("Use whenever..."), then what it does.
 - `SKILL.md` stays within 500 lines. Move detail into `references/`.
 - Write steps, not essays. No secrets and no machine-specific paths.
 - Helper scripts are Python 3, standard library only. `SKILL.md` must say how to run them.

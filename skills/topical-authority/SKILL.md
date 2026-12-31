@@ -1,19 +1,19 @@
 ---
 name: topical-authority
 description: >-
-  Evaluate how completely and coherently a website covers its subject, the
+  Use whenever the user asks about topical authority, topic coverage, subject
+  expertise, becoming the go-to site for a topic, content depth, or a topical
+  map. Evaluate how completely and coherently a website covers its subject, the
   breadth of subtopics, the depth of each, how well related pages link into
   clusters, and whether the expertise behind the content is visible, then
   produce a coverage map, a scored roadmap, and the structural fixes that make
   existing coverage legible (hubs, cluster links, scoping off-topic pages).
-  Reads the site and its data first, derives the subject's shape from the
-  site's own entities and content, uses free exports when they exist and
-  falls back to the site's own data when they do not, never requires paid SEO
-  tools, and routes page building to the right skills through the shared
-  ledger. Use whenever the user asks about topical authority, topic coverage,
-  subject expertise, becoming the go-to site for a topic, content depth, or a
-  topical map. Part of the website-discoverability family. Also triggers on
-  /topical-authority with an optional site URL and mode.
+  Reads the site and its data first, derives the subject's shape from the site's
+  own entities and content, uses free exports when they exist and falls back to
+  the site's own data when they do not, never requires paid SEO tools, and
+  routes page building to the right skills through the shared ledger. Part of
+  the website-discoverability family. Also triggers on /topical-authority with
+  an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [subject]"
 ---
 

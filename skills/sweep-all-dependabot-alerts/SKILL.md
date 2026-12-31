@@ -1,13 +1,13 @@
 ---
 name: sweep-all-dependabot-alerts
 description: >-
-  List every GitHub repo the authenticated user owns or controls, including
-  every repo in organizations they own, find open Dependabot security alerts,
-  and for each affected repo run fix-dependabot-alert (serialized per repo,
-  parallel across repos). Use whenever the user wants a security sweep of all
-  their repos, to remediate Dependabot alerts across an org, or to fan out
-  fix-dependabot-alert. Also triggers on /sweep-all-dependabot-alerts with
-  optional severity filter and parallel|sequential.
+  Use whenever the user wants a security sweep of all their repos, to remediate
+  Dependabot alerts across an org, or to fan out fix-dependabot-alert. List
+  every GitHub repo the authenticated user owns or controls, including every
+  repo in organizations they own, find open Dependabot security alerts, and for
+  each affected repo run fix-dependabot-alert (serialized per repo, parallel
+  across repos). Also triggers on /sweep-all-dependabot-alerts with optional
+  severity filter and parallel|sequential.
 argument-hint: "[critical|high|moderate|low] [parallel|sequential]"
 disable-model-invocation: false
 ---

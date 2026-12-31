@@ -1,18 +1,18 @@
 ---
 name: persona-investor
 description: >-
-  Review a startup, product, or web3 project website through the eyes of a
-  busy angel or VC partner doing a five-minute first pass before a pitch
-  meeting: skim it as they would, think aloud, and report in their voice
-  whether they can say what it does, for whom, and why now; how it differs
-  from competitors; what traction, social proof, and team credibility the
-  site actually shows; whether the business model or tokenomics is clear;
-  the roadmap; the questions they would ask; and whether they would take the
-  meeting, plus the one thing that would change their mind. Read-only, not
-  financial or investment advice. Use whenever the user asks how an investor
-  would see their site, wants a VC or angel first impression, a fundability
-  or pitch-readiness gut check, or asks "would a VC take this meeting". Also
-  triggers on /persona-investor with an optional URL or path.
+  Use whenever the user asks how an investor would see their site, wants a VC or
+  angel first impression, a fundability or pitch-readiness gut check, or asks
+  "would a VC take this meeting". Review a startup, product, or web3 project
+  website through the eyes of a busy angel or VC partner doing a five-minute
+  first pass before a pitch meeting: skim it as they would, think aloud, and
+  report in their voice whether they can say what it does, for whom, and why
+  now; how it differs from competitors; what traction, social proof, and team
+  credibility the site actually shows; whether the business model or tokenomics
+  is clear; the roadmap; the questions they would ask; and whether they would
+  take the meeting, plus the one thing that would change their mind. Read-only,
+  not financial or investment advice. Also triggers on /persona-investor with an
+  optional URL or path.
 argument-hint: "[url | path | route] [task: e.g. 'decide whether to take the pitch meeting']"
 ---
 

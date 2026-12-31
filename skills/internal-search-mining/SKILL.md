@@ -1,20 +1,19 @@
 ---
 name: internal-search-mining
 description: >-
-  Turn what visitors type into a website's own search box into content
-  opportunities: clusters unsuccessful and frequent internal searches
+  Use whenever the user mentions site search logs, internal search data, what
+  users search for on the site, failed searches, or wants content ideas from
+  on-site search. Turn what visitors type into a website's own search box into
+  content opportunities: clusters unsuccessful and frequent internal searches
   (no results, no clicks, refined, exited) into intents, checks which ones the
-  site already answers but hides, and routes the rest to the skills that
-  build pages, with each opportunity's demand counted from the logs. Reads
-  the site first, works from logs and exports the owner already has (Algolia,
-  Typesense, Elasticsearch or OpenSearch, GA4 site search, a searches table,
-  server access logs) with no paid APIs, aggregates and scrubs personal data
-  so no raw query is ever published, and records planned intents in the
-  shared ledger. Use whenever the user mentions site search logs, internal
-  search data, what users search for on the site, failed searches, or wants
-  content ideas from on-site search. Part of the website-discoverability
-  family. Also triggers on /internal-search-mining with an optional site URL
-  and mode.
+  site already answers but hides, and routes the rest to the skills that build
+  pages, with each opportunity's demand counted from the logs. Reads the site
+  first, works from logs and exports the owner already has (Algolia, Typesense,
+  Elasticsearch or OpenSearch, GA4 site search, a searches table, server access
+  logs) with no paid APIs, aggregates and scrubs personal data so no raw query
+  is ever published, and records planned intents in the shared ledger. Part of
+  the website-discoverability family. Also triggers on /internal-search-mining
+  with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [search-log-export]"
 ---
 

@@ -1,19 +1,18 @@
 ---
 name: expert-creator
 description: >-
-  Read the project this skill runs in, work out who and what it is for (its
-  likely domain, audience, stack, and risks), then create a diverse cast of
-  named expert personas, three by default or skillsCount=N, each with a
-  distinct field, background, priorities, voice, and blind spots. Writes the
-  cast to a reusable roster file that any later task can use: experts as
-  reviewers that score the project from their own point of view and give
-  feedback, as advisors, or as workers an agent plays while doing engineering,
-  design, writing, or research tasks for the project. Use whenever the user
-  wants experts, advisors, reviewers, or a panel tailored to this project, asks
-  "who should review this", "make me a team of experts", "create expert
-  personas for this repo", or wants to score a project from several expert
-  viewpoints. Also triggers on /expert-creator with an optional
-  skillsCount=N and an optional focus.
+  Use whenever the user wants experts, advisors, reviewers, or a panel tailored
+  to this project, asks "who should review this", "make me a team of experts",
+  "create expert personas for this repo", or wants to score a project from
+  several expert viewpoints. Read the project this skill runs in, work out who
+  and what it is for (its likely domain, audience, stack, and risks), then
+  create a diverse cast of named expert personas, three by default or
+  skillsCount=N, each with a distinct field, background, priorities, voice, and
+  blind spots. Writes the cast to a reusable roster file that any later task can
+  use: experts as reviewers that score the project from their own point of view
+  and give feedback, as advisors, or as workers an agent plays while doing
+  engineering, design, writing, or research tasks for the project. Also triggers
+  on /expert-creator with an optional skillsCount=N and an optional focus.
 argument-hint: "[skillsCount=3] [focus: review|advise|work|all] [path | url]"
 ---
 

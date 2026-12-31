@@ -1,8 +1,8 @@
 ---
 name: your-skill-name
 description: >-
-  One-line summary of what this skill does. Include trigger terms and scenarios
-  so the agent knows when to apply it. Use third person.
+  Use when <the request that should trigger this skill, in the words a user
+  would type>. <What the skill does, in third person.>
 ---
 
 # Your Skill Name

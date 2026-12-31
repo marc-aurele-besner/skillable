@@ -1,18 +1,18 @@
 ---
 name: generative-engine-optimization
 description: >-
-  Makes a website's pages more useful as sources for AI-generated answers in
-  ChatGPT, Claude, Perplexity, Gemini, Copilot, and AI Overviews by adding
-  what makes a passage worth citing: specific numbers with units and dates,
-  attributable quotes, links to primary sources, visible freshness, and
-  statements no other page makes. Reads the site and its data first, decides
-  whether the skill applies, sizes which pages are too generic to be cited,
-  reuses data the site already holds, keeps every added fact grounded, and
-  checks the shared intent registry so it never cannibalizes another page. Use
-  whenever the user wants GEO, generative engine optimization, LLM or AI
-  search visibility, or to be cited by ChatGPT or Perplexity. Part of the
-  website-discoverability family. Also triggers on
-  /generative-engine-optimization with an optional site URL and mode.
+  Use whenever the user wants GEO, generative engine optimization, LLM or AI
+  search visibility, or to be cited by ChatGPT or Perplexity. Makes a website's
+  pages more useful as sources for AI-generated answers in ChatGPT, Claude,
+  Perplexity, Gemini, Copilot, and AI Overviews by adding what makes a passage
+  worth citing: specific numbers with units and dates, attributable quotes,
+  links to primary sources, visible freshness, and statements no other page
+  makes. Reads the site and its data first, decides whether the skill applies,
+  sizes which pages are too generic to be cited, reuses data the site already
+  holds, keeps every added fact grounded, and checks the shared intent registry
+  so it never cannibalizes another page. Part of the website-discoverability
+  family. Also triggers on /generative-engine-optimization with an optional site
+  URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [section or page type]"
 ---
 

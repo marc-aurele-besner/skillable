@@ -1,6 +1,6 @@
 ---
 name: fix-renovate-pr
-description: Take over a Renovate dependency update PR and make it pass all CI checks, then commit and push the fixes to the PR branch. Use whenever the user provides a GitHub PR URL for a Renovate dependency bump and asks to fix it, make CI pass, or "handle this PR". Also use for major version migrations triggered by Renovate PRs (breaking config changes, API renames, lockfile issues).
+description: Use whenever the user provides a GitHub PR URL for a Renovate dependency bump and asks to fix it, make CI pass, or "handle this PR". Take over a Renovate dependency update PR and make it pass all CI checks, then commit and push the fixes to the PR branch. Also use for major version migrations triggered by Renovate PRs (breaking config changes, API renames, lockfile issues).
 argument-hint: "<github-pr-url>"
 disable-model-invocation: false
 ---

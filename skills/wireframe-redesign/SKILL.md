@@ -1,6 +1,9 @@
 ---
 name: wireframe-redesign
 description: >-
+  Use whenever the user wants to redesign, reskin, or rethink a whole site or
+  app, explore several redesign directions for an existing product, or see every
+  page and feature of their site reimagined before committing to a redesign.
   Redesign an entire existing website or app as one clickable, multi-variant
   prototype published in a single artifact. Inventories every route, page,
   feature, role, and state of the current product, embeds its real content as
@@ -8,12 +11,9 @@ description: >-
   directions that all share one hash router, so any page can be opened in any
   variant. A floating prototype toolbar switches variant, theme, signed-in role,
   and forced state (loading, empty, error), jumps to any page from a sitemap,
-  and opens a side-by-side compare of the same page across variants. Use
-  whenever the user wants to redesign, reskin, or rethink a whole site or app,
-  explore several redesign directions for an existing product, or see every
-  page and feature of their site reimagined before committing to a redesign.
-  Also triggers on /wireframe-redesign with an optional site URL or path,
-  variant count, and direction hints.
+  and opens a side-by-side compare of the same page across variants. Also
+  triggers on /wireframe-redesign with an optional site URL or path, variant
+  count, and direction hints.
 argument-hint: "[site-url-or-path] [variants=4] [direction hints]"
 ---
 

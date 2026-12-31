@@ -1,19 +1,18 @@
 ---
 name: sitemap-optimization
 description: >-
-  Generates dynamic, segmented XML sitemaps for a website: a sitemap index
-  pointing to one sitemap per content type, built from the same data and
-  routes that render the pages, listing only canonical, indexable URLs that
-  return 200, with lastmod taken from real content update times, split under
-  the 50,000 URL and 50 MB limits, and with image, video, news, or hreflang
-  extensions where the site has that content. Reads the site and its data
-  first, decides whether the skill applies, sizes the fixes, reuses the
-  stack's native sitemap API, and checks the shared intent registry so the
-  sitemap agrees with what the site wants indexed. Use whenever the user
-  wants to fix, split, or generate a sitemap, add lastmod, build a sitemap
-  index, or asks why sitemap URLs are not indexed. Part of the
-  website-discoverability family. Also triggers on /sitemap-optimization
-  with an optional site URL and mode.
+  Use whenever the user wants to fix, split, or generate a sitemap, add lastmod,
+  build a sitemap index, or asks why sitemap URLs are not indexed. Generates
+  dynamic, segmented XML sitemaps for a website: a sitemap index pointing to one
+  sitemap per content type, built from the same data and routes that render the
+  pages, listing only canonical, indexable URLs that return 200, with lastmod
+  taken from real content update times, split under the 50,000 URL and 50 MB
+  limits, and with image, video, news, or hreflang extensions where the site has
+  that content. Reads the site and its data first, decides whether the skill
+  applies, sizes the fixes, reuses the stack's native sitemap API, and checks
+  the shared intent registry so the sitemap agrees with what the site wants
+  indexed. Part of the website-discoverability family. Also triggers on
+  /sitemap-optimization with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [segment]"
 ---
 

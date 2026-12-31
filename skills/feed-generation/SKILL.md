@@ -1,19 +1,19 @@
 ---
 name: feed-generation
 description: >-
-  Give a website the feeds that readers, aggregators, search engines, and
-  agents use to follow it: RSS 2.0, Atom, and JSON Feed for posts, changelogs,
-  releases, and newly added entities, with per-section feeds where sections
-  have their own audience, autodiscovery links in every page head, correct
-  content types, stable IDs and dates, and WebSub pings where updates are
-  frequent. Reads the site and its data first, decides whether it has dated
-  content worth following, sizes the useful feeds, reuses the stack's own feed
-  plugin or a route generated from the same data as the pages, and lists only
-  canonical, indexable URLs so feeds never surface thin or duplicate pages.
   Use whenever the user asks for an RSS feed, Atom feed, JSON Feed, blog feed,
   changelog feed, feed autodiscovery, WebSub or PubSubHubbub, or wants new
-  content picked up faster. Part of the website-discoverability family. Also
-  triggers on /feed-generation with an optional site URL and mode.
+  content picked up faster. Give a website the feeds that readers, aggregators,
+  search engines, and agents use to follow it: RSS 2.0, Atom, and JSON Feed for
+  posts, changelogs, releases, and newly added entities, with per-section feeds
+  where sections have their own audience, autodiscovery links in every page
+  head, correct content types, stable IDs and dates, and WebSub pings where
+  updates are frequent. Reads the site and its data first, decides whether it
+  has dated content worth following, sizes the useful feeds, reuses the stack's
+  own feed plugin or a route generated from the same data as the pages, and
+  lists only canonical, indexable URLs so feeds never surface thin or duplicate
+  pages. Part of the website-discoverability family. Also triggers on
+  /feed-generation with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [section]"
 ---
 

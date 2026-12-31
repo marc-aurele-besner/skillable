@@ -1,19 +1,20 @@
 ---
 name: reference-tables
 description: >-
-  Turn a website's structured data into indexable lookup tables and cheat
-  sheets (size charts, specification tables, equivalence and cross-reference
-  charts, code lists) at stable URLs such as /charts/coin-cell-battery-sizes,
-  built as real HTML tables with captions, units, row anchors, and entity
-  links, sortable through progressive enhancement, printable, and marked up
-  with Dataset or Table only where accurate. Reads the site and its data
-  first, decides whether the skill applies, sizes which tables own a distinct
-  intent after the quality gate, reuses existing data and components, avoids
-  duplicating category pages, and registers each intent in the shared ledger.
   Use whenever the user wants a size chart, spec table, cheat sheet, lookup
   table, equivalence chart, printable reference, or wants to replace table
-  images with HTML. Part of the website-discoverability family. Also triggers
-  on /reference-tables with an optional site URL and mode.
+  images with HTML. Turn a website's structured data into indexable lookup
+  tables and cheat sheets (size charts, specification tables, equivalence and
+  cross-reference charts, code lists) at stable URLs such as
+  /charts/coin-cell-battery-sizes, built as real HTML tables with captions,
+  units, row anchors, and entity links, sortable through progressive
+  enhancement, printable, and marked up with Dataset or Table only where
+  accurate. Reads the site and its data first, decides whether the skill
+  applies, sizes which tables own a distinct intent after the quality gate,
+  reuses existing data and components, avoids duplicating category pages, and
+  registers each intent in the shared ledger. Part of the
+  website-discoverability family. Also triggers on /reference-tables with an
+  optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [table topic]"
 ---
 

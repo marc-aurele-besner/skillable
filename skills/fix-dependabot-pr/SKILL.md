@@ -1,6 +1,6 @@
 ---
 name: fix-dependabot-pr
-description: Take over a Dependabot dependency update PR and make it pass all CI checks, then commit and push the fixes to the PR branch. Use whenever the user provides a GitHub PR URL for a Dependabot version bump or security update PR (branch names like dependabot/npm_and_yarn/...) and asks to fix it, make CI pass, or "handle this PR". Also use for major version migrations triggered by Dependabot PRs (breaking config changes, API renames, lockfile issues) and for grouped Dependabot update PRs.
+description: Use whenever the user provides a GitHub PR URL for a Dependabot version bump or security update PR (branch names like dependabot/npm_and_yarn/...) and asks to fix it, make CI pass, or "handle this PR". Take over a Dependabot dependency update PR and make it pass all CI checks, then commit and push the fixes to the PR branch. Also use for major version migrations triggered by Dependabot PRs (breaking config changes, API renames, lockfile issues) and for grouped Dependabot update PRs.
 argument-hint: "<github-pr-url>"
 disable-model-invocation: false
 ---

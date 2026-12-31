@@ -1,20 +1,19 @@
 ---
 name: technical-seo
 description: >-
-  Runs a fast technical audit of a website across nine areas (crawlability,
-  indexability, sitemaps, robots.txt, canonicals, metadata, structured data,
-  Core Web Vitals, and JavaScript rendering), ranks every finding by impact,
-  fixes the cheap critical ones in one PR (stray noindex, blocked
-  resources, broken canonicals, soft 404s, missing titles, a stale sitemap),
-  and routes deeper work to the matching skill in the family with sized
-  backlog entries. Reads the site and its data first, decides whether the
-  skill applies, checks live URLs with a bundled read-only checker, reuses
-  the stack's native APIs, and seeds or updates the shared intent registry
-  so later runs start from a known baseline. Use whenever the user wants a
-  technical SEO audit, a site health check, to know why a site is not
-  showing in Google or AI answers, or a prioritized list of technical
-  fixes. Part of the website-discoverability family. Also triggers on
-  /technical-seo with an optional site URL and mode.
+  Use whenever the user wants a technical SEO audit, a site health check, to
+  know why a site is not showing in Google or AI answers, or a prioritized list
+  of technical fixes. Runs a fast technical audit of a website across nine areas
+  (crawlability, indexability, sitemaps, robots.txt, canonicals, metadata,
+  structured data, Core Web Vitals, and JavaScript rendering), ranks every
+  finding by impact, fixes the cheap critical ones in one PR (stray noindex,
+  blocked resources, broken canonicals, soft 404s, missing titles, a stale
+  sitemap), and routes deeper work to the matching skill in the family with
+  sized backlog entries. Reads the site and its data first, decides whether the
+  skill applies, checks live URLs with a bundled read-only checker, reuses the
+  stack's native APIs, and seeds or updates the shared intent registry so later
+  runs start from a known baseline. Part of the website-discoverability family.
+  Also triggers on /technical-seo with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [area]"
 ---
 

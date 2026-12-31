@@ -1,18 +1,18 @@
 ---
 name: citation-optimization
 description: >-
-  Makes a website's factual claims easy to verify and attribute, so people,
-  journalists, and AI assistants can check a number and cite the exact
-  passage: claims with units, scope, and an as-of date; inline links to
-  primary sources; stable anchor IDs on sections, tables, and figures;
-  permalinks and versioned data; a "cite this page" block on data pages; and
-  matching citation, dateModified, and Dataset markup. Reads the site and its
-  data first, decides whether the skill applies, sizes the claims that need
-  it, generates attribution from data, never invents a source, and checks the
-  shared intent registry. Use whenever the user wants citation optimization,
-  citable content, source links, references, attribution, fact verification,
-  or "cite this page". Part of the website-discoverability family. Also
-  triggers on /citation-optimization with an optional site URL and mode.
+  Use whenever the user wants citation optimization, citable content, source
+  links, references, attribution, fact verification, or "cite this page". Makes
+  a website's factual claims easy to verify and attribute, so people,
+  journalists, and AI assistants can check a number and cite the exact passage:
+  claims with units, scope, and an as-of date; inline links to primary sources;
+  stable anchor IDs on sections, tables, and figures; permalinks and versioned
+  data; a "cite this page" block on data pages; and matching citation,
+  dateModified, and Dataset markup. Reads the site and its data first, decides
+  whether the skill applies, sizes the claims that need it, generates
+  attribution from data, never invents a source, and checks the shared intent
+  registry. Part of the website-discoverability family. Also triggers on
+  /citation-optimization with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [section or page type]"
 ---
 

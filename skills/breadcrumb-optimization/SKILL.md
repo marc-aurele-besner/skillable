@@ -1,19 +1,19 @@
 ---
 name: breadcrumb-optimization
 description: >-
-  Add or fix breadcrumbs: a visible, accessible trail on every page below the
-  home page that reflects the site's real hierarchy (home, section, category,
-  page), built from the data model and routes rather than raw URL segments,
-  with one primary path per page and matching Schema.org BreadcrumbList
-  JSON-LD. Reads the site first, decides whether the skill applies, sizes the
-  templates and URLs affected, reuses existing layouts and navigation data,
-  implements one breadcrumb component per stack with the framework's own
-  APIs, and keeps trails pointing at the pages that own each level's intent
-  in the shared registry. Use whenever the user mentions breadcrumbs,
-  BreadcrumbList, breadcrumb rich results, hierarchical navigation, wrong or
-  missing breadcrumbs, or where-am-I navigation. Part of the
-  website-discoverability family. Also triggers on /breadcrumb-optimization
-  with an optional site URL and mode.
+  Use whenever the user mentions breadcrumbs, BreadcrumbList, breadcrumb rich
+  results, hierarchical navigation, wrong or missing breadcrumbs, or where-am-I
+  navigation. Add or fix breadcrumbs: a visible, accessible trail on every page
+  below the home page that reflects the site's real hierarchy (home, section,
+  category, page), built from the data model and routes rather than raw URL
+  segments, with one primary path per page and matching Schema.org
+  BreadcrumbList JSON-LD. Reads the site first, decides whether the skill
+  applies, sizes the templates and URLs affected, reuses existing layouts and
+  navigation data, implements one breadcrumb component per stack with the
+  framework's own APIs, and keeps trails pointing at the pages that own each
+  level's intent in the shared registry. Part of the website-discoverability
+  family. Also triggers on /breadcrumb-optimization with an optional site URL
+  and mode.
 argument-hint: "[site-url] [mode: audit|implement] [section]"
 ---
 

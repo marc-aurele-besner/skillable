@@ -1,15 +1,15 @@
 ---
 name: persona-your-persona
 description: >-
-  Review a website, web app, or dApp through the eyes of <one-line persona>:
-  actually use it as they would, think aloud, and report in their own voice
-  what they liked, what they disliked, where they got stuck, what they did not
-  understand, and whether they would come back, every point tied to the page
-  and step where it happened, ranked by impact. Read-only. Use whenever the
-  user asks how <persona> would see their site, wants a <persona> review,
-  user test, first-impression or gut check from <persona>'s point of view, or
-  asks "would <persona> get this". Also triggers on /persona-your-persona with
-  an optional URL or path.
+  Use whenever the user asks how <persona> would see their site, wants a
+  <persona> review, user test, first-impression or gut check from <persona>'s
+  point of view, or asks "would <persona> get this". Review a website, web app,
+  or dApp through the eyes of <one-line persona>: actually use it as they would,
+  think aloud, and report in their own voice what they liked, what they
+  disliked, where they got stuck, what they did not understand, and whether they
+  would come back, every point tied to the page and step where it happened,
+  ranked by impact. Read-only. Also triggers on /persona-your-persona with an
+  optional URL or path.
 argument-hint: "[url | path | route] [task: what the persona is trying to do]"
 ---
 

@@ -1,16 +1,16 @@
 ---
 name: review-pull-request
 description: >-
-  Review a pull request the way a careful senior reviewer would: read the
-  repo's own rules first, classify the risk of what changed, then check
-  correctness, test coverage, security, data and migrations, API contracts,
-  performance, and observability, verifying every candidate finding against
-  the surrounding code before it is reported, so the review contains only
-  defects with a concrete failure scenario, ranked most severe first. Use
-  whenever the user asks to review, audit, check, sanity-check, or give
-  feedback on a PR, a diff, or a branch before it is merged, and optionally
-  post the findings as a GitHub review or comment. Also triggers on
-  /review-pull-request with an optional PR number or URL.
+  Use whenever the user asks to review, audit, check, sanity-check, or give
+  feedback on a PR, a diff, or a branch before it is merged, and optionally post
+  the findings as a GitHub review or comment. Review a pull request the way a
+  careful senior reviewer would: read the repo's own rules first, classify the
+  risk of what changed, then check correctness, test coverage, security, data
+  and migrations, API contracts, performance, and observability, verifying every
+  candidate finding against the surrounding code before it is reported, so the
+  review contains only defects with a concrete failure scenario, ranked most
+  severe first. Also triggers on /review-pull-request with an optional PR number
+  or URL.
 argument-hint: "[pr-number-or-url] [--comment]"
 ---
 

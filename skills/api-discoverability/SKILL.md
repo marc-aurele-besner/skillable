@@ -1,19 +1,19 @@
 ---
 name: api-discoverability
 description: >-
-  Make a site's public API easy for developers, search engines, and AI agents to
-  find: indexable, server-rendered API reference and guide pages, an OpenAPI
-  description at a stable URL, /.well-known/api-catalog (RFC 9727), Link rel
-  service-desc headers, examples, and a changelog with a feed. Only for APIs the
-  owner already offers publicly: it filters internal endpoints out of everything
-  it publishes. Reads the site and code first, decides whether the skill
-  applies, sizes the gaps, generates docs from the spec the code produces, gates
-  thin reference pages out of the index, and registers each page's intent in the
-  shared ledger. Use whenever the user mentions API docs SEO, publishing OpenAPI
-  or Swagger, developer portal discoverability, api-catalog, .well-known, or
-  making an API findable by AI agents. Part of the website-discoverability
-  family. Also triggers on /api-discoverability with an optional site URL and
-  mode.
+  Use whenever the user mentions API docs SEO, publishing OpenAPI or Swagger,
+  developer portal discoverability, api-catalog, .well-known, or making an API
+  findable by AI agents. Make a site's public API easy for developers, search
+  engines, and AI agents to find: indexable, server-rendered API reference and
+  guide pages, an OpenAPI description at a stable URL, /.well-known/api-catalog
+  (RFC 9727), Link rel service-desc headers, examples, and a changelog with a
+  feed. Only for APIs the owner already offers publicly: it filters internal
+  endpoints out of everything it publishes. Reads the site and code first,
+  decides whether the skill applies, sizes the gaps, generates docs from the
+  spec the code produces, gates thin reference pages out of the index, and
+  registers each page's intent in the shared ledger. Part of the
+  website-discoverability family. Also triggers on /api-discoverability with an
+  optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [api base path or spec file]"
 ---
 

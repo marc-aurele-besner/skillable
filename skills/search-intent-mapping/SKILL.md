@@ -1,19 +1,19 @@
 ---
 name: search-intent-mapping
 description: >-
-  Map every indexable page of a website to the one search intent it serves
-  (informational, commercial, navigational, transactional), map the site's
-  queries to those intents, and fix the mismatches: pages whose format does
-  not fit the intent they rank for, intents with no page, and intents served
-  twice. Reads the site and its data first, classifies queries from free
-  exports (Search Console, internal search) by their modifiers and falls back
-  to the site's routes and content when no query data exists, builds or cleans
-  .discoverability/intents.json, aligns titles, H1s, and opening blocks with
-  the intent each page actually wins, and routes missing intents to the skills
-  that build them. Use whenever the user asks about search intent, intent
-  mapping, the buyer journey in search, why the wrong page ranks, or wants the
-  intent registry built. Part of the website-discoverability family. Also
-  triggers on /search-intent-mapping with an optional site URL and mode.
+  Use whenever the user asks about search intent, intent mapping, the buyer
+  journey in search, why the wrong page ranks, or wants the intent registry
+  built. Map every indexable page of a website to the one search intent it
+  serves (informational, commercial, navigational, transactional), map the
+  site's queries to those intents, and fix the mismatches: pages whose format
+  does not fit the intent they rank for, intents with no page, and intents
+  served twice. Reads the site and its data first, classifies queries from free
+  exports (Search Console, internal search) by their modifiers and falls back to
+  the site's routes and content when no query data exists, builds or cleans
+  .discoverability/intents.json, aligns titles, H1s, and opening blocks with the
+  intent each page actually wins, and routes missing intents to the skills that
+  build them. Part of the website-discoverability family. Also triggers on
+  /search-intent-mapping with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [section]"
 ---
 

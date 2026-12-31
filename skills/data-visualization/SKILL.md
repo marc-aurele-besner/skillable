@@ -1,19 +1,19 @@
 ---
 name: data-visualization
 description: >-
-  Turn a website's own datasets into accessible charts, graphs, and visual
-  references (distributions, trends, size and spec plots, timelines) that are
-  rendered as static SVG at build time or on the server, each with a text
-  summary, the underlying data table, an image fallback for image search, and
-  Dataset or ImageObject markup only where accurate. Reads the site and its
-  data first, decides whether the skill applies, sizes which charts reveal
-  something a table or sentence does not, reuses existing data and design
-  tokens, places charts on the pages that own their intent before creating
-  new ones, and registers intents in the shared ledger. Use whenever the user
-  wants charts, graphs, infographics, data visualizations, visual references,
-  or wants existing JavaScript-only or image-only charts made accessible and
-  indexable. Part of the website-discoverability family. Also triggers on
-  /data-visualization with an optional site URL and mode.
+  Use whenever the user wants charts, graphs, infographics, data visualizations,
+  visual references, or wants existing JavaScript-only or image-only charts made
+  accessible and indexable. Turn a website's own datasets into accessible
+  charts, graphs, and visual references (distributions, trends, size and spec
+  plots, timelines) that are rendered as static SVG at build time or on the
+  server, each with a text summary, the underlying data table, an image fallback
+  for image search, and Dataset or ImageObject markup only where accurate. Reads
+  the site and its data first, decides whether the skill applies, sizes which
+  charts reveal something a table or sentence does not, reuses existing data and
+  design tokens, places charts on the pages that own their intent before
+  creating new ones, and registers intents in the shared ledger. Part of the
+  website-discoverability family. Also triggers on /data-visualization with an
+  optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [dataset or question]"
 ---
 

@@ -1,15 +1,15 @@
 ---
 name: wireframe-logo-design
 description: >-
-  Turn a logo idea into several logo directions, each a set of 8 logo concepts
-  shown as a standalone mark and a horizontal lockup (mark plus wordmark), built
-  from the current project's own colors, fonts, radii, and light/dark themes.
-  Publishes every direction together in one Design canvas (one artboard per
-  direction) or, without a canvas type, a single fallback page. Use whenever the
-  user wants to design, sketch, explore, or mock up a logo, app icon, mark,
-  wordmark, or lockup for their product, compare logo directions, or see a logo
-  set in their app's look. Also triggers on /wireframe-logo-design with the idea
-  and an optional direction count.
+  Use whenever the user wants to design, sketch, explore, or mock up a logo, app
+  icon, mark, wordmark, or lockup for their product, compare logo directions, or
+  see a logo set in their app's look. Turn a logo idea into several logo
+  directions, each a set of 8 logo concepts shown as a standalone mark and a
+  horizontal lockup (mark plus wordmark), built from the current project's own
+  colors, fonts, radii, and light/dark themes. Publishes every direction
+  together in one Design canvas (one artboard per direction) or, without a
+  canvas type, a single fallback page. Also triggers on /wireframe-logo-design
+  with the idea and an optional direction count.
 argument-hint: "<logo-idea> [directions=3]"
 ---
 

@@ -1,17 +1,17 @@
 ---
 name: add-missing-tests
 description: >-
-  Finds code in a repository that has no real test coverage, writes
-  behavior-level tests for it, and opens one PR with the coverage delta.
-  Detects the project's own test framework and coverage tooling from its
-  manifests (pytest-cov, vitest or jest, go test -cover, cargo-llvm-cov), or
-  falls back to a bundled static heuristic that lists exported symbols no test
-  references. Prioritizes business logic, error and edge paths,
-  security-sensitive code, and recently changed code, then writes
-  deterministic tests in the repo's own style and proves the suite stays
-  green. Use whenever the user asks to add missing tests, raise coverage, find
-  untested code, write unit tests for a module, or asks what is not covered.
-  Also triggers on /add-missing-tests with an optional path and focus.
+  Use whenever the user asks to add missing tests, raise coverage, find untested
+  code, write unit tests for a module, or asks what is not covered. Finds code
+  in a repository that has no real test coverage, writes behavior-level tests
+  for it, and opens one PR with the coverage delta. Detects the project's own
+  test framework and coverage tooling from its manifests (pytest-cov, vitest or
+  jest, go test -cover, cargo-llvm-cov), or falls back to a bundled static
+  heuristic that lists exported symbols no test references. Prioritizes business
+  logic, error and edge paths, security-sensitive code, and recently changed
+  code, then writes deterministic tests in the repo's own style and proves the
+  suite stays green. Also triggers on /add-missing-tests with an optional path
+  and focus.
 argument-hint: "[path-or-module] [focus: business-logic|errors|security|recent|all]"
 ---
 

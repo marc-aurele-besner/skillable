@@ -1,18 +1,19 @@
 ---
 name: audience-pages
 description: >-
-  Build pages tailored to a specific profession, audience, or experience level,
-  such as /for/locksmiths, /for/hearing-aid-users, or /learn/beginners, where
-  each page shows the subset of entities, tasks, terminology, and content that
-  genuinely differs for that audience. Reads the site and its data first,
-  decides whether audiences really need different content or would only get a
-  name-swapped page, sizes how many audiences have enough audience-specific
-  material, generates pages from a reviewed audience map, gates out
-  near-duplicates, and checks the shared intent registry so audience pages
-  never compete with use-case pages. Use whenever the user wants pages for professions, industries,
-  personas, roles, beginners or experts, "X for Y people" landing pages, or
-  audience segmentation for search. Part of the website-discoverability family.
-  Also triggers on /audience-pages with an optional site URL and mode.
+  Use whenever the user wants pages for professions, industries, personas,
+  roles, beginners or experts, "X for Y people" landing pages, or audience
+  segmentation for search. Build pages tailored to a specific profession,
+  audience, or experience level, such as /for/locksmiths,
+  /for/hearing-aid-users, or /learn/beginners, where each page shows the subset
+  of entities, tasks, terminology, and content that genuinely differs for that
+  audience. Reads the site and its data first, decides whether audiences really
+  need different content or would only get a name-swapped page, sizes how many
+  audiences have enough audience-specific material, generates pages from a
+  reviewed audience map, gates out near-duplicates, and checks the shared intent
+  registry so audience pages never compete with use-case pages. Part of the
+  website-discoverability family. Also triggers on /audience-pages with an
+  optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [audience]"
 ---
 

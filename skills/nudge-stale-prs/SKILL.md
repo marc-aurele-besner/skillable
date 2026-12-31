@@ -1,17 +1,17 @@
 ---
 name: nudge-stale-prs
 description: >-
-  List every GitHub repo the authenticated user has write access to, including
-  personal repos, every repo in organizations they own, and collaborator repos
-  they can push to, find open pull requests older than 2 days, and have the
-  running agent GitHub user (cursor[bot], claude[bot], or Codex) tag the human
-  in a comment asking them to review and merge. Use whenever the user wants a
-  reminder on forgotten PRs that do not show in GitHub notifications (including
-  PRs they authored), to ping stale pull requests across their fleet, or to fan
-  out a review/merge nudge. Also triggers on /nudge-stale-prs with optional age,
-  include-bots, and parallel|sequential. Dry-run by default: posts nothing until
-  the user confirms the candidate list. Never comment as the same user being
-  tagged, GitHub drops self-mentions.
+  Use whenever the user wants a reminder on forgotten PRs that do not show in
+  GitHub notifications (including PRs they authored), to ping stale pull
+  requests across their fleet, or to fan out a review/merge nudge. List every
+  GitHub repo the authenticated user has write access to, including personal
+  repos, every repo in organizations they own, and collaborator repos they can
+  push to, find open pull requests older than 2 days, and have the running agent
+  GitHub user (cursor[bot], claude[bot], or Codex) tag the human in a comment
+  asking them to review and merge. Also triggers on /nudge-stale-prs with
+  optional age, include-bots, and parallel|sequential. Dry-run by default: posts
+  nothing until the user confirms the candidate list. Never comment as the same
+  user being tagged, GitHub drops self-mentions.
 argument-hint: "[days] [include-bots] [parallel|sequential] [confirm]"
 disable-model-invocation: false
 ---

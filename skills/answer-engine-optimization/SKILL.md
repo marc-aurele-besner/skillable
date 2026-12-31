@@ -1,18 +1,18 @@
 ---
 name: answer-engine-optimization
 description: >-
-  Rewrites the openings of a website's existing pages so each identifiable
-  question gets a concise, direct answer that search features and AI
-  assistants can lift: an answer-first sentence under the right heading, a
-  list or table when the answer is one, question-shaped H2s where they fit,
-  and FAQPage or QAPage markup only for visible Q&As. Reads the site and its
-  data first, decides whether the skill applies, sizes how many pages bury or
-  lack an answer, fixes generated templates so new rows get answers too, keeps
-  every answer grounded, and checks the shared intent registry. Use whenever
-  the user wants AEO, answer engine optimization, featured snippets, direct
-  answers, People Also Ask, or pages quoted in AI Overviews, ChatGPT,
-  Perplexity, or Copilot. Part of the website-discoverability family. Also
-  triggers on /answer-engine-optimization with an optional site URL and mode.
+  Use whenever the user wants AEO, answer engine optimization, featured
+  snippets, direct answers, People Also Ask, or pages quoted in AI Overviews,
+  ChatGPT, Perplexity, or Copilot. Rewrites the openings of a website's existing
+  pages so each identifiable question gets a concise, direct answer that search
+  features and AI assistants can lift: an answer-first sentence under the right
+  heading, a list or table when the answer is one, question-shaped H2s where
+  they fit, and FAQPage or QAPage markup only for visible Q&As. Reads the site
+  and its data first, decides whether the skill applies, sizes how many pages
+  bury or lack an answer, fixes generated templates so new rows get answers too,
+  keeps every answer grounded, and checks the shared intent registry. Part of
+  the website-discoverability family. Also triggers on
+  /answer-engine-optimization with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [section or page type]"
 ---
 

@@ -1,17 +1,17 @@
 ---
 name: wireframe-email-design
 description: >-
-  Redesign the emails a product sends (welcome, receipt, password reset,
-  invite, digest, newsletter) as several variants built from the project's own
-  colors, fonts, logo, and voice. Finds the current templates and what triggers
-  them, then writes each variant as a real HTML email and shows it next to
-  today's version in one board: the inbox list, desktop and phone, dark mode,
-  images blocked, and no style block. A script checks each email for what Gmail
-  and Outlook break. Use whenever the user wants to design, redesign, improve,
-  mock up, or compare an email template, a transactional or lifecycle email, a
-  newsletter layout, a subject line and preview text, or asks why their emails
-  look bad in dark mode or Outlook. Also triggers on /wireframe-email-design
-  with optional emails and a variant count.
+  Use whenever the user wants to design, redesign, improve, mock up, or compare
+  an email template, a transactional or lifecycle email, a newsletter layout, a
+  subject line and preview text, or asks why their emails look bad in dark mode
+  or Outlook. Redesign the emails a product sends (welcome, receipt, password
+  reset, invite, digest, newsletter) as several variants built from the
+  project's own colors, fonts, logo, and voice. Finds the current templates and
+  what triggers them, then writes each variant as a real HTML email and shows it
+  next to today's version in one board: the inbox list, desktop and phone, dark
+  mode, images blocked, and no style block. A script checks each email for what
+  Gmail and Outlook break. Also triggers on /wireframe-email-design with
+  optional emails and a variant count.
 argument-hint: "[emails] [variants=3]"
 ---
 

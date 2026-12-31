@@ -1,17 +1,17 @@
 ---
 name: fleet-health-dashboard
 description: >-
-  List every GitHub repo the authenticated user owns or controls, including
-  every repo in organizations they own, collect each repo's health signals in
-  parallel (open Dependabot/Renovate PRs, unassigned and stale PRs, Dependabot
-  alerts by severity, default-branch CI status, pinned Node version, last push),
-  and publish them as one live dashboard whose rows live in a shared database so
+  Use whenever the user wants an overview, status board, or morning dashboard of
+  all their repos, to see which repos need attention, to track security alerts
+  and bot PRs across orgs, or to refresh an existing fleet dashboard. List every
+  GitHub repo the authenticated user owns or controls, including every repo in
+  organizations they own, collect each repo's health signals in parallel (open
+  Dependabot/Renovate PRs, unassigned and stale PRs, Dependabot alerts by
+  severity, default-branch CI status, pinned Node version, last push), and
+  publish them as one live dashboard whose rows live in a shared database so
   later refreshes update data instead of rebuilding the page. Each row suggests
-  the fleet skill that fixes it. Can be refreshed on a schedule. Use whenever the
-  user wants an overview, status board, or morning dashboard of all their repos,
-  to see which repos need attention, to track security alerts and bot PRs across
-  orgs, or to refresh an existing fleet dashboard. Also triggers on
-  /fleet-health-dashboard with optional refresh, schedule, or an org filter.
+  the fleet skill that fixes it. Can be refreshed on a schedule. Also triggers
+  on /fleet-health-dashboard with optional refresh, schedule, or an org filter.
 argument-hint: "[refresh|schedule] [org=<name>]"
 ---
 

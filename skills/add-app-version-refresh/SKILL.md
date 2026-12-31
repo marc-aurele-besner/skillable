@@ -1,19 +1,19 @@
 ---
 name: add-app-version-refresh
 description: >-
-  Makes open browser tabs notice that a new deployment went live and react
-  safely, then opens a PR: a build identity baked into the client, a no-store
-  version endpoint with force-refresh levers, visibility-aware checks, an
-  "update available" banner with snooze, a silent reload for long-hidden idle
-  tabs, a full-screen "updating" page for mandatory updates, recovery from
-  stale-build errors (missing chunks, missing server actions), a reload loop
-  guard and cache-bust fallback, and drafts, scroll and uploads kept across the
-  reload. Works with any stack (Next.js, Vite, SvelteKit, Nuxt, Remix, Astro,
-  Angular, Gatsby, static sites, server-rendered apps) and reuses what the
-  framework already does. Use whenever the user wants to detect new app
-  versions, prompt or force users to refresh after a deploy, fix
-  ChunkLoadError or "Server Action not found" after deploys, handle version
-  skew, or add an update banner. Also triggers on /add-app-version-refresh.
+  Use whenever the user wants to detect new app versions, prompt or force users
+  to refresh after a deploy, fix ChunkLoadError or "Server Action not found"
+  after deploys, handle version skew, or add an update banner. Makes open
+  browser tabs notice that a new deployment went live and react safely, then
+  opens a PR: a build identity baked into the client, a no-store version
+  endpoint with force-refresh levers, visibility-aware checks, an "update
+  available" banner with snooze, a silent reload for long-hidden idle tabs, a
+  full-screen "updating" page for mandatory updates, recovery from stale-build
+  errors (missing chunks, missing server actions), a reload loop guard and
+  cache-bust fallback, and drafts, scroll and uploads kept across the reload.
+  Works with any stack (Next.js, Vite, SvelteKit, Nuxt, Remix, Astro, Angular,
+  Gatsby, static sites, server-rendered apps) and reuses what the framework
+  already does. Also triggers on /add-app-version-refresh.
 argument-hint: "[scope: detect|ask|force|all]"
 ---
 

@@ -1,18 +1,19 @@
 ---
 name: related-content
 description: >-
-  Add or fix a generated related-content block on detail pages (related
-  products, similar entities, related guides, "people also compare") that
-  recommends a capped set of genuinely relevant pages, scored from shared
-  attributes, tags, categories, co-occurrence data the site already has, or
-  existing embeddings, rendered on the server as plain, descriptive links. Reads the site first, decides whether the skill applies, sizes how
-  many pages get a useful block, reuses existing data and components, computes
+  Use whenever the user wants related posts, similar products, you may also
+  like, more like this, recommendations between pages, or a better
+  related-articles widget. Add or fix a generated related-content block on
+  detail pages (related products, similar entities, related guides, "people also
+  compare") that recommends a capped set of genuinely relevant pages, scored
+  from shared attributes, tags, categories, co-occurrence data the site already
+  has, or existing embeddings, rendered on the server as plain, descriptive
+  links. Reads the site first, decides whether the skill applies, sizes how many
+  pages get a useful block, reuses existing data and components, computes
   relatedness at build time or on request so new pages join automatically, and
   uses the shared intent registry to link only to pages that pass the quality
-  gate. Use whenever the user wants related posts, similar products, you may
-  also like, more like this, recommendations between pages, or a better
-  related-articles widget. Part of the website-discoverability family. Also
-  triggers on /related-content with an optional site URL and mode.
+  gate. Part of the website-discoverability family. Also triggers on
+  /related-content with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [page type]"
 ---
 

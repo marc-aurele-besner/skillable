@@ -1,17 +1,17 @@
 ---
 name: architecture-map
 description: >-
-  Map a codebase into an interactive architecture explainer, split the repo
-  into modules, explore each one with parallel read-only subagents, then
-  synthesize a published page with a system context diagram, a module
-  dependency graph derived from real imports, sequence diagrams for the key
-  request and data flows, the data model, a guided tour of the most important
-  files with permalinks to exact lines, and a hotspot and risk map from git
-  history. Diagrams are inline SVG that work in light and dark themes. Use
-  whenever the user wants to understand, document, onboard onto, or explain an
-  unfamiliar codebase, see how a system fits together, prepare for a large
-  refactor, or produce an architecture overview for a team. Also triggers on
-  /architecture-map with an optional focus area.
+  Use whenever the user wants to understand, document, onboard onto, or explain
+  an unfamiliar codebase, see how a system fits together, prepare for a large
+  refactor, or produce an architecture overview for a team. Map a codebase into
+  an interactive architecture explainer, split the repo into modules, explore
+  each one with parallel read-only subagents, then synthesize a published page
+  with a system context diagram, a module dependency graph derived from real
+  imports, sequence diagrams for the key request and data flows, the data model,
+  a guided tour of the most important files with permalinks to exact lines, and
+  a hotspot and risk map from git history. Diagrams are inline SVG that work in
+  light and dark themes. Also triggers on /architecture-map with an optional
+  focus area.
 argument-hint: "[focus=<area|flow|refactor:<path>>]"
 ---
 

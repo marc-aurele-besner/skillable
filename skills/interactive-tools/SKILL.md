@@ -1,19 +1,19 @@
 ---
 name: interactive-tools
 description: >-
-  Find the generators, validators, selectors, checkers, and formatters a
-  website's own data and domain make possible (a part-number validator, a
-  compatibility checker, a label or snippet generator, a "find the right X by
-  requirements" selector) and build each as a server-rendered tool page with an
-  explanation, rules or sources, a worked example, shareable URL state, and
-  tests. Reads the site and its data first, decides whether the skill applies,
-  sizes which tools pass the quality gate, reuses existing data and
-  components, keeps visitor input private, canonicalizes result URLs to the
-  tool page, and registers each intent in the shared ledger. Use whenever the
-  user wants free tools, utilities, a checker, validator, generator, or
-  selector, or tool-led SEO that gives visitors a reason to come even when AI
-  answers the question. Part of the website-discoverability family. Also
-  triggers on /interactive-tools with an optional site URL and mode.
+  Use whenever the user wants free tools, utilities, a checker, validator,
+  generator, or selector, or tool-led SEO that gives visitors a reason to come
+  even when AI answers the question. Find the generators, validators, selectors,
+  checkers, and formatters a website's own data and domain make possible (a
+  part-number validator, a compatibility checker, a label or snippet generator,
+  a "find the right X by requirements" selector) and build each as a
+  server-rendered tool page with an explanation, rules or sources, a worked
+  example, shareable URL state, and tests. Reads the site and its data first,
+  decides whether the skill applies, sizes which tools pass the quality gate,
+  reuses existing data and components, keeps visitor input private,
+  canonicalizes result URLs to the tool page, and registers each intent in the
+  shared ledger. Part of the website-discoverability family. Also triggers on
+  /interactive-tools with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [tool idea]"
 ---
 

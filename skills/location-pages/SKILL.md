@@ -1,19 +1,18 @@
 ---
 name: location-pages
 description: >-
-  Build geographically specific pages, such as /stores/austin, /service-areas/travis-county,
-  or /regulations/battery-recycling/california, only when the
-  site has genuinely location-specific data or service: real addresses, hours,
-  local inventory, local pricing, local rules, or place-keyed datasets. Reads
-  the site and its data first, refuses doorway pages that swap a city name into
-  the same text (Google's doorway spam policy), sizes how many places have
-  enough unique local facts, reuses the existing location data and store
-  locator, adds LocalBusiness JSON-LD only for real places, and runs a
-  near-duplicate check across pages. Use
-  whenever the user wants location pages, city pages, store pages, service area
-  pages, "near me" visibility, local SEO landing pages, or a crawlable store
-  locator. Part of the website-discoverability family. Also triggers on
-  /location-pages with an optional site URL and mode.
+  Use whenever the user wants location pages, city pages, store pages, service
+  area pages, "near me" visibility, local SEO landing pages, or a crawlable
+  store locator. Build geographically specific pages, such as /stores/austin,
+  /service-areas/travis-county, or /regulations/battery-recycling/california,
+  only when the site has genuinely location-specific data or service: real
+  addresses, hours, local inventory, local pricing, local rules, or place-keyed
+  datasets. Reads the site and its data first, refuses doorway pages that swap a
+  city name into the same text (Google's doorway spam policy), sizes how many
+  places have enough unique local facts, reuses the existing location data and
+  store locator, adds LocalBusiness JSON-LD only for real places, and runs a
+  near-duplicate check across pages. Part of the website-discoverability family.
+  Also triggers on /location-pages with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [location type]"
 ---
 

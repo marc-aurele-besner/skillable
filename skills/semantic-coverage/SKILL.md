@@ -1,18 +1,18 @@
 ---
 name: semantic-coverage
 description: >-
-  Find the words people use for a website's subject that the site never uses
-  (synonyms, aliases, model-number variants, abbreviations, regional spellings,
-  related concepts), missing from pages and from internal search, and fix them
-  with alias fields on entities, a synonym map in the site search engine,
+  Use whenever the user mentions synonyms, aliases, terminology gaps, British
+  versus American spelling, or site search missing obvious terms. Find the words
+  people use for a website's subject that the site never uses (synonyms,
+  aliases, model-number variants, abbreviations, regional spellings, related
+  concepts), missing from pages and from internal search, and fix them with
+  alias fields on entities, a synonym map in the site search engine,
   alternateName in JSON-LD, and natural wording on the page that owns each
   concept, never keyword stuffing or a page per synonym. Reads the site and its
   data first, decides whether the skill applies, sizes the gaps with evidence,
   reuses existing data and search config, and checks the shared intent registry
-  so no synonym gets a rival page. Use whenever the user mentions synonyms,
-  aliases, terminology gaps, British versus American spelling, or site search
-  missing obvious terms. Part of the website-discoverability family. Also
-  triggers on /semantic-coverage with an optional site URL and mode.
+  so no synonym gets a rival page. Part of the website-discoverability family.
+  Also triggers on /semantic-coverage with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [focus: pages|search|entities]"
 ---
 

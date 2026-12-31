@@ -1,18 +1,19 @@
 ---
 name: example-pages
 description: >-
-  Build pages that explain a concept through real examples drawn from the
-  site's own data and content, such as /examples/lithium-coin-cell-batteries or
+  Use whenever the user wants example pages, "examples of X", showcases, sample
+  galleries, or real-world illustrations of terms and techniques. Build pages
+  that explain a concept through real examples drawn from the site's own data
+  and content, such as /examples/lithium-coin-cell-batteries or
   /examples/rest-api-pagination, where each example is a real entity, case, or
   tested snippet with a note on why it illustrates the concept. Reads the site
   and its data first, decides whether the site has concepts and real instances
   to pair, sizes how many concepts have enough genuine examples, reuses
   glossary, entity, and code components, chooses between a section on the
   concept page and a separate page so the two never compete, enforces a quality
-  gate, and checks the shared intent registry. Use whenever the user wants
-  example pages, "examples of X", showcases, sample galleries, or real-world
-  illustrations of terms and techniques. Part of the website-discoverability
-  family. Also triggers on /example-pages with an optional site URL and mode.
+  gate, and checks the shared intent registry. Part of the
+  website-discoverability family. Also triggers on /example-pages with an
+  optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [concept type]"
 ---
 

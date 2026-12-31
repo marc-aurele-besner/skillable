@@ -1,12 +1,12 @@
 ---
 name: optimize-all-github-actions
 description: >-
-  List every GitHub repo the authenticated user owns or controls, including
-  every repo in organizations they own, find repos with GitHub Actions
-  workflows, and for each eligible repo run optimize-github-actions on an
-  isolated branch. Use whenever the user wants to cut Actions minutes across
-  an org, optimize CI fleet-wide, trim redundant workflows in every repo they
-  own, or reduce GitHub Actions billing at account scale. Also triggers on
+  Use whenever the user wants to cut Actions minutes across an org, optimize CI
+  fleet-wide, trim redundant workflows in every repo they own, or reduce GitHub
+  Actions billing at account scale. List every GitHub repo the authenticated
+  user owns or controls, including every repo in organizations they own, find
+  repos with GitHub Actions workflows, and for each eligible repo run
+  optimize-github-actions on an isolated branch. Also triggers on
   /optimize-all-github-actions with optional parallel|sequential.
 argument-hint: "[parallel|sequential]"
 disable-model-invocation: false

@@ -1,19 +1,18 @@
 ---
 name: entity-pages
 description: >-
-  Give every meaningful object in a website's database or content (a product,
-  battery, tool, recipe, company, place, model, term) its own indexable page
-  at a stable URL such as /batteries/cr2032, generated from the data with one
-  template, real attributes, related entities, and matching Schema.org JSON-LD.
-  Reads the site and its data first, decides whether the skill applies, sizes
-  how many entities have enough data to deserve a page, reuses existing
-  templates and data access, enforces a quality gate so thin entities stay
-  noindexed, and registers each page's intent in the shared ledger so it never
-  cannibalizes another page. Use whenever the user wants a page per item,
-  detail pages, programmatic SEO from a database, entity pages, or to make
-  database records discoverable in search and AI answers. Part of the
-  website-discoverability family. Also triggers on /entity-pages with an
-  optional site URL and mode.
+  Use whenever the user wants a page per item, detail pages, programmatic SEO
+  from a database, entity pages, or to make database records discoverable in
+  search and AI answers. Give every meaningful object in a website's database or
+  content (a product, battery, tool, recipe, company, place, model, term) its
+  own indexable page at a stable URL such as /batteries/cr2032, generated from
+  the data with one template, real attributes, related entities, and matching
+  Schema.org JSON-LD. Reads the site and its data first, decides whether the
+  skill applies, sizes how many entities have enough data to deserve a page,
+  reuses existing templates and data access, enforces a quality gate so thin
+  entities stay noindexed, and registers each page's intent in the shared ledger
+  so it never cannibalizes another page. Part of the website-discoverability
+  family. Also triggers on /entity-pages with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [entity type]"
 ---
 

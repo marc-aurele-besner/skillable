@@ -1,20 +1,19 @@
 ---
 name: downloadable-resources
 description: >-
-  Find the files a website can offer from its own data and expertise
-  (datasets as CSV or JSON, printable PDF charts and cheat sheets, checklists,
-  spreadsheet and document templates) and publish each as a real,
-  regenerated-from-data file with an indexable landing page that previews its
-  content, states format, size, update date, source, and license, and carries
-  Dataset or DigitalDocument markup, with no email wall on the indexable
-  version. Reads the site and its data first, decides whether the skill
-  applies, sizes which resources pass the quality gate, reuses existing data
-  and print styles, checks redistribution rights and strips personal data,
-  and registers intents in the shared ledger. Use whenever the user wants
-  downloads, free resources, templates, checklists, printables, an open
-  dataset, or a CSV or PDF version of site content. Part of the
-  website-discoverability family. Also triggers on /downloadable-resources
-  with an optional site URL and mode.
+  Use whenever the user wants downloads, free resources, templates, checklists,
+  printables, an open dataset, or a CSV or PDF version of site content. Find the
+  files a website can offer from its own data and expertise (datasets as CSV or
+  JSON, printable PDF charts and cheat sheets, checklists, spreadsheet and
+  document templates) and publish each as a real, regenerated-from-data file
+  with an indexable landing page that previews its content, states format, size,
+  update date, source, and license, and carries Dataset or DigitalDocument
+  markup, with no email wall on the indexable version. Reads the site and its
+  data first, decides whether the skill applies, sizes which resources pass the
+  quality gate, reuses existing data and print styles, checks redistribution
+  rights and strips personal data, and registers intents in the shared ledger.
+  Part of the website-discoverability family. Also triggers on
+  /downloadable-resources with an optional site URL and mode.
 argument-hint: "[site-url] [mode: audit|implement] [resource idea]"
 ---
 

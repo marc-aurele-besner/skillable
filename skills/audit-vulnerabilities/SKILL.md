@@ -1,15 +1,15 @@
 ---
 name: audit-vulnerabilities
 description: >-
-  Audit a project's entire dependency tree for known vulnerabilities, not only
-  the ones Dependabot already reported, judge whether each one is actually
-  reachable in this codebase, fix what can be fixed, and open one PR with the
-  residual risk stated. Covers npm, pnpm, yarn, pip/Poetry, Cargo, Go, Ruby,
-  PHP and any lockfile in the repo, including workspace and monorepo members.
   Use whenever the user asks to audit dependencies for vulnerabilities, run a
   security or CVE audit, check for known exploits, find vulnerable packages,
-  review an SBOM, or triage advisory findings. Also triggers on
-  /audit-vulnerabilities with an optional scope or ecosystem.
+  review an SBOM, or triage advisory findings. Audit a project's entire
+  dependency tree for known vulnerabilities, not only the ones Dependabot
+  already reported, judge whether each one is actually reachable in this
+  codebase, fix what can be fixed, and open one PR with the residual risk
+  stated. Covers npm, pnpm, yarn, pip/Poetry, Cargo, Go, Ruby, PHP and any
+  lockfile in the repo, including workspace and monorepo members. Also triggers
+  on /audit-vulnerabilities with an optional scope or ecosystem.
 argument-hint: "[scope: path|ecosystem] [focus: fix|report|both]"
 ---
 

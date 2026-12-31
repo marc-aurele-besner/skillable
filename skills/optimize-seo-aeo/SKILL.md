@@ -1,19 +1,19 @@
 ---
 name: optimize-seo-aeo
 description: >-
-  Audit a website or project for search (SEO) and AI-answer-engine (AEO)
+  Use whenever the user wants to improve SEO, AEO, GEO, LLM or
+  ChatGPT/Claude/Perplexity visibility, metadata, sitemap, robots.txt,
+  structured data, schema.org, llms.txt, or discoverability of a project. Audit
+  a website or project for search (SEO) and AI-answer-engine (AEO)
   discoverability, then open a PR with the fixes that move the needle, page
   titles and meta descriptions, canonical URLs, Open Graph and Twitter tags,
   sitemap.xml, robots.txt (including AI search crawlers), JSON-LD structured
   data, llms.txt, server-rendered content that crawlers without JavaScript can
   read, headings, alt text, and noindex or broken-link leaks. Detects the stack
-  (Next.js, Astro, Nuxt, SvelteKit, Remix, Gatsby, Hugo, Docusaurus, plain
-  HTML, and more) and uses its native metadata and sitemap APIs. For a library
-  or CLI with no site, it tunes README, package metadata, and repo topics
-  instead. Use whenever the user wants to improve SEO, AEO, GEO, LLM or
-  ChatGPT/Claude/Perplexity visibility, metadata, sitemap, robots.txt,
-  structured data, schema.org, llms.txt, or discoverability of a project.
-  Also triggers on /optimize-seo-aeo with an optional site URL and focus.
+  (Next.js, Astro, Nuxt, SvelteKit, Remix, Gatsby, Hugo, Docusaurus, plain HTML,
+  and more) and uses its native metadata and sitemap APIs. For a library or CLI
+  with no site, it tunes README, package metadata, and repo topics instead. Also
+  triggers on /optimize-seo-aeo with an optional site URL and focus.
 argument-hint: "[site-url] [focus: seo|aeo|metadata|sitemap|schema|all]"
 ---
 

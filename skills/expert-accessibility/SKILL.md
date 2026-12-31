@@ -1,18 +1,18 @@
 ---
 name: expert-accessibility
 description: >-
-  Audits a web app against WCAG 2.2 AA the way an experienced accessibility
-  specialist would: semantic HTML and landmarks, keyboard navigation and focus
-  order, ARIA misuse, form labels and error messages, color contrast, alt text,
-  motion and reduced-motion, screen-reader announcements for dynamic content,
-  and touch target size. Every finding cites the WCAG success criterion it
-  fails, an exact file:line or URL/screen reference, and a concrete fix, ranked
-  by severity. Read-only and advisory: it never edits, pushes, or merges unless
-  asked. Use whenever the user asks for an accessibility audit, a11y review,
-  WCAG or ADA or EN 301 549 compliance check, screen-reader or keyboard
-  testing, contrast check, or wants to know whether a page, component, PR, or
-  whole app is accessible. Also triggers on /expert-accessibility with an
-  optional path, URL, or PR.
+  Use whenever the user asks for an accessibility audit, a11y review, WCAG or
+  ADA or EN 301 549 compliance check, screen-reader or keyboard testing,
+  contrast check, or wants to know whether a page, component, PR, or whole app
+  is accessible. Audits a web app against WCAG 2.2 AA the way an experienced
+  accessibility specialist would: semantic HTML and landmarks, keyboard
+  navigation and focus order, ARIA misuse, form labels and error messages, color
+  contrast, alt text, motion and reduced-motion, screen-reader announcements for
+  dynamic content, and touch target size. Every finding cites the WCAG success
+  criterion it fails, an exact file:line or URL/screen reference, and a concrete
+  fix, ranked by severity. Read-only and advisory: it never edits, pushes, or
+  merges unless asked. Also triggers on /expert-accessibility with an optional
+  path, URL, or PR.
 argument-hint: "[path | url | pr-number] [focus: keyboard|aria|forms|contrast|media|motion|all]"
 ---
 

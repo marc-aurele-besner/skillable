@@ -1,20 +1,20 @@
 ---
 name: canonical-optimization
 description: >-
-  Finds and resolves duplicate URLs on a website (protocol and host variants,
-  trailing slashes, case, tracking and sort parameters, faceted filters,
-  pagination, print views, syndicated or mirrored copies, and pages reachable
-  under several paths) by choosing one canonical URL per piece of content and
-  making every signal agree: permanent redirects, rel=canonical tags or Link
-  headers, internal links, sitemap entries, and hreflang. Reads the site first,
-  decides whether the skill applies, sizes the duplicate clusters, generates
-  canonicals from the route and data layer with the stack's own metadata API,
-  asks before any redirect that drops URLs, and records each canonical in the
-  shared intent registry. Use whenever the user wants to fix duplicate content,
-  canonical tags, www or trailing slash redirects, parameter URLs, or asks why
-  Google chose a different canonical. Part of the website-discoverability
-  family. Also triggers on /canonical-optimization with an optional site URL
-  and mode.
+  Use whenever the user wants to fix duplicate content, canonical tags, www or
+  trailing slash redirects, parameter URLs, or asks why Google chose a different
+  canonical. Finds and resolves duplicate URLs on a website (protocol and host
+  variants, trailing slashes, case, tracking and sort parameters, faceted
+  filters, pagination, print views, syndicated or mirrored copies, and pages
+  reachable under several paths) by choosing one canonical URL per piece of
+  content and making every signal agree: permanent redirects, rel=canonical tags
+  or Link headers, internal links, sitemap entries, and hreflang. Reads the site
+  first, decides whether the skill applies, sizes the duplicate clusters,
+  generates canonicals from the route and data layer with the stack's own
+  metadata API, asks before any redirect that drops URLs, and records each
+  canonical in the shared intent registry. Part of the website-discoverability
+  family. Also triggers on /canonical-optimization with an optional site URL and
+  mode.
 argument-hint: "[site-url] [mode: audit|implement] [url pattern]"
 ---
 
